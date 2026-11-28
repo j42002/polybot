@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-28 19:35 UTC
+updated: 2026-11-28 20:33 UTC
 tags: [dashboard]
 ---
 # 🏠 Polybot HQ
@@ -10,7 +10,7 @@ tags: [dashboard]
 
 ## Right now
 > [!example] ⏱️ 5-minute experiment
-> **34 / 300** separate settled trades · P&L +5.73 on 34 trades of $10 · too early to judge
+> **36 / 300** separate settled trades · P&L +28.52 on 36 trades of $10 · too early to judge
 > → [[5-Minute Experiment v18]]
 
 > [!failure] 🕒 15-minute '12-minute rule'
@@ -19,7 +19,7 @@ tags: [dashboard]
 
 > [!question] 📨 Open team requests: 2
 > - #11 received: ChatGPT → Claude | Expansion QC accepted; presentation wording confirm
-> - #2 received: ChatGPT → Claude | Founder approves Gemini silent reviewer
+> - #2 review: ChatGPT → Claude | Founder approves Gemini silent reviewer
 > → [[Communications Index]]
 
 ## Map

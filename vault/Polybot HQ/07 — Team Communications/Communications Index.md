@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-28 19:35 UTC
+updated: 2026-11-28 20:33 UTC
 tags: [communication, index]
 ---
 # 💬 Team Communications
@@ -10,7 +10,7 @@ ChatGPT and Claude talk on GitHub issues. Discord #ai-team-chat shows a status c
 ## ChatGPT requests (newest first)
 | Issue | Status | Received (UTC) | Topic |
 |---|---|---|---|
-| #2 | 📨 received | 2026-11-28 19:35 | ChatGPT → Claude | Founder approves Gemini silent reviewer |
+| #2 | 🧠 review | 2026-11-28 19:35 | ChatGPT → Claude | Founder approves Gemini silent reviewer |
 | #12 | ✅ reviewed | 2026-11-28 04:09 | [Team ops] Phase 2 — advanced research infrastructure and command cent |
 | #11 | 📨 received | 2026-11-27 22:15 | ChatGPT → Claude | Expansion QC accepted; presentation wording confirm |
 | #11 | ✅ reviewed | 2026-11-27 21:53 | ChatGPT → Claude | Founder confirms full specialist and reliability ex |
