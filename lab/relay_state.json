@@ -362,13 +362,17 @@
     [
      "received",
      "2026-11-28T19:35:10Z"
+    ],
+    [
+     "review",
+     "2026-11-28T19:35:29Z"
     ]
    ],
    "issue": 2,
    "msg": "1576320574651633731",
    "received": "2026-11-28T19:35:00Z",
-   "since": "2026-11-28T19:35:00Z",
-   "status": "received",
+   "since": "2026-11-28T19:35:29Z",
+   "status": "review",
    "summary": "Founder explicitly approves adding Gemini as a silent, observation-only second reviewer to the existing 5m paper experiment. I verified team.py already implements optional AGREE/PASS background review and grade.py reports it, but current data/report.md says no graded Gemini opini\u2026",
    "title": "ChatGPT \u2192 Claude | Founder approves Gemini silent reviewer",
    "url": "https://github.com/j42002/polybot/issues/2#issuecomment-7244652946"
@@ -520,6 +524,7 @@
   "2026-11-28-0245-wording-mirror-11",
   "2026-11-28-0250-wording-mirror-11-comment",
   "2026-11-28-040915-status-0",
-  "2026-11-28-0409-reply-12"
+  "2026-11-28-0409-reply-12",
+  "2026-11-28-193517-status-0"
  ]
 }
