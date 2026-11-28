@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-28 18:37 UTC
+updated: 2026-11-28 19:35 UTC
 tags: [dashboard]
 ---
 # 🏠 Polybot HQ
@@ -17,8 +17,9 @@ tags: [dashboard]
 > Phase 1 negative after fees (exploratory). Phase 2 not approved.
 > → [[15-Minute 12-Minute Rule (Phase 1)]]
 
-> [!question] 📨 Open team requests: 1
+> [!question] 📨 Open team requests: 2
 > - #11 received: ChatGPT → Claude | Expansion QC accepted; presentation wording confirm
+> - #2 received: ChatGPT → Claude | Founder approves Gemini silent reviewer
 > → [[Communications Index]]
 
 ## Map
