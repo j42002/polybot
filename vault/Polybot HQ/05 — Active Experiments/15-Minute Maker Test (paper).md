@@ -1,12 +1,12 @@
 ---
 polybot_auto: true
-updated: 2026-11-29 02:37 UTC
+updated: 2026-11-29 07:47 UTC
 tags: [experiment, experiment/maker15, status/running]
 ---
 # 🪤 15-Minute Maker (limit-order) Test
 
 > [!warning] Running · paper only · rules frozen (data/maker15/PREREG.md)
-> PENDING. 73/100 filled trades, 27 to go. The 100-fill verdict is a **screening** rule, not proof.
+> PENDING. 80/100 filled trades, 20 to go. The 100-fill verdict is a **screening** rule, not proof.
 
 ## What it tests
 A resting buy limit 2c below the ask on the 12-minute AGREE side (Kalshi BTC 15m). Fills only when later public trades print strictly through the limit for the full size.
@@ -19,18 +19,18 @@ A resting buy limit 2c below the ask on the 12-minute AGREE side (Kalshi BTC 15m
 ## Latest report
 # Maker (limit-order) paper test, Kalshi BTC 15m
 
-Generated 2026-11-29T02:26:37Z. Paper only, never trades. Rules frozen in data/maker15/PREREG.md.
+Generated 2026-11-29T07:04:43Z. Paper only, never trades. Rules frozen in data/maker15/PREREG.md.
 
-**Verdict: PENDING. 73/100 filled trades, 27 to go.**
+**Verdict: PENDING. 80/100 filled trades, 20 to go.**
 
 Rule: post a buy limit 2c below the ask on the 12-minute AGREE side; it fills only if later trades print strictly through the limit with enough volume to cover the whole order; unfilled orders cancel at the close.
 
 ## Live forward test (judged)
 
-- Orders posted 113 · **filled 73** (65% fill rate) · partial only 0 (not counted) · no signal 106 · no quote or data 21 · waiting 0
-- Win rate **72.6%** vs break-even 73.4% (-0.8 points; needs +3)
-- P&L after fees **-5.02** on 73 fills of $10 (maker fee as published for this series: quadratic). If a 0.0175 maker fee applied: -8.69
-- Orders that never filled would have won 100% of 40. A big gap vs the filled win rate = fills come mostly when price runs against you.
+- Orders posted 124 · **filled 80** (65% fill rate) · partial only 0 (not counted) · no signal 113 · no quote or data 22 · waiting 0
+- Win rate **70.0%** vs break-even 74.2% (-4.2 points; needs +3)
+- P&L after fees **-39.23** on 80 fills of $10 (maker fee as published for this series: quadratic). If a 0.0175 maker fee applied: -43.14
+- Orders that never filled would have won 100% of 44. A big gap vs the filled win rate = fills come mostly when price runs against you.
 
 
 
