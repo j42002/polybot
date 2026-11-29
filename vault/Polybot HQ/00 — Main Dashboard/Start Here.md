@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-29 16:39 UTC
+updated: 2026-11-29 19:31 UTC
 tags: [dashboard]
 ---
 # 🏠 Polybot HQ
@@ -10,7 +10,7 @@ tags: [dashboard]
 
 ## Right now
 > [!example] ⏱️ 5-minute experiment
-> **62 / 300** separate settled trades · P&L -6.90 on 62 trades of $10 · too early to judge
+> **64 / 300** separate settled trades · P&L -27.72 on 64 trades of $10 · too early to judge
 > → [[5-Minute Experiment v18]]
 
 > [!failure] 🕒 15-minute '12-minute rule'
