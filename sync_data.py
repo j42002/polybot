@@ -26,7 +26,7 @@ KEYS = {
     "closes.csv": ("slug",),
 }
 # fingerprint lists: union of lines
-UNION_LINES = {"account_seen.txt"}
+UNION_LINES = {"account_seen.txt", "gemini_log.jsonl"}
 # conversation logs: merge entries ("### <time> · <who>") from both sides
 BOARDS = {"team_board.md"}
 # written only by people (pasted ChatGPT replies): main always wins

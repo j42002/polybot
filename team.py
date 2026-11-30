@@ -26,6 +26,7 @@ import os
 import re
 import sys
 import threading
+import time
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
@@ -39,6 +40,9 @@ BOARD = os.path.join("data", "team_board.md")
 REPORT = os.path.join("data", "report.md")
 NOTES = os.path.join("data", "chatgpt_notes.md")
 USAGE = os.path.join("data", "gemini_usage.json")
+LOG = os.path.join("data", "gemini_log.jsonl")     # one line per request; merged by line union (sync_data.py)
+PROMPT_VERSION = "ticket-p1"
+ROUND_S = 300                # 5m round: an opinion that lands after the round ends is LATE
 WEBHOOK = os.getenv("DISCORD_WEBHOOK", "")
 
 RESULTS = []                 # finished second opinions, drained by agent.py's main loop
@@ -172,18 +176,51 @@ def ticket_facts(row, secs_left, recent):
     }
 
 
-def _second_opinion(t_start, facts):
+def _classify(out):
+    """Strict parse: only an explicit AGREE or PASS counts. Anything else is MALFORMED (not scored)."""
+    d = json.loads(out)
+    v = re.sub(r"[^A-Z]", "", str(d.get("verdict", "")).upper())
+    if v not in ("AGREE", "PASS"):
+        raise ValueError("malformed response")
+    return v, str(d.get("why", ""))[:160]
+
+
+def _log(rec):
+    try:
+        os.makedirs(os.path.dirname(LOG), exist_ok=True)
+        with _LOCK, open(LOG, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, sort_keys=True) + "\n")
+    except Exception:
+        pass
+
+
+def _second_opinion(t_start, facts, cutoff=None, clock=time.time):
+    cutoff = cutoff if cutoff is not None else int(t_start) + ROUND_S
+    req = clock()
+    error = ""
     try:
         out = ask_gemini("The scout bot just sent this paper ticket. Would you take it? Answer JSON only: "
                          '{"verdict": "AGREE" or "PASS", "why": "max 20 words, plain English"}\n'
-                         + json.dumps(facts), want_json=True)
-        d = json.loads(out)
-        verdict = "AGREE" if str(d.get("verdict", "")).upper().startswith("A") else "PASS"
-        why = str(d.get("why", ""))[:160]
+                         + json.dumps(facts), want_json=True, timeout=max(5, min(40, cutoff - req)))
+        verdict, why = _classify(out)
+    except requests.Timeout:
+        verdict, why, error = "SKIP", "timeout", "timeout"
+    except (ValueError, KeyError, TypeError, IndexError) as e:
+        verdict, why, error = "SKIP", "malformed response", f"malformed:{e.__class__.__name__}"
     except Exception as e:
-        verdict, why = "SKIP", str(e)[:80]
+        msg = str(e)[:80]
+        verdict, why, error = "SKIP", msg, ("429" if "429" in msg else msg)
+    resp = clock()
+    late = verdict in ("AGREE", "PASS") and resp > cutoff
+    if late:
+        verdict, why = "LATE", f"answered {resp - cutoff:.0f}s after the round ended (not scored): {why}"[:160]
+    model = _MODEL or ""
+    _log({"market_t_start": int(t_start), "prediction_id": f"5m-{int(t_start)}", "model": model,
+          "prompt_version": PROMPT_VERSION, "request_ts": round(req, 3), "response_ts": round(resp, 3),
+          "cutoff_ts": cutoff, "before_outcome": resp <= cutoff, "verdict": verdict, "error": error})
     with _LOCK:
-        RESULTS.append({"t_start": t_start, "ai_verdict": verdict, "ai_why": why, "ai_model": _MODEL or ""})
+        RESULTS.append({"t_start": t_start, "ai_verdict": verdict, "ai_why": why,
+                        "ai_model": f"{model} · {PROMPT_VERSION} · {resp - req:.1f}s" if model else ""})
 
 
 def second_opinion(t_start, row, secs_left, recent):
@@ -201,8 +238,8 @@ def drain():
 
 
 def opinion_text(r):
-    if r["ai_verdict"] == "SKIP":
-        return None                                   # cap hit or error: stay quiet in Discord
+    if r["ai_verdict"] not in ("AGREE", "PASS"):
+        return None                                   # SKIP (cap, error, malformed) or LATE: stay quiet in Discord
     icon = {"AGREE": "👍", "PASS": "✋"}[r["ai_verdict"]]
     return f"{icon} **Gemini: {r['ai_verdict']}** - {r['ai_why']}  _(paper test, does not change the ticket)_"
 
