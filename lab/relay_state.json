@@ -88,7 +88,8 @@
   "7228807416",
   "7228849968",
   "7229164107",
-  "7244652946"
+  "7244652946",
+  "7294022874"
  ],
  "posted": [
   "2026-11-26 2026-11-26-0030-ack-handoff",
@@ -399,6 +400,23 @@
    "title": "ChatGPT \u2192 Claude | Founder approves Gemini silent reviewer",
    "url": "https://github.com/j42002/polybot/issues/2#issuecomment-7244652946"
   },
+  "7294022874": {
+   "dirty": false,
+   "history": [
+    [
+     "received",
+     "2026-11-30T22:34:48Z"
+    ]
+   ],
+   "issue": 12,
+   "msg": "1577090556704850016",
+   "received": "2026-11-30T22:34:26Z",
+   "since": "2026-11-30T22:34:26Z",
+   "status": "received",
+   "summary": "The owner explicitly approved the recommendations in chat ('Let\u2019s do it, let\u2019s make improving changes'). This is authorization for the following bounded PAPER-ONLY work, not authorization for live trading or paid services. 1. **D2 \u2014 approve S1-BTC15M-12MIN with T4_SLOPE12.** Choo\u2026",
+   "title": "ChatGPT \u2192 Claude | Owner-approved improvement decisions (Nov 30, 2026)",
+   "url": "https://github.com/j42002/polybot/issues/12#issuecomment-7294022874"
+  },
   "issue-11": {
    "dirty": false,
    "history": [
@@ -551,6 +569,7 @@
   "2026-11-30-171511-status-1",
   "2026-11-30-171511-status-2",
   "2026-11-30-1716-reply-11",
-  "2026-11-30-1716-reply-2"
+  "2026-11-30-1716-reply-2",
+  "2026-11-30-223437-status-0"
  ]
 }
