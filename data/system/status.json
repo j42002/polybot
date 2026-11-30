@@ -1,0 +1,167 @@
+{
+ "agents": {
+  "by_agent": {
+   "Chronos": "\ud83d\udfe2",
+   "Cortex": "\ud83d\udfe2",
+   "Evolution": "\ud83d\udfe2",
+   "Genesis": "\ud83d\udfe2",
+   "Ghost": "\ud83d\udfe2",
+   "Hawk": "\ud83d\udfe2",
+   "Judge": "\ud83d\udfe2",
+   "Mirror": "\ud83d\udfe2",
+   "Nemesis": "\ud83d\udfe2",
+   "Oracle": "\ud83d\udfe2",
+   "Overwatch": "\ud83d\udfe2",
+   "Titan": "\ud83d\udfe2",
+   "Velocity": "\ud83d\udfe2"
+  },
+  "generated": "2026-11-30 09:45 UTC",
+  "green": 13,
+  "total": 13
+ },
+ "blockers": [
+  {
+   "blocker": "needs owner + research director approval (reporting change on a frozen experiment's report)",
+   "id": "C2-fee-report-line"
+  },
+  {
+   "blocker": "owner decision; 12-minute rule was refuted on history and new strategy work is paused (Jacob, 2026-11-26)",
+   "id": "D2-s1-trend-definition"
+  },
+  {
+   "blocker": "new data collection requires explicit owner approval",
+   "id": "D3-s1-recorder"
+  },
+  {
+   "blocker": "only Jacob can create and paste the key (free tier, no billing)",
+   "id": "E2-gemini-key"
+  },
+  {
+   "blocker": "owner decision",
+   "id": "M1-maker-after-100"
+  }
+ ],
+ "budget": "$0",
+ "experiments": {
+  "five_min": {
+   "breakeven": 46,
+   "ci95_per_trade": [
+    -3.62,
+    1.16
+   ],
+   "expired_alerts": 173,
+   "fee_judged": 0.095,
+   "max_drawdown": -157.53,
+   "pnl_after_fees": -109.4,
+   "research_target": 300,
+   "screening_target": 100,
+   "trades": 89,
+   "verdict_rule": "nothing judged before 300 settled simulated trades; 100 is a screening look",
+   "version_rule": "v18+ frozen (agent.py MODEL_FROZEN)",
+   "win_rate": 43
+  },
+  "maker15": {
+   "fills": 112,
+   "first100": {
+    "breakeven": 75.3,
+    "pnl": -9.81,
+    "win": 74.0
+   },
+   "milestone": 100,
+   "no_quote_or_data": 60,
+   "pnl_after_fees_all": -2.92,
+   "posted": 172,
+   "verdict": "FAILED",
+   "verdict_rule": "first 100 fills: win rate must beat break-even by +3 points (data/maker15/PREREG.md)"
+  },
+  "phase1_15m": {
+   "confirmed_by": "Jacob 2026-11-26",
+   "state": "FINISHED_REFUTED"
+  }
+ },
+ "fees": {
+  "audit": "lab/fees/FEE_AUDIT.md",
+  "judged_5m": 0.095,
+  "observed_15m": [
+   "0.11"
+  ],
+  "observed_5m": [
+   "0.11"
+  ],
+  "snapshot_utc": "2026-11-30T22:04:44Z"
+ },
+ "freshness": {
+  "5m tickets": {
+   "latest_age_h": 1.17,
+   "limit_h": 8,
+   "state": "OK"
+  },
+  "maker15 orders": {
+   "latest_age_h": 0.3,
+   "limit_h": 3,
+   "state": "OK"
+  },
+  "mirror quotes": {
+   "latest_age_h": 0.3,
+   "limit_h": 3,
+   "state": "OK"
+  }
+ },
+ "gemini": {
+  "detail": "GEMINI_API_KEY secret is empty in the 5m run (run 46506067106); no requests made",
+  "opinions": 0,
+  "state": "NO_KEY"
+ },
+ "generated_utc": "2026-11-30T22:15:14Z",
+ "live_execution": "DISABLED",
+ "mode": "PAPER_ONLY",
+ "next_task": "F2-category-live-scan",
+ "owner_decisions": [
+  {
+   "id": "C2-fee-report-line",
+   "question": "Add the observed-fee (0.11) line to data/report.md as a labelled sensitivity line, or keep it only in lab/fees/SENSITIVITY.md?"
+  },
+  {
+   "id": "D2-s1-trend-definition",
+   "question": "Is Strategy #1 back on? If yes, which trend definition (T1-T5 in PREREG_DRAFT.md), chosen for a reason other than past results?"
+  },
+  {
+   "id": "D3-s1-recorder",
+   "question": "Approve a new read-only data-collection job for Strategy #1 (runs inside an existing workflow, no new schedule)?"
+  },
+  {
+   "id": "E2-gemini-key",
+   "question": "Create a free Google AI Studio key and paste it as the GEMINI_API_KEY secret?"
+  },
+  {
+   "id": "M1-maker-after-100",
+   "question": "Maker test failed at 100 fills. Keep it running unchanged as observation, or stop it?"
+  }
+ ],
+ "repo_sha": "0acb68a911d52a451816a176d9015074adb689a6",
+ "strategy1": {
+  "collecting": false,
+  "id": "S1-BTC15M-12MIN",
+  "prereg": "lab/strategy12/PREREG_DRAFT.md",
+  "state": "AWAITING_OWNER_TREND_DEFINITION",
+  "trend_definition": "PENDING_OWNER_APPROVAL"
+ },
+ "tests": {
+  "failed": 0,
+  "passed": 38,
+  "state": "PASS"
+ },
+ "workflows": [
+  "audit-maker15",
+  "backtest15",
+  "claude-fast",
+  "lab",
+  "maker15",
+  "polybot",
+  "relay",
+  "share",
+  "team-checks",
+  "test-ticket",
+  "vault"
+ ]
+}

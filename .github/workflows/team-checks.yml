@@ -1,12 +1,12 @@
 name: team checks
 # Data Auditor, Quant Analyst, Risk Sentinel + the specialist agents (hq_agents.py): free deterministic checks, read-only, $0.
-# Posts to #research-reports (or #ai-team-chat), never #polybot. Writes only lab/checks/.
+# Posts to #research-reports (or #ai-team-chat), never #polybot. Writes lab/checks, lab/agents, lab/claude, lab/fees/SENSITIVITY.md, data/fees, data/system.
 on:
   schedule:
     - cron: "11 1 * * *"
   push:
     branches: [main]
-    paths: ["team_checks.py", "hq_agents.py", "blueprint.py", "mirror15.py", ".github/workflows/team-checks.yml"]
+    paths: ["team_checks.py", "hq_agents.py", "blueprint.py", "mirror15.py", "team.py", "tests/**", "lab/**/*.py", "lab/claude/BACKLOG.json", ".github/workflows/team-checks.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install requests==2.32.3 pillow==12.0.0
+      - run: pip install requests==2.32.3 pillow==12.0.0 pytest==9.0.1
       - name: run checks
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -42,20 +42,38 @@ jobs:
           python hq_agents.py test
           python hq_agents.py
           python blueprint.py
+      - name: regression + safety tests (offline; result recorded, job fails at the end if any fail)
+        run: |
+          set +e
+          python -m pytest -q tests > lab/checks/pytest.txt 2>&1
+          echo $? > /tmp/pytest_rc
+          tail -3 lab/checks/pytest.txt
+      - name: fees, canonical status, Claude packet, one-time milestones
+        env:
+          DISCORD_RESEARCH_WEBHOOK: ${{ secrets.DISCORD_RESEARCH_WEBHOOK }}
+        run: |
+          python lab/fees/fee_registry.py snapshot > /dev/null
+          python lab/fees/fee_sensitivity.py > /dev/null
+          python lab/status_build.py --post
       - name: commit lab/checks only
         run: |
           git config user.name "polybot-checks"
           git config user.email "polybot@users.noreply.github.com"
           cp lab/checks/latest.md /tmp/latest.md
-          rm -rf /tmp/agents /tmp/templates && cp -r lab/agents /tmp/agents && cp -r lab/templates /tmp/templates
+          rm -rf /tmp/agents /tmp/templates /tmp/gen && cp -r lab/agents /tmp/agents && cp -r lab/templates /tmp/templates
+          mkdir -p /tmp/gen && cp -r lab/checks/pytest.txt lab/fees/SENSITIVITY.md data/fees data/system lab/claude /tmp/gen/
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             mkdir -p lab/checks lab/agents lab/templates && cp /tmp/latest.md lab/checks/latest.md
             cp /tmp/agents/* lab/agents/ && cp /tmp/templates/* lab/templates/
-            git add lab/checks/latest.md lab/agents lab/templates
+            mkdir -p data/fees data/system lab/claude && cp /tmp/gen/pytest.txt lab/checks/ && cp /tmp/gen/SENSITIVITY.md lab/fees/
+            cp /tmp/gen/fees/* data/fees/ && cp /tmp/gen/system/* data/system/ && cp /tmp/gen/claude/* lab/claude/
+            git add lab/checks lab/agents lab/templates lab/fees/SENSITIVITY.md data/fees data/system lab/claude
             git diff --cached --quiet && exit 0
             git commit -q -m "team checks $(date -u +%Y-%m-%dT%H:%MZ)"
             git push -q origin HEAD:main && exit 0
             sleep $((i * 3))
           done
           exit 1
+      - name: fail if tests failed
+        run: '[ "$(cat /tmp/pytest_rc)" = "0" ] || { echo "tests failed - see lab/checks/pytest.txt"; exit 1; }'

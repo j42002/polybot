@@ -1,0 +1,65 @@
+{
+ "note": "Durable experiment records. Authoritative results = deterministic code over raw data, never an AI summary. Evidence labels: A official/reproducible raw, B scholarly, C public claim, D anecdote.",
+ "experiments": [
+  {
+   "id": "E5M-V18",
+   "name": "5m paper tickets (frozen model rw-m1.4-c0.88-b15)",
+   "hypothesis": "the frozen random-walk model beats the Polymarket US 5m price after fees",
+   "prereg": "data/report.md research rules (EXP_MIN=18, 300 trades); start commit bf8fedf",
+   "code_sha": "a24241e (agent v21; scoring identical since v18 per tests)",
+   "raw_data": [
+    "data/tickets.csv",
+    "data/checkpoints.csv",
+    "data/results.csv"
+   ],
+   "report": "data/report.md",
+   "evidence": "A (official settlementPx) for outcomes; fills simulated",
+   "status": "RUNNING",
+   "decision": "continue unchanged to 100 screening / 300 research (Jacob 2026-11-27)",
+   "lessons": "correct picks disproportionately expire before the 30s check"
+  },
+  {
+   "id": "E15-P1",
+   "name": "15m 12-minute rule, Kalshi history (Phase 1)",
+   "hypothesis": "AGREE side at 12:00 wins more than its ask + fee implies",
+   "prereg": "data/15m/PREREG.md (389daf7, frozen before results)",
+   "code_sha": "1ddd1b7",
+   "raw_data": [
+    "data/15m/markets.csv"
+   ],
+   "report": "data/15m/report.md",
+   "evidence": "A (Kalshi settled results), ask candles are proxies",
+   "status": "FINISHED",
+   "decision": "refuted; Phase 2 skipped (Jacob 2026-11-26)",
+   "lessons": "78.1% win rate vs 80.9% break-even: high win rate, negative EV"
+  },
+  {
+   "id": "EMK15",
+   "name": "15m maker (limit 2c below ask on AGREE side), Kalshi live paper",
+   "hypothesis": "resting limit orders capture the AGREE edge more cheaply",
+   "prereg": "data/maker15/PREREG.md (9e350be)",
+   "code_sha": "9e350be",
+   "raw_data": [
+    "data/maker15/orders.csv"
+   ],
+   "report": "data/maker15/report.md",
+   "evidence": "A (Kalshi trades/settlement), fills by trade-through proxy",
+   "status": "MILESTONE_100_FAILED",
+   "decision": "pending owner: continue as observation or stop",
+   "lessons": "adverse selection: unfilled orders won 100%, fills skew to losers"
+  },
+  {
+   "id": "S1-BTC15M-12MIN",
+   "name": "Strategy #1: Polymarket US BTC 15m 12-minute method",
+   "hypothesis": "the trend side at 12:00 is under-priced after fees",
+   "prereg": "lab/strategy12/PREREG_DRAFT.md (DRAFT, trend definition pending)",
+   "code_sha": "harness s1-draft-0",
+   "raw_data": [],
+   "report": "lab/strategy12/report.py",
+   "evidence": "D (TikTok source with referral code)",
+   "status": "AWAITING_OWNER",
+   "decision": "",
+   "lessons": ""
+  }
+ ]
+}

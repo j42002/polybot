@@ -1,0 +1,285 @@
+{
+ "updated": "2026-11-30",
+ "statuses": [
+  "TODO",
+  "READY",
+  "IN_PROGRESS",
+  "BLOCKED",
+  "DONE"
+ ],
+ "tasks": [
+  {
+   "id": "A1-repo-audit",
+   "title": "Repository audit with file/line refs",
+   "priority": "A1",
+   "status": "DONE",
+   "depends_on": [],
+   "files": [
+    "lab/audit/REPO_AUDIT.md"
+   ],
+   "tests": [],
+   "evidence": "audited SHA 0acb68a",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": "0acb68a"
+  },
+  {
+   "id": "B1-claude-packet",
+   "title": "Deterministic context packet, state, canonical status.json",
+   "priority": "B1",
+   "status": "DONE",
+   "depends_on": [
+    "A1-repo-audit"
+   ],
+   "files": [
+    "lab/status_build.py",
+    "lab/claude/CONTEXT_PACKET.md",
+    "lab/claude/STATE.json",
+    "data/system/status.json"
+   ],
+   "tests": [
+    "tests/test_status.py"
+   ],
+   "evidence": "generated in team-checks",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "C1-fee-registry",
+   "title": "Fee registry, audit, sensitivity, freeze test",
+   "priority": "C1",
+   "status": "DONE",
+   "depends_on": [],
+   "files": [
+    "lab/fees/fee_registry.py",
+    "lab/fees/FEE_AUDIT.md",
+    "lab/fees/fee_sensitivity.py",
+    "lab/fees/FROZEN_FEES.json",
+    "data/fees/current_snapshot.json"
+   ],
+   "tests": [
+    "tests/test_fees.py"
+   ],
+   "evidence": "line A reproduces -109.40 exactly",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "C2-fee-report-line",
+   "title": "Show the 0.11 sensitivity line in data/report.md (reporting only)",
+   "priority": "C2",
+   "status": "BLOCKED",
+   "depends_on": [
+    "C1-fee-registry"
+   ],
+   "files": [
+    "grade.py"
+   ],
+   "tests": [
+    "tests/test_fees.py"
+   ],
+   "evidence": "",
+   "blocker": "needs owner + research director approval (reporting change on a frozen experiment's report)",
+   "owner_decision_needed": "Add the observed-fee (0.11) line to data/report.md as a labelled sensitivity line, or keep it only in lab/fees/SENSITIVITY.md?",
+   "last_sha": ""
+  },
+  {
+   "id": "D1-s1-harness",
+   "title": "Strategy #1 prereg draft, typed harness, digital twin, report",
+   "priority": "D1",
+   "status": "DONE",
+   "depends_on": [],
+   "files": [
+    "lab/strategy12/PREREG_DRAFT.md",
+    "lab/strategy12/harness.py",
+    "lab/strategy12/replay.py",
+    "lab/strategy12/report.py",
+    "lab/strategy12/schema.json"
+   ],
+   "tests": [
+    "tests/test_strategy12.py"
+   ],
+   "evidence": "17 tests; 5 planted bugs caught",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "D2-s1-trend-definition",
+   "title": "Freeze the Strategy #1 trend definition",
+   "priority": "D2",
+   "status": "BLOCKED",
+   "depends_on": [
+    "D1-s1-harness"
+   ],
+   "files": [
+    "lab/strategy12/harness.py",
+    "lab/strategy12/PREREG_DRAFT.md"
+   ],
+   "tests": [
+    "tests/test_strategy12.py"
+   ],
+   "evidence": "",
+   "blocker": "owner decision; 12-minute rule was refuted on history and new strategy work is paused (Jacob, 2026-11-26)",
+   "owner_decision_needed": "Is Strategy #1 back on? If yes, which trend definition (T1-T5 in PREREG_DRAFT.md), chosen for a reason other than past results?",
+   "last_sha": ""
+  },
+  {
+   "id": "D3-s1-recorder",
+   "title": "Polymarket US 15m raw recorder (append-only, manifest) feeding the digital twin",
+   "priority": "D3",
+   "status": "BLOCKED",
+   "depends_on": [
+    "D2-s1-trend-definition"
+   ],
+   "files": [
+    "lab/strategy12/recorder.py"
+   ],
+   "tests": [],
+   "evidence": "",
+   "blocker": "new data collection requires explicit owner approval",
+   "owner_decision_needed": "Approve a new read-only data-collection job for Strategy #1 (runs inside an existing workflow, no new schedule)?",
+   "last_sha": ""
+  },
+  {
+   "id": "E1-gemini",
+   "title": "Gemini diagnosis + LATE/timeout/429/malformed handling + tests",
+   "priority": "E1",
+   "status": "DONE",
+   "depends_on": [],
+   "files": [
+    "team.py",
+    "sync_data.py",
+    "tests/test_gemini.py"
+   ],
+   "tests": [
+    "tests/test_gemini.py"
+   ],
+   "evidence": "root cause: GEMINI_API_KEY secret empty in run 46506067106",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "E2-gemini-key",
+   "title": "Add a free Gemini API key as the GEMINI_API_KEY repo secret",
+   "priority": "E2",
+   "status": "BLOCKED",
+   "depends_on": [
+    "E1-gemini"
+   ],
+   "files": [],
+   "tests": [],
+   "evidence": "",
+   "blocker": "only Jacob can create and paste the key (free tier, no billing)",
+   "owner_decision_needed": "Create a free Google AI Studio key and paste it as the GEMINI_API_KEY secret?",
+   "last_sha": ""
+  },
+  {
+   "id": "F1-category-matrix",
+   "title": "Polymarket-only category matrix + offline scorer",
+   "priority": "F1",
+   "status": "DONE",
+   "depends_on": [],
+   "files": [
+    "lab/categories/CATEGORY_MATRIX.md",
+    "lab/categories/category_scan.py"
+   ],
+   "tests": [
+    "tests/test_categories.py"
+   ],
+   "evidence": "",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "F2-category-live-scan",
+   "title": "One-off read of live Polymarket US category listings to fill the matrix",
+   "priority": "F2",
+   "status": "READY",
+   "depends_on": [
+    "F1-category-matrix"
+   ],
+   "files": [
+    "lab/categories/category_scan.py"
+   ],
+   "tests": [
+    "tests/test_categories.py"
+   ],
+   "evidence": "",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "G1-integrations",
+   "title": "Vault reads status.json; CyberHQ widget spec; T-Embed plan (docs only)",
+   "priority": "G1",
+   "status": "DONE",
+   "depends_on": [
+    "B1-claude-packet"
+   ],
+   "files": [
+    "vault_sync.py",
+    "lab/integrations/CYBERHQ.md",
+    "lab/integrations/T_EMBED_PLAN.md"
+   ],
+   "tests": [],
+   "evidence": "",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "G2-mirror-depth",
+   "title": "Mirror: also record displayed depth at the decision time (read-only, existing job)",
+   "priority": "G2",
+   "status": "TODO",
+   "depends_on": [],
+   "files": [
+    "mirror15.py"
+   ],
+   "tests": [],
+   "evidence": "",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "M1-maker-after-100",
+   "title": "Maker test hit its 100-fill milestone and FAILED its pre-registered rule",
+   "priority": "A2",
+   "status": "BLOCKED",
+   "depends_on": [],
+   "files": [
+    "maker15.py",
+    "data/maker15/report.md"
+   ],
+   "tests": [],
+   "evidence": "first 100 fills: 74.0% vs 75.3% break-even, needed +3; -9.81",
+   "blocker": "owner decision",
+   "owner_decision_needed": "Maker test failed at 100 fills. Keep it running unchanged as observation, or stop it?",
+   "last_sha": ""
+  },
+  {
+   "id": "H1-debate-room",
+   "title": "Advisory claims log (claim/evidence/counterargument/status/source/timestamp) for AI debate",
+   "priority": "G3",
+   "status": "TODO",
+   "depends_on": [
+    "B1-claude-packet"
+   ],
+   "files": [
+    "lab/debate/claims.jsonl"
+   ],
+   "tests": [],
+   "evidence": "",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  }
+ ]
+}

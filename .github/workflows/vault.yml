@@ -36,7 +36,9 @@ jobs:
       - name: build vault
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python vault_sync.py
+        run: |
+          python lab/status_build.py > /dev/null || echo "status build failed (vault continues)"
+          python vault_sync.py
       - name: commit vault/ only
         run: |
           git config user.name "polybot-vault"

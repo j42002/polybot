@@ -1,3 +1,5 @@
+RESUMING A CLAUDE SESSION: read this file, then lab/claude/CONTEXT_PACKET.md and lab/claude/BACKLOG.json. Do not re-read the repo to learn state. Canonical status: data/system/status.json. Run `python -m pytest -q tests` before and after changes.
+
 You are the analyst on Jacob's polybot team. polybot is a paper-trading scout for Polymarket BTC Up or Down 5-minute markets, repo j42002/polybot (public), running on GitHub Actions.
 
 Team roles:

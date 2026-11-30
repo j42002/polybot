@@ -1,0 +1,12 @@
+{
+ "agents_green": 13,
+ "generated_utc": "2026-11-30T22:15:14Z",
+ "live_execution": "DISABLED",
+ "next_task": "F2-category-live-scan",
+ "sha": "0acb68a911d52a451816a176d9015074adb689a6",
+ "tests": {
+  "failed": 0,
+  "passed": 38,
+  "state": "PASS"
+ }
+}

@@ -567,6 +567,43 @@ def obsidian_config():
             json.dump(data, f, indent=2, ensure_ascii=False)
 
 
+def system_status_note():
+    """Canonical status (data/system/status.json, built by lab/status_build.py). The vault mirrors it; it never recomputes."""
+    try:
+        st = json.loads(read(os.path.join("data", "system", "status.json")) or "{}")
+    except Exception:
+        st = {}
+    if not st:
+        return
+    f, m, s1 = st["experiments"]["five_min"], st["experiments"]["maker15"], st["strategy1"]
+    fr = "\n".join(f"| {k} | {v['state']} | {v['latest_age_h']}h (limit {v['limit_h']}h) |" for k, v in st["freshness"].items())
+    dec = "\n".join(f"- **{d['id']}**: {d['question']}" for d in st["owner_decisions"]) or "- none"
+    write(f"{F['01']}/System Status.md",
+          f"> [!important] {st['mode']} · LIVE EXECUTION {st['live_execution']} · budget {st['budget']}\n"
+          f"> Source of truth: `data/system/status.json` (generated {st['generated_utc']}, SHA `{st['repo_sha'][:7]}`). "
+          "This note is a mirror; the numbers come from deterministic code, never from an AI summary.\n\n"
+          "## Experiments\n"
+          f"- 5m (frozen v18+): {f.get('trades')}/100 screening · {f.get('trades')}/300 research · {f.get('pnl_after_fees')} after fees · "
+          f"win {f.get('win_rate')}% vs break-even {f.get('breakeven')}% · max drawdown {f.get('max_drawdown')}\n"
+          f"- Maker15 (frozen): {m.get('fills')} fills · first-100 verdict **{m.get('verdict')}** "
+          f"({m.get('first100', {}).get('win')}% vs {m.get('first100', {}).get('breakeven')}%, needed +3) · all fills {m.get('pnl_after_fees_all')}\n"
+          f"- Strategy #1 (12-minute method): {s1['state']} · trend definition {s1['trend_definition']} · collecting: {s1['collecting']}\n\n"
+          f"## Health\n- Agents {st['agents']['green']}/{st['agents']['total']} green · tests {st['tests'].get('state')} "
+          f"({st['tests'].get('passed', 0)} passed, {st['tests'].get('failed', 0)} failed) · Gemini {st['gemini']['state']}\n"
+          f"- Fees: judged 5m {st['fees']['judged_5m']} · observed 5m {st['fees']['observed_5m']} · 15m {st['fees']['observed_15m']} "
+          "(see [[Fee Audit]])\n\n| Data | State | Age |\n|---|---|---|\n" + fr + "\n\n"
+          f"## Owner decisions open\n{dec}\n",
+          tags=("brain", "status"), title="System Status")
+    audit = read(os.path.join("lab", "fees", "FEE_AUDIT.md"))
+    if audit:
+        write(f"{F['06']}/Fee Audit.md", audit.split("\n", 1)[1] if audit.startswith("#") else audit,
+              tags=("results", "fees"), title="Fee Audit")
+    prereg = read(os.path.join("lab", "strategy12", "PREREG_DRAFT.md"))
+    if prereg:
+        write(f"{F['05']}/Strategy 1 — 12-Minute Method (prereg draft).md", prereg.split("\n", 1)[1],
+              tags=("experiment", "prereg", "draft"), title="Strategy 1 — 12-Minute Method (prereg draft)")
+
+
 def main():
     d = load()
     for v in F.values():
@@ -579,6 +616,7 @@ def main():
     result_notes(d)
     maker_notes(d)
     agent_notes()
+    system_status_note()
     history_notes(d)
     security_notes(d)
     if d["gh_ok"]:
