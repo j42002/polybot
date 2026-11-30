@@ -1,0 +1,298 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "PredictionIntent (Strategy #1, draft)",
+ "type": "object",
+ "required": [
+  "experiment_id",
+  "strategy_version",
+  "market_id",
+  "observed_at",
+  "round_start",
+  "round_end",
+  "seconds_elapsed",
+  "seconds_remaining",
+  "trend_definition_version",
+  "side",
+  "condition_id",
+  "token_ids",
+  "signal_inputs",
+  "market_bid",
+  "market_ask",
+  "spread",
+  "visible_depth",
+  "fees_enabled",
+  "fee_rate",
+  "estimated_fee",
+  "quote_age_ms",
+  "quote_source",
+  "data_health",
+  "eligible",
+  "skip_reason"
+ ],
+ "properties": {
+  "experiment_id": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "strategy_version": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "market_id": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "observed_at": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "round_start": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "round_end": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "seconds_elapsed": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "seconds_remaining": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "trend_definition_version": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "side": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "condition_id": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "token_ids": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "signal_inputs": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "market_bid": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "market_ask": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "spread": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "visible_depth": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "fees_enabled": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "fee_rate": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "estimated_fee": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "quote_age_ms": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "quote_source": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "data_health": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "eligible": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  },
+  "skip_reason": {
+   "type": [
+    "string",
+    "number",
+    "boolean",
+    "array",
+    "object",
+    "null"
+   ]
+  }
+ },
+ "additionalProperties": false,
+ "x-notes": {
+  "side": "Up | Down | empty when no signal",
+  "visible_depth": "DEPTH_UNKNOWN unless recorded",
+  "trend_definition_version": "PENDING_OWNER_APPROVAL until approved",
+  "skip_reason": [
+   "outside_decision_tolerance",
+   "trend_definition_pending",
+   "missing_trend_input",
+   "no_trend",
+   "no_quote",
+   "stale_quote"
+  ]
+ }
+}
