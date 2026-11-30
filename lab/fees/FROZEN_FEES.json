@@ -1,0 +1,16 @@
+{
+ "purpose": "Fingerprints of the fee code each judged experiment was frozen with. Changing any of these requires a new experiment version and a migration entry here (enforced by tests/test_fees.py). Historical rows are never rewritten.",
+ "frozen_at_sha": "0acb68a911d52a451816a176d9015074adb689a6",
+ "fingerprints": {
+  "agent.pnl_10": "9439b547d84c5d9c",
+  "agent.FEE_RATE": "0.095",
+  "grade.bet_pnl": "117d55c90c01c9d2",
+  "grade.breakeven": "ad0a71493f634181",
+  "grade.US_FEE": "0.095",
+  "maker15.maker_fee": "b023724efac13e4c",
+  "maker15.settle": "5b6bb30d7fbb6dfd",
+  "maker15.MAKER_RATE": "0.0175",
+  "backtest15.kalshi_fee": "239a4cf78d147a73"
+ },
+ "migrations": []
+}
