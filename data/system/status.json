@@ -15,7 +15,7 @@
    "Titan": "\ud83d\udfe2",
    "Velocity": "\ud83d\udfe2"
   },
-  "generated": "2026-11-30 09:45 UTC",
+  "generated": "2026-11-30 22:16 UTC",
   "green": 13,
   "total": 13
  },
@@ -88,21 +88,21 @@
   "observed_5m": [
    "0.11"
   ],
-  "snapshot_utc": "2026-11-30T22:04:44Z"
+  "snapshot_utc": "2026-11-30T22:16:10Z"
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 1.17,
+   "latest_age_h": 1.19,
    "limit_h": 8,
    "state": "OK"
   },
   "maker15 orders": {
-   "latest_age_h": 0.3,
+   "latest_age_h": 0.32,
    "limit_h": 3,
    "state": "OK"
   },
   "mirror quotes": {
-   "latest_age_h": 0.3,
+   "latest_age_h": 0.32,
    "limit_h": 3,
    "state": "OK"
   }
@@ -112,7 +112,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-11-30T22:15:14Z",
+ "generated_utc": "2026-11-30T22:16:10Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": "F2-category-live-scan",
@@ -138,7 +138,7 @@
    "question": "Maker test failed at 100 fills. Keep it running unchanged as observation, or stop it?"
   }
  ],
- "repo_sha": "0acb68a911d52a451816a176d9015074adb689a6",
+ "repo_sha": "a03e0d30e1dd4896fcd2268103e014f37d0efb83",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",
