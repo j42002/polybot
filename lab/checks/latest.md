@@ -1,14 +1,14 @@
-# Team checks · 2026-11-30 22:16 UTC
+# Team checks · 2026-11-30 22:17 UTC
 
 Deterministic Python checks, $0, read-only.
 
 ## 🟡 Data Auditor
 
-- ✅ 5m rounds observed in the last 24h: 268/288 (93%)
+- ✅ 5m rounds observed in the last 24h: 278/288 (97%)
 - ✅ duplicate checkpoint rows (v18+): 0
-- ✅ checks with no market quote (24h): 49/1303
+- ✅ checks with no market quote (24h): 49/1354
 - ✅ rows with unreadable timestamps: 0
-- ✅ close samples with gaps (>6s hole or <20 samples): 33/1494
+- ✅ close samples with gaps (>6s hole or <20 samples): 33/1505
 - ⚠️ alerts that failed delivery (v18+): 5/267
 - ✅ loop stalls >5s (last runs): 0 · longest BTC price gap 5.5s
 - ✅ 15m backtest settlement mismatches: 0/6456
@@ -33,4 +33,4 @@ Deterministic Python checks, $0, read-only.
 - ✅ DISCORD_WEBHOOK → #polybot-moves (tickets only) (verified with Discord)
 - ✅ DISCORD_TEAM_WEBHOOK → #ai-team-chat (verified with Discord)
 - ✅ DISCORD_RESEARCH_WEBHOOK → #research-reports (verified with Discord)
-- ✅ workflow runs in 24h: 79, failed: 0
+- ✅ workflow runs in 24h: 82, failed: 0
