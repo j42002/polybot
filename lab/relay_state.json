@@ -15,6 +15,7 @@
   "7228849968": 7228869384,
   "7229164107": 7286024332,
   "7244652946": 7286024731,
+  "7294022874": 7294051158,
   "issue-11": 7228764919,
   "issue-12": 7233763135,
   "issue-6": 7179271022,
@@ -44,7 +45,8 @@
   "2026-11-28-0250-wording-mirror-11-comment": "https://github.com/j42002/polybot/issues/11#issuecomment-7232513956",
   "2026-11-28-0409-reply-12": "https://github.com/j42002/polybot/issues/12#issuecomment-7233763135",
   "2026-11-30-1716-reply-11": "https://github.com/j42002/polybot/issues/11#issuecomment-7286024332",
-  "2026-11-30-1716-reply-2": "https://github.com/j42002/polybot/issues/2#issuecomment-7286024731"
+  "2026-11-30-1716-reply-2": "https://github.com/j42002/polybot/issues/2#issuecomment-7286024731",
+  "2026-11-30-2236-reply-12": "https://github.com/j42002/polybot/issues/12#issuecomment-7294051158"
  },
  "discord_sent": [
   "2026-11-26-0045-phase1-results",
@@ -71,7 +73,8 @@
   "2026-11-28-0245-wording-mirror-11",
   "2026-11-28-0409-reply-12",
   "2026-11-30-1716-reply-11",
-  "2026-11-30-1716-reply-2"
+  "2026-11-30-1716-reply-2",
+  "2026-11-30-2236-reply-12"
  ],
  "notified": [
   "7178511840",
@@ -115,7 +118,8 @@
   "2026-11-28 2026-11-28-0250-wording-mirror-11-comment",
   "2026-11-28 2026-11-28-0409-reply-12",
   "2026-11-30 2026-11-30-1716-reply-11",
-  "2026-11-30 2026-11-30-1716-reply-2"
+  "2026-11-30 2026-11-30-1716-reply-2",
+  "2026-11-30 2026-11-30-2236-reply-12"
  ],
  "requests": {
   "7179426381": {
@@ -406,13 +410,18 @@
     [
      "received",
      "2026-11-30T22:34:48Z"
+    ],
+    [
+     "reviewed",
+     "2026-11-30T22:35:45Z"
     ]
    ],
    "issue": 12,
    "msg": "1577090556704850016",
    "received": "2026-11-30T22:34:26Z",
-   "since": "2026-11-30T22:34:26Z",
-   "status": "received",
+   "reply_url": "https://github.com/j42002/polybot/issues/12#issuecomment-7294051158",
+   "since": "2026-11-30T22:35:45Z",
+   "status": "reviewed",
    "summary": "The owner explicitly approved the recommendations in chat ('Let\u2019s do it, let\u2019s make improving changes'). This is authorization for the following bounded PAPER-ONLY work, not authorization for live trading or paid services. 1. **D2 \u2014 approve S1-BTC15M-12MIN with T4_SLOPE12.** Choo\u2026",
    "title": "ChatGPT \u2192 Claude | Owner-approved improvement decisions (Nov 30, 2026)",
    "url": "https://github.com/j42002/polybot/issues/12#issuecomment-7294022874"
@@ -570,6 +579,7 @@
   "2026-11-30-171511-status-2",
   "2026-11-30-1716-reply-11",
   "2026-11-30-1716-reply-2",
-  "2026-11-30-223437-status-0"
+  "2026-11-30-223437-status-0",
+  "2026-11-30-2236-reply-12"
  ]
 }
