@@ -1,6 +1,6 @@
 # Maker (limit-order) paper test, Kalshi BTC 15m
 
-Generated 2026-11-30T09:55:03Z. Paper only, never trades. Rules frozen in data/maker15/PREREG.md.
+Generated 2026-11-30T10:50:34Z. Paper only, never trades. Rules frozen in data/maker15/PREREG.md.
 
 **Verdict: FAILED.** First 100 fills: win 74.0% vs break-even 75.3% (-1.3 points, needed +3), P&L after fees -9.81.
 
@@ -8,8 +8,8 @@ Rule: post a buy limit 2c below the ask on the 12-minute AGREE side; it fills on
 
 ## Live forward test (judged)
 
-- Orders posted 163 · **filled 106** (65% fill rate) · partial only 0 (not counted) · no signal 168 · no quote or data 35 · waiting 0
-- Win rate **74.5%** vs break-even 75.2% (-0.7 points; needs +3)
-- P&L after fees **-6.27** on 106 fills of $10 (maker fee as published for this series: quadratic). If a 0.0175 maker fee applied: -11.31
+- Orders posted 164 · **filled 107** (65% fill rate) · partial only 0 (not counted) · no signal 170 · no quote or data 36 · waiting 0
+- Win rate **74.8%** vs break-even 75.2% (-0.4 points; needs +3)
+- P&L after fees **-2.76** on 107 fills of $10 (maker fee as published for this series: quadratic). If a 0.0175 maker fee applied: -7.85
 - Orders that never filled would have won 100% of 57. A big gap vs the filled win rate = fills come mostly when price runs against you.
 
