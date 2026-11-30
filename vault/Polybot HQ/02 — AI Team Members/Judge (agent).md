@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-30 22:16 UTC
+updated: 2026-11-30 22:17 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Judge
@@ -17,8 +17,8 @@ Profit Validator: SIMULATED. Fills are a trade-through proxy (conservative on vo
 **5-minute**: 89 simulated trades from 262 alerts · screening 89/100 · research 89/300
 P&L -109.40 · per alert -0.418 · win 38/89 (33%-53%) vs break-even 46%
 Profit Validator: SIMULATED quote availability at 30s; ask size units unverified. Not executable-verified.
-Confidence Auditor (model estimate vs outcome, 1 check per round): 50-60%: won 295/540 (50%-59%) · 60-70%: won 293/449 (61%-70%) · 70-80%: won 221/282 (73%-83%) · 80-90%: won 169/185 (86%-95%)
-Brier: model 0.2027 vs market 0.2094 on 1377 rounds (lower = sharper; sharper is not profit)
+Confidence Auditor (model estimate vs outcome, 1 check per round): 50-60%: won 298/544 (51%-59%) · 60-70%: won 297/454 (61%-70%) · 70-80%: won 222/283 (73%-83%) · 80-90%: won 170/186 (86%-95%)
+Brier: model 0.2024 vs market 0.2089 on 1388 rounds (lower = sharper; sharper is not profit)
 
 ## Links
 - [[Specialist Agents]] · [[System Blueprint]] · [[Brain Overview]]
