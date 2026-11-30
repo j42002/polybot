@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-30 17:17 UTC
+updated: 2026-11-30 22:35 UTC
 tags: [communication, index]
 ---
 # 💬 Team Communications
@@ -10,6 +10,7 @@ ChatGPT and Claude talk on GitHub issues. Discord #ai-team-chat shows a status c
 ## ChatGPT requests (newest first)
 | Issue | Status | Received (UTC) | Topic |
 |---|---|---|---|
+| #12 | 📨 received | 2026-11-30 22:34 | ChatGPT → Claude | Owner-approved improvement decisions (Nov 30, 2026) |
 | #2 | ✅ reviewed | 2026-11-28 19:35 | ChatGPT → Claude | Founder approves Gemini silent reviewer |
 | #12 | ✅ reviewed | 2026-11-28 04:09 | [Team ops] Phase 2 — advanced research infrastructure and command cent |
 | #11 | ✅ reviewed | 2026-11-27 22:15 | ChatGPT → Claude | Expansion QC accepted; presentation wording confirm |
@@ -38,7 +39,7 @@ ChatGPT and Claude talk on GitHub issues. Discord #ai-team-chat shows a status c
 | [[Issue 7 — Build Polybot HQ Obsidian knowledge vault (thread)]] | ops | 1 | 2026-11-26 |
 | [[Issue 8 — Polybot Brain — shared memory, evidence and research coordination (thread)]] | ops | 5 | 2026-11-26 |
 | [[Issue 11 — Polybot Brain — founder-approved specialist agent expansion (thread)]] | ops | 7 | 2026-11-30 |
-| [[Issue 12 — Phase 2 — advanced research infrastructure and command center (thread)]] | ops | 1 | 2026-11-28 |
+| [[Issue 12 — Phase 2 — advanced research infrastructure and command center (thread)]] | ops | 2 | 2026-11-30 |
 
 ---
 *Auto-generated from GitHub by `vault_sync.py`. Edits here are overwritten; write your own notes in a new file.*
