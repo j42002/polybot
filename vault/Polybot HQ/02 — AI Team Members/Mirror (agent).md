@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-30 09:45 UTC
+updated: 2026-11-30 22:16 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Mirror
@@ -16,9 +16,9 @@ tags: [agents, agents/implemented]
 | Settlement | BRTI 60s average | BRTI 60s average |
 | Settlement agreement (Phase 1) | 696/696 windows identical | |
 Matched events on two venues are the same event, not independent evidence.
-Live snapshots at the maker decision time: 223 · Polymarket US quote found: 202 · missing {'event_none': 21}
-Same moment: the two reads are at most 0.06s apart.
-Maker's chosen side, ask on both venues: 88 pairs · Polymarket minus Kalshi: median +0.0c, mean -0.5c · Polymarket cheaper 39, same 14, Kalshi cheaper 35 · gaps of 5c or more: 19
+Live snapshots at the maker decision time: 275 · Polymarket US quote found: 249 · missing {'event_none': 26}
+Same moment: the two reads are at most 0.07s apart.
+Maker's chosen side, ask on both venues: 96 pairs · Polymarket minus Kalshi: median +0.0c, mean -0.4c · Polymarket cheaper 43, same 15, Kalshi cheaper 38 · gaps of 5c or more: 19
 Quoted prices before fees. Small sample: descriptive only, no PASS/FAIL rule.
 Polymarket US feeCoefficient seen live: 15m [0.11] · 5m [0.11] (the 5m bot scores with 0.095)
 

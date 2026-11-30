@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-30 09:45 UTC
+updated: 2026-11-30 22:16 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Chronos
@@ -9,9 +9,9 @@ tags: [agents, agents/implemented]
 > Coverage timeline, gaps, versions, provenance
 
 ## Latest findings
-Maker windows logged 363 of ~363 in its span · coverage gaps over 22 min: 0
-5m settled rounds recorded 1375 · gaps over 7.5 min: 44 (longest 1.2 h)
-5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 127}
+Maker windows logged 415 of ~415 in its span · coverage gaps over 22 min: 0
+5m settled rounds recorded 1513 · gaps over 7.5 min: 50 (longest 1.2 h)
+5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 157}
 Provenance: 5m prices = Polymarket US gateway (/bbo, /book fallback) · 5m winners = Polymarket US settlementPx · BTC = Coinbase · maker quotes = Kalshi /markets list · maker fills = Kalshi public trades · 15m history = Kalshi candles (Phase 1).
 
 ## Links

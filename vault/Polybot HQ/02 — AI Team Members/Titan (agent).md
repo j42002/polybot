@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-30 09:45 UTC
+updated: 2026-11-30 22:16 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Titan
@@ -10,9 +10,9 @@ tags: [agents, agents/implemented]
 > Folded in: Liquidity Intelligence
 
 ## Latest findings
-5m: 30s ask size logged on 232/232 alerts · size >= $10 at 30s: 209 yes / 23 no / 0 unknown. **Size units are not verified against the app, so 5m P&L is quote-availability only.**
+5m: 30s ask size logged on 262/262 alerts · size >= $10 at 30s: 235 yes / 27 no / 0 unknown. **Size units are not verified against the app, so 5m P&L is quote-availability only.**
 Maker: through-volume / order size on fills: min 12x, median 16754x (volume never the constraint)
-Maker quote freshness (from the read-only audit): recorded ask >5c from same-second prints on 57/153 orders; marketable at post 22/153
+Maker quote freshness (from the read-only audit): recorded ask >5c from same-second prints on 65/169 orders; marketable at post 27/169
 
 ## Links
 - [[Specialist Agents]] · [[System Blueprint]] · [[Brain Overview]]

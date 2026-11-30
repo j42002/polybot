@@ -1,12 +1,12 @@
 ---
 polybot_auto: true
-updated: 2026-11-30 22:15 UTC
+updated: 2026-11-30 22:16 UTC
 tags: [brain, status]
 ---
 # System Status
 
 > [!important] PAPER_ONLY · LIVE EXECUTION DISABLED · budget $0
-> Source of truth: `data/system/status.json` (generated 2026-11-30T22:15:55Z, SHA `a03e0d3`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
+> Source of truth: `data/system/status.json` (generated 2026-11-30T22:16:28Z, SHA `65d7646`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
 
 ## Experiments
 - 5m (frozen v18+): 89/100 screening · 89/300 research · -109.4 after fees · win 43% vs break-even 46% · max drawdown -157.53
@@ -19,7 +19,7 @@ tags: [brain, status]
 
 | Data | State | Age |
 |---|---|---|
-| 5m tickets | OK | 1.18h (limit 8h) |
+| 5m tickets | OK | 1.19h (limit 8h) |
 | maker15 orders | OK | 0.32h (limit 3h) |
 | mirror quotes | OK | 0.32h (limit 3h) |
 
