@@ -40,10 +40,10 @@
    "tests": [
     "tests/test_status.py"
    ],
-   "evidence": "generated in team-checks",
+   "evidence": "team-checks run 46525267789: 38/38 tests, status.json committed, maker-100 posted once",
    "blocker": "",
    "owner_decision_needed": "",
-   "last_sha": ""
+   "last_sha": "a03e0d3"
   },
   {
    "id": "C1-fee-registry",
@@ -64,7 +64,7 @@
    "evidence": "line A reproduces -109.40 exactly",
    "blocker": "",
    "owner_decision_needed": "",
-   "last_sha": ""
+   "last_sha": "a03e0d3"
   },
   {
    "id": "C2-fee-report-line",
@@ -104,7 +104,7 @@
    "evidence": "17 tests; 5 planted bugs caught",
    "blocker": "",
    "owner_decision_needed": "",
-   "last_sha": ""
+   "last_sha": "a03e0d3"
   },
   {
    "id": "D2-s1-trend-definition",
@@ -160,7 +160,7 @@
    "evidence": "root cause: GEMINI_API_KEY secret empty in run 46506067106",
    "blocker": "",
    "owner_decision_needed": "",
-   "last_sha": ""
+   "last_sha": "a03e0d3"
   },
   {
    "id": "E2-gemini-key",
@@ -193,7 +193,7 @@
    "evidence": "",
    "blocker": "",
    "owner_decision_needed": "",
-   "last_sha": ""
+   "last_sha": "a03e0d3"
   },
   {
    "id": "F2-category-live-scan",
@@ -231,7 +231,7 @@
    "evidence": "",
    "blocker": "",
    "owner_decision_needed": "",
-   "last_sha": ""
+   "last_sha": "a03e0d3"
   },
   {
    "id": "G2-mirror-depth",
