@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-30 17:17 UTC
+updated: 2026-11-30 22:15 UTC
 tags: [history]
 ---
 # 🗓️ Project Timeline
@@ -55,6 +55,24 @@ Built from the git history (routine data commits left out). Newest first.
 - `5bd12be` maker15 data 2026-11-30T16:24Z
 - `da2c83c` maker15 audit 2026-11-30T16:42Z
 - `efa7a7a` vault sync 2026-11-30T17:15Z
+- `bb24417` vault sync 2026-11-30T17:17Z
+- `85990ad` maker15 data 2026-11-30T17:19Z
+- `3be0df5` mirror15 data 2026-11-30T17:19Z
+- `ae5e265` maker15 data 2026-11-30T18:15Z
+- `2248c37` mirror15 data 2026-11-30T18:15Z
+- `4987b51` mirror15 data 2026-11-30T19:10Z
+- `a7438b1` maker15 data 2026-11-30T19:10Z
+- `abf6966` mirror15 data 2026-11-30T20:06Z
+- `8b4c883` maker15 data 2026-11-30T20:06Z
+- `bd6cad4` mirror15 data 2026-11-30T21:02Z
+- `abb717c` maker15 data 2026-11-30T21:02Z
+- `300f628` maker15 data 2026-11-30T21:57Z
+- `0acb68a` mirror15 data 2026-11-30T21:57Z
+- `8201e40` Repo audit (file/line refs) + safety tests: no secrets, no order path, no wallet, no geoblock bypass, live disabled
+- `becb0c2` Fee registry, audit and sensitivity; freeze test for judged fee formulas
+- `424ea53` Strategy #1 prereg DRAFT + typed harness + offline digital twin + report (no collection)
+- `4005385` Gemini: LATE/timeout/429/malformed handling, timing log; root cause of silence = empty GEMINI_API_KEY secret
+- `a03e0d3` Canonical status.json, Claude context packet/backlog, one-time milestones, category matrix, vault/CyberHQ/T-Embed
 
 ## 2026-11-29
 - `f08157d` vault sync 2026-11-29T00:10Z
