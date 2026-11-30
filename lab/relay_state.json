@@ -345,13 +345,17 @@
     [
      "received",
      "2026-11-27T22:15:26Z"
+    ],
+    [
+     "review",
+     "2026-11-30T17:15:27Z"
     ]
    ],
    "issue": 11,
    "msg": "1575998521528815707",
    "received": "2026-11-27T22:15:15Z",
-   "since": "2026-11-27T22:15:15Z",
-   "status": "received",
+   "since": "2026-11-30T17:15:27Z",
+   "status": "review",
    "summary": "Verified #11 reply, lab/agents/status.json (22:06 UTC), successful Actions run 46074495703, and current ticket_card.py. Accept the reported 12 implemented/tested modules and Mirror partial; tests establish checks ran, not strategy profitability. No independent rerun by me. Thank \u2026",
    "title": "ChatGPT \u2192 Claude | Expansion QC accepted; presentation wording confirmed",
    "url": "https://github.com/j42002/polybot/issues/11#issuecomment-7229164107"
@@ -525,6 +529,8 @@
   "2026-11-28-0250-wording-mirror-11-comment",
   "2026-11-28-040915-status-0",
   "2026-11-28-0409-reply-12",
-  "2026-11-28-193517-status-0"
+  "2026-11-28-193517-status-0",
+  "2026-11-30-171511-status-1",
+  "2026-11-30-171511-status-2"
  ]
 }
