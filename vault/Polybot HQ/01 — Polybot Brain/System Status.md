@@ -1,12 +1,12 @@
 ---
 polybot_auto: true
-updated: 2026-12-01 00:07 UTC
+updated: 2026-12-01 01:30 UTC
 tags: [brain, status]
 ---
 # System Status
 
 > [!important] PAPER_ONLY · LIVE EXECUTION DISABLED · budget $0
-> Source of truth: `data/system/status.json` (generated 2026-12-01T00:07:32Z, SHA `342d33e`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
+> Source of truth: `data/system/status.json` (generated 2026-12-01T01:30:20Z, SHA `6411eae`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
 
 ## Experiments
 - 5m (frozen v18+): 89/100 screening · 89/300 research · -109.4 after fees · win 43% vs break-even 46% · max drawdown -157.53
@@ -19,9 +19,9 @@ tags: [brain, status]
 
 | Data | State | Age |
 |---|---|---|
-| 5m tickets | OK | 3.04h (limit 8h) |
-| maker15 orders | OK | 0.43h (limit 3h) |
-| mirror quotes | OK | 0.43h (limit 3h) |
+| 5m tickets | OK | 0.67h (limit 8h) |
+| maker15 orders | OK | 0.81h (limit 3h) |
+| mirror quotes | OK | 0.81h (limit 3h) |
 
 ## Owner decisions open
 - **C2-fee-report-line**: Add the observed-fee (0.11) line to data/report.md as a labelled sensitivity line, or keep it only in lab/fees/SENSITIVITY.md?
