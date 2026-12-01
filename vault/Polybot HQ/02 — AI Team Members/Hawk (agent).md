@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-30 22:16 UTC
+updated: 2026-12-01 17:17 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Hawk
@@ -12,15 +12,15 @@ tags: [agents, agents/implemented]
 ## Latest findings
 | Test | Regime | posted | filled | win of fills | P&L per posted |
 |---|---|---|---|---|---|
-| maker | 1-min BTC move low | 58 | 37 | 62% | -1.75 |
-| maker | 1-min BTC move mid | 57 | 40 | 75% | +0.76 |
-| maker | 1-min BTC move high | 57 | 35 | 86% | +0.96 |
-| maker | distance to target low | 58 | 49 | 57% | -0.46 |
-| maker | distance to target mid | 57 | 35 | 80% | +0.11 |
-| maker | distance to target high | 57 | 28 | 96% | +0.31 |
-| 5m | BTC volatility low | 88 alerts | 41 buyable at 30s | picks right 55% | -45.44 total |
-| 5m | BTC volatility mid | 87 alerts | 24 buyable at 30s | picks right 63% | +12.88 total |
-| 5m | BTC volatility high | 87 alerts | 24 buyable at 30s | picks right 56% | -76.84 total |
+| maker | 1-min BTC move low | 63 | 41 | 63% | -1.51 |
+| maker | 1-min BTC move mid | 62 | 44 | 70% | +0.24 |
+| maker | 1-min BTC move high | 62 | 39 | 87% | +1.00 |
+| maker | distance to target low | 63 | 53 | 60% | +0.19 |
+| maker | distance to target mid | 62 | 39 | 74% | -0.69 |
+| maker | distance to target high | 62 | 32 | 94% | +0.20 |
+| 5m | BTC volatility low | 95 alerts | 45 buyable at 30s | picks right 56% | -53.06 total |
+| 5m | BTC volatility mid | 95 alerts | 25 buyable at 30s | picks right 61% | -3.26 total |
+| 5m | BTC volatility high | 94 alerts | 24 buyable at 30s | picks right 61% | -53.07 total |
 Cells are small and regimes were cut after the fact: description, not findings.
 
 ## Links

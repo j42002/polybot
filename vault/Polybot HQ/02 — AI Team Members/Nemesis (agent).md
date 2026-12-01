@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-30 22:16 UTC
+updated: 2026-12-01 17:17 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Nemesis
@@ -11,11 +11,11 @@ tags: [agents, agents/implemented]
 
 ## Latest findings
 **Challenges**
-- Maker signal right on 83% of 172 posted orders, but the same AGREE signal won 78.1% (break-even 80.9%) on 2022 historical trades. Expect regression toward history.
-- Adverse selection: fill rate 58% when right vs 100% when wrong. Unfilled 'wins' are not earnings.
-- Price risk: 43 fills at 85c+ earn about +0.91 each when right; one loss costs up to -9.96. A high win rate on expensive contracts can still lose.
-- Independence: 172 orders over 5 calendar day(s). Few independent periods: one regime can explain it all.
-- 5m survivorship: picks right on 58% of all alerts but 43% of the ones still buyable at 30s.
+- Maker signal right on 82% of 187 posted orders, but the same AGREE signal won 78.1% (break-even 80.9%) on 2022 historical trades. Expect regression toward history.
+- Adverse selection: fill rate 59% when right vs 100% when wrong. Unfilled 'wins' are not earnings.
+- Price risk: 48 fills at 85c+ earn about +0.87 each when right; one loss costs up to -9.96. A high win rate on expensive contracts can still lose.
+- Independence: 187 orders over 6 calendar day(s). Few independent periods: one regime can explain it all.
+- 5m survivorship: picks right on 59% of all alerts but 43% of the ones still buyable at 30s.
 
 **Every loss (Loss Intelligence)**
 | Test | Market | Entry | P&L | Time | Context | Context | Fill |
@@ -49,6 +49,10 @@ tags: [agents, agents/implemented]
 | maker | M-26NOV300300-00 | Down at 0.33 x30 | -9.90 | 02h ET | move 31 | dist 1 | filled +1s |
 | maker | M-26NOV300630-30 | Up at 0.72 x13 | -9.36 | 06h ET | move 13 | dist 7 | filled +5s |
 | maker | M-26NOV300815-15 | Down at 0.56 x17 | -9.52 | 08h ET | move 44 | dist 23 | filled +1s |
+| maker | M-26NOV302015-15 | Down at 0.71 x14 | -9.94 | 20h ET | move 0 | dist 60 | filled +1s |
+| maker | M-26NOV302300-00 | Down at 0.82 x12 | -9.84 | 22h ET | move 17 | dist 48 | filled +1s |
+| maker | M-26DEC010515-15 | Down at 0.84 x11 | -9.24 | 05h ET | move 11 | dist 53 | filled +10s |
+| maker | M-26DEC010800-00 | Up at 0.87 x11 | -9.57 | 07h ET | move 10 | dist 97 | filled +4s |
 | 5m | 1-25-2005z | Up at 0.3 | -10.66 | 15h ET | alert 0.42 cap 0.52 | 237.3s left | - |
 | 5m | 1-25-2240z | Up at 0.33 | -10.64 | 17h ET | alert 0.37 cap 0.5 | 205.2s left | - |
 | 5m | 1-26-0755z | Up at 0.39 | -10.58 | 02h ET | alert 0.37 cap 0.41 | 238.1s left | - |
@@ -100,6 +104,9 @@ tags: [agents, agents/implemented]
 | 5m | 1-30-1655z | Down at 0.43 | -10.54 | 11h ET | alert 0.35 cap 0.43 | 206.4s left | - |
 | 5m | 1-30-1705z | Down at 0.3 | -10.66 | 12h ET | alert 0.38 cap 0.42 | 206.4s left | - |
 | 5m | 1-30-2050z | Down at 0.23 | -10.73 | 15h ET | alert 0.42 cap 0.49 | 237.1s left | - |
+| 5m | 2-01-0615z | Down at 0.36 | -10.61 | 01h ET | alert 0.37 cap 0.46 | 207.4s left | - |
+| 5m | 2-01-0650z | Down at 0.27 | -10.69 | 01h ET | alert 0.38 cap 0.45 | 237.1s left | - |
+| 5m | 2-01-0815z | Down at 0.23 | -10.73 | 03h ET | alert 0.38 cap 0.44 | 235.2s left | - |
 
 ## Links
 - [[Specialist Agents]] · [[System Blueprint]] · [[Brain Overview]]
