@@ -1,10 +1,10 @@
-# Claude context packet (generated 2026-11-30T22:17:15Z, SHA 5a8dc7a)
+# Claude context packet (generated 2026-12-01T17:17:26Z, SHA ab184f3)
 
 Read this, `PROJECT_INSTRUCTIONS.md` and `lab/claude/BACKLOG.json`. Do not re-read the repo to learn state.
 
 - Mode: PAPER_ONLY · live execution DISABLED · budget $0
-- 5m (frozen v18+): 89/100 screening, 89/300 research · -109.40 after fees · win 43% vs break-even 46%
-- Maker15 (frozen): 112 fills · first-100 verdict FAILED · all fills -2.92
+- 5m (frozen v18+): 94/100 screening, 94/300 research · -109.39 after fees · win 43% vs break-even 45%
+- Maker15 (frozen): 124 fills · first-100 verdict FAILED · all fills -18.17
 - Strategy #1: AWAITING_OWNER_TREND_DEFINITION (trend definition PENDING_OWNER_APPROVAL)
 - Agents: 13/13 green · tests: {'state': 'PASS', 'passed': 38, 'failed': 0}
 - Gemini: NO_KEY (GEMINI_API_KEY secret is empty in the 5m run (run 46506067106); no requests made)

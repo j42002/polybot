@@ -15,7 +15,7 @@
    "Titan": "\ud83d\udfe2",
    "Velocity": "\ud83d\udfe2"
   },
-  "generated": "2026-11-30 22:17 UTC",
+  "generated": "2026-12-01 17:17 UTC",
   "green": 13,
   "total": 13
  },
@@ -44,33 +44,33 @@
  "budget": "$0",
  "experiments": {
   "five_min": {
-   "breakeven": 46,
+   "breakeven": 45,
    "ci95_per_trade": [
-    -3.62,
-    1.16
+    -3.51,
+    1.18
    ],
-   "expired_alerts": 173,
+   "expired_alerts": 190,
    "fee_judged": 0.095,
    "max_drawdown": -157.53,
-   "pnl_after_fees": -109.4,
+   "pnl_after_fees": -109.39,
    "research_target": 300,
    "screening_target": 100,
-   "trades": 89,
+   "trades": 94,
    "verdict_rule": "nothing judged before 300 settled simulated trades; 100 is a screening look",
    "version_rule": "v18+ frozen (agent.py MODEL_FROZEN)",
    "win_rate": 43
   },
   "maker15": {
-   "fills": 112,
+   "fills": 124,
    "first100": {
     "breakeven": 75.3,
     "pnl": -9.81,
     "win": 74.0
    },
    "milestone": 100,
-   "no_quote_or_data": 60,
-   "pnl_after_fees_all": -2.92,
-   "posted": 172,
+   "no_quote_or_data": 98,
+   "pnl_after_fees_all": -18.17,
+   "posted": 187,
    "verdict": "FAILED",
    "verdict_rule": "first 100 fills: win rate must beat break-even by +3 points (data/maker15/PREREG.md)"
   },
@@ -88,21 +88,21 @@
   "observed_5m": [
    "0.11"
   ],
-  "snapshot_utc": "2026-11-30T22:17:15Z"
+  "snapshot_utc": "2026-12-01T17:17:26Z"
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 1.2,
+   "latest_age_h": 1.29,
    "limit_h": 8,
    "state": "OK"
   },
   "maker15 orders": {
-   "latest_age_h": 0.34,
+   "latest_age_h": 0.84,
    "limit_h": 3,
    "state": "OK"
   },
   "mirror quotes": {
-   "latest_age_h": 0.34,
+   "latest_age_h": 0.84,
    "limit_h": 3,
    "state": "OK"
   }
@@ -112,7 +112,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-11-30T22:17:15Z",
+ "generated_utc": "2026-12-01T17:17:26Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": "F2-category-live-scan",
@@ -138,7 +138,7 @@
    "question": "Maker test failed at 100 fills. Keep it running unchanged as observation, or stop it?"
   }
  ],
- "repo_sha": "5a8dc7a75353c38aa41cb01a3ede70fc0d65d6e7",
+ "repo_sha": "ab184f31bb68b76463584e341eb97234652a89f4",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",
