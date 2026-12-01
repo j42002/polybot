@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-11-30 23:12 UTC
+updated: 2026-12-01 00:07 UTC
 tags: [experiment, experiment/5m, status/running]
 ---
 # ⏱️ 5-Minute Experiment (v18, frozen)
@@ -16,17 +16,17 @@ Polymarket US *BTC Up or Down 5 min*: does the frozen model's win chance beat th
 - Experiment rows start at agent v18. Older versions had measurement bugs and are excluded.
 - Only FILLABLE quotes count as trades. Break-even includes the 0.095 taker fee.
 
-## Latest numbers (2026-11-30 23:11 UTC)
+## Latest numbers (2026-12-01 00:07 UTC)
 Strategy and model are frozen during this experiment. Older versions had known measurement bugs and are excluded.
 
-**Data:** 1471 settled rounds observed · 267 alerts (262 delivered) · **89 simulated trades**. Rounds observed are not trades.
+**Data:** 1482 settled rounds observed · 267 alerts (262 delivered) · **89 simulated trades**. Rounds observed are not trades.
 
-1. **Settlement disagreement:** 58/1434 valid rounds (4.0%) where Coinbase points at the wrong winner · missing 82
-2. **Model vs market accuracy (Brier, lower is better):** model 0.1582 vs market 0.1604 on 1471 rounds -> model sharper
+1. **Settlement disagreement:** 58/1445 valid rounds (4.0%) where Coinbase points at the wrong winner · missing 82
+2. **Model vs market accuracy (Brier, lower is better):** model 0.1581 vs market 0.1601 on 1482 rounds -> model sharper
 3. **Simulated profit after fees:** -109.40 on 89 trades of $10 · win rate 43% vs break-even 46%, 95% range per trade -3.62 to +1.16
 4. **Quote available at simulated tap (size not verified):** 5s 133/262 · 10s 129/262 · 20s 116/262 · 30s 89/262
 5. **Max drawdown:** -157.53
-6. **Loop health and missing data:** 138 runs, stalls over 5s 19/227645 loops, longest BTC price gap 21.8s · checks with no market quote 172/7205 (book fallback used 2938) · bad close samples 33 · undelivered alerts 5 · unconfirmed price checks 0
+6. **Loop health and missing data:** 139 runs, stalls over 5s 19/229295 loops, longest BTC price gap 21.8s · checks with no market quote 173/7258 (book fallback used 2954) · bad close samples 33 · undelivered alerts 5 · unconfirmed price checks 0
 7. **Gemini:** not enabled or no opinions yet
 
 **Thresholds (reported separately, never merged):** screening milestone 89/100 (set by Jacob 2026-11-26: a first look, not proof) · research target 89/300 (pre-registered: nothing is judged before 300 separate settled rounds with simulated trades).
