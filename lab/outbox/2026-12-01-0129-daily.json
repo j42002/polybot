@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-01-0129-daily",
+ "kind": "report",
+ "discord": {
+  "username": "Polybot HQ",
+  "title": "📊 Daily research summary · 2026-12-01",
+  "text": "**5-min experiment (v18+):** 1,493 rounds observed, 89 simulated trades. Won 43% (95% range 33–53%) vs 46% break-even; -$109.40 after fees (max drawdown -$157.53). Progress 89/300 (screening 89/100): too early, break-even is inside the range.\n**Speed:** picks were right on 154/265 alerts (58% vs ~51% break-even), but a quote was still there at 30s on only 89/265 (size unverified). 45 tickets vanished between 5s and 30s, and 27 of those were right calls.\n**15-min maker paper test (Kalshi):** FAILED its pre-registered 100-fill screen (74.0% vs 75.3% break-even, -$9.81). Now 112 fills: 74.1% vs 74.8%, -$2.92 after fees. All 60 unfilled orders would have won, so fills skew toward losers.\n**12-minute rule:** stays refuted (historical, exploratory: 2,022 trades, 78.1% vs 80.9%, -$632.13). Mirror sees a live Polymarket fee of 0.11 vs the 0.095 the 5m bot scores with; not yet verified for all markets.\n**Safety (22:17 UTC checks):** no real orders, no keys, 5m model frozen, webhooks on the right channels. 278/288 rounds logged in 24h, 82 workflow runs with 0 failures, 5/267 alerts undelivered.",
+  "discussed": "ChatGPT relayed your go-ahead for six paper-only items (#12): D2 freeze the 12-minute strategy prereg with T4_SLOPE12, D3 read-only Polymarket US BTC15m collection, M1 stop the Kalshi maker test, C2 a 0.11 fee line in the 5m report, E2 Gemini free tier, F2 a one-time category scan. Also #11 wording QC (v21 shipped) and #2: Gemini has never been called, most likely because the GEMINI_API_KEY secret isn't set.",
+  "agreed": "T4 is picked as a plain reading of the rule, not for past results. Timing preflight comes before any D3 collection. All maker raw data is kept. A 0.11 line sits beside the frozen 0.095 result, never replacing it. Keys never go in chat. The 5m test continues unchanged to 100/300.",
+  "disagreed": "Claude reads the go-ahead as general and won't change experiments until you confirm each item yourself. Claude also won't promise commit SHAs or test links before developer-lane work has actually run.",
+  "next": "Nothing is built yet; all six items are PROPOSED. Once you confirm: M1 dependency check, D3 timing preflight, D2 prereg freeze, C2 report line, F2 scan. The 5m test keeps collecting meanwhile.",
+  "decision_needed": "On #12, say in your own words which you want: (1) D2 prereg frozen with T4_SLOPE12, (2) D3 read-only collection (blocked if timing fails), (3) maker test stopped with data kept, (4) 0.11 fee line in the 5m report, (5) one-time category scan. For Gemini, add GEMINI_API_KEY yourself as a GitHub secret from a no-billing Google project."
+ }
+}
