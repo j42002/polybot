@@ -52,5 +52,13 @@ def test_milestones_once_and_only_after_delivery(monkeypatch, tmp_path):
 def test_maker_stopped_and_not_watched_for_freshness():
     m = sb.maker(MAKER)
     assert m["state"] == "STOPPED" and m["stopped"] == "2026-12-02"
-    assert set(sb.FRESH_LIMIT_H) == {"5m tickets"}                     # stopped collectors must not raise STALE alarms
+    assert set(sb.FRESH_LIMIT_H) == {"5m tickets", "SAFE signals"}     # stopped collectors must not raise STALE alarms
     assert not os.path.exists(os.path.join(ROOT, ".github", "workflows", "maker15.yml"))
+
+
+def test_safe5_status_parser():
+    rep = ("**Verdict: NOT JUDGED (need 300 trades).** Screening look 12/100\n"
+           "- Signals seen: 20 · settled: 18 · **trades at +10s: 12** · no trade: 6\n- **P&L after fees -3.40** at $10 a trade")
+    s5 = sb.safe5(rep)
+    assert (s5["state"], s5["trades"], s5["pnl_after_fees"], s5["verdict"]) == ("COLLECTING", 12, -3.40, "NOT JUDGED (need 300 trades)")
+    assert sb.safe5("")["state"] == "NOT_STARTED"

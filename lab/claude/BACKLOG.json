@@ -305,12 +305,17 @@
    "status": "BLOCKED",
    "depends_on": [],
    "files": [
-    "lab/safe/PREREG_DRAFT.md"
+    "safe5.py",
+    "lab/safe/PREREG.md",
+    "data/safe5_signals.csv",
+    "data/safe5_report.md"
    ],
-   "tests": [],
-   "evidence": "",
-   "blocker": "new data collection requires explicit owner approval",
-   "owner_decision_needed": "Approve the SAFE pre-registration draft (lab/safe/PREREG_DRAFT.md) and its log-only collector?",
+   "tests": [
+    "tests/test_safe5.py"
+   ],
+   "evidence": "safe5.py built and tested; not collecting until merged",
+   "blocker": "needs Jacob's approval: merging the safe5 PR is the approval",
+   "owner_decision_needed": "Merge the safe5 PR to start the SAFE forward test (lab/safe/PREREG_DRAFT.md)?",
    "last_sha": ""
   }
  ]

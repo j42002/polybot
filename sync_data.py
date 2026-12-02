@@ -24,6 +24,7 @@ KEYS = {
     "tickets.csv": ("t_start",),
     "loop_stats.csv": ("run_utc",),
     "closes.csv": ("slug",),
+    "safe5_signals.csv": ("t_start",),
 }
 # fingerprint lists: union of lines
 UNION_LINES = {"account_seen.txt", "gemini_log.jsonl"}

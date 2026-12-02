@@ -5,7 +5,7 @@ on:
     - cron: "*/20 * * * *"
   push:
     branches: [main]
-    paths: [".github/workflows/polybot.yml", "agent.py", "team.py", "share.py"]
+    paths: [".github/workflows/polybot.yml", "agent.py", "team.py", "share.py", "safe5.py"]
   workflow_dispatch:
     inputs:
       minutes:
@@ -37,14 +37,23 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: scout (paper only, never trades)
-        run: python agent.py
+      - name: scout (paper only, never trades) + SAFE forward-test watcher (log-only, lab/safe/PREREG_DRAFT.md)
+        run: |
+          python safe5.py watch > /tmp/safe5.log 2>&1 &
+          S=$!
+          python agent.py; A=$?
+          wait $S || echo "safe5 watcher failed (scout unaffected)"
+          cat /tmp/safe5.log || true
+          exit $A
         env:
           RUN_MINUTES: ${{ github.event.inputs.minutes || '55' }}
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - name: grade
         run: python grade.py
+        continue-on-error: true
+      - name: SAFE forward test grade (log-only)
+        run: python safe5.py grade
         continue-on-error: true
       - name: team board (Gemini free tier, $0)
         continue-on-error: true

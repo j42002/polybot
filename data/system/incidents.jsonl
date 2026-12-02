@@ -1,0 +1,1 @@
+{"action": "marked NOT_STARTED", "component": "SAFE signals", "result": "reported", "rule": "status_build.freshness", "symptom": "freshness STALE -> NOT_STARTED (age Noneh, limit 8h)", "ts": "2026-12-02T16:45:48Z"}

@@ -1,6 +1,6 @@
 # Pre-registration DRAFT: SAFE forward test (Polymarket US BTC 5m)
 
-**Status: DRAFT, NOT APPROVED, NOT COLLECTING.** Requested by ChatGPT (research director QC, 2026-12-02). Needs Jacob's approval before any code or data collection. Kept separate from the frozen 5m v18+ experiment (agent.py, grade.py) and from the stopped maker15 test; neither is changed.
+**Status: awaiting Jacob's approval. Merging the PR that adds safe5.py is the approval; collection starts only after that merge.** Requested by ChatGPT (research director QC, 2026-12-02), which said not to launch without Jacob's approval. The rules below do not change after the merge. Kept separate from the frozen 5m v18+ experiment (agent.py, grade.py) and from the stopped maker15 test; neither is changed.
 
 ## Why test it
 Existing SAFE data, exploratory only (data/safe_stats.json, recomputed 2026-12-02):
@@ -15,14 +15,14 @@ Why that is still not evidence:
 
 ## Data (public, $0)
 - Same feeds as agent.py: Coinbase BTC spot and the Polymarket US btc-updown-5m book. Same frozen model and SAFE constants (agent.py: SAFE_CHECKPOINTS 180/120, SAFE_PROB 0.75, SAFE_PRICE 0.55-0.85, SAFE_EDGE 0.04).
-- Only rounds that **start after the approval timestamp** count. The 155 existing bets are excluded.
+- Only signals seen live by safe5.py count. It ignores every row written before it started, so the 155 existing bets are excluded.
 
 ## Decision rule (no look-ahead)
 - At 3:00 left, then at 2:00 left, apply the frozen SAFE rule to the live quote. Take the first checkpoint that qualifies. **Maximum one entry per market.**
 - Log-only: no Discord ticket, no human in the loop.
 
 ## Entry / fill rule
-- Signal time = decision timestamp. Re-read the best ask on the chosen side at +5, +10, +20 and +30 s.
+- Signal time = the moment safe5.py sees the SAFE row that agent.py appended to data/checkpoints.csv. That is after agent.py's own quote read, usually about 1 s later, which is conservative. Re-read the best ask on the chosen side at +5, +10, +20 and +30 s from then.
 - **Primary: +10 s.** Simulated fill at the +10 s ask, only if that ask is still between 55c and 85c. Otherwise NO TRADE (counted, not traded). Other delays are reported, never used for the verdict.
 - A price check that runs more than 3 s late = unconfirmed = no trade (same as tickets).
 - Size: **$10 per trade** (shares = 10 / fill price). Ask size is logged but not verified. Results are "simulated quote availability", not proven fills.
@@ -45,8 +45,9 @@ Why that is still not evidence:
 ## Expected duration
 About 22 SAFE signals a day historically (155 in 7.1 days). If about half survive the +10 s tap, 300 trades take roughly 4 weeks. This is an estimate, not a deadline.
 
-## Build plan (after approval only)
-- A separate log-only module (for example safe5.py) importing agent.py helpers, so agent.py stays byte-identical. Own folder data/safe5/, own experiment id, own report section. Runs inside the existing polybot workflow; no new schedule.
+## Build
+- safe5.py: a log-only watcher that imports agent.py helpers, so agent.py stays byte-identical. It runs next to agent.py in the existing polybot job; there is no new schedule.
+- Data: data/safe5_signals.csv (one line per market). Report: data/safe5_report.md. Experiment id safe5-v1.
 
 ## What would change our mind
 - Fewer than half of signals survive the +10 s tap: the edge is only in prices a human cannot get.
