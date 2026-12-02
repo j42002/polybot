@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-02 16:46 UTC
+updated: 2026-12-02 17:07 UTC
 tags: [history]
 ---
 # 🗓️ Project Timeline
@@ -52,6 +52,10 @@ Built from the git history (routine data commits left out). Newest first.
 - `35fa777` Apply ChatGPT QC verdict: stop maker15, QC fixes, SAFE pre-registration draft
 - `81e9fc3` STOPPED.md: final numbers live in report.md (in-flight run may add orders)
 - `ff48162` vault sync 2026-12-02T16:39Z
+- `dffc3f7` safe5: SAFE forward test with a +10s simulated tap (log-only, starts on merge)
+- `2196795` vault sync 2026-12-02T16:46Z
+- `67e1b74` safe5: apply ChatGPT SAFE QC review before any data is collected
+- `645a957` maker15 audit 2026-12-02T17:04Z
 
 ## 2026-12-01
 - `ba6f2f1` vault sync 2026-12-01T00:07Z

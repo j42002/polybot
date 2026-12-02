@@ -1,13 +1,13 @@
 ---
 polybot_auto: true
-updated: 2026-12-02 16:46 UTC
+updated: 2026-12-02 17:07 UTC
 tags: [results, agents]
 ---
 # 🧭 Agent Findings (latest)
 
 # Polybot HQ specialist agents
 
-Generated 2026-12-02 16:39 UTC. Deterministic Python checks, read-only, $0. Status 🟢 = self-test with planted failures passed AND the check ran on real data in this run. Nothing here changes a strategy or experiment.
+Generated 2026-12-02 16:56 UTC. Deterministic Python checks, read-only, $0. Status 🟢 = self-test with planted failures passed AND the check ran on real data in this run. Nothing here changes a strategy or experiment.
 
 | | Agent | Folded in | Job | Self-test | Flags |
 |---|---|---|---|---|---|
@@ -29,26 +29,26 @@ Existing roles keep their duties: Data Auditor (team_checks.py), Quant Analyst (
 
 ## Velocity (+ Expiration Guard)
 
-Delivered alerts watched: 312 · first price-crossing slot: 5s 157, 10s 9, 20s 14, 30s 32, 45s 14, 60s 15, none 71
+Delivered alerts watched: 313 · first price-crossing slot: 5s 158, 10s 9, 20s 14, 30s 32, 45s 14, 60s 15, none 71
 Crossed only after the 30s deadline (45/60s): 29 · of those scored EXPIRED at 30s despite a 30s ask under the cap: **0** (must be 0)
 30s check lateness: worst +0.90s (trusted up to +3s) · rows with no 30s check: 0
 Discord delivery: median 658 ms, worst 3913 ms
-Picks right 186/312 · same 100 tickets at every delay: 5s -144.10 · 10s -146.08 · 20s -140.74 · 30s -127.91 · dropouts 5s→30s: 55 (right 35)
+Picks right 187/313 · same 100 tickets at every delay: 5s -144.10 · 10s -146.08 · 20s -140.74 · 30s -127.91 · dropouts 5s→30s: 55 (right 35)
 v20 (Nov 27): the card now says CLOSED at 30s; later checks are kept as diagnostics and no longer edit the card.
 v21 (Nov 28): wording only: 'model estimate' instead of 'win chance', no buy-now language, paper window close time on the card.
 
 ## Titan (+ Liquidity Intelligence)
 
-5m: 30s ask size logged on 312/312 alerts · size >= $10 at 30s: 279 yes / 33 no / 0 unknown. **Size units are not verified against the app, so 5m P&L is quote-availability only.**
+5m: 30s ask size logged on 313/313 alerts · size >= $10 at 30s: 280 yes / 33 no / 0 unknown. **Size units are not verified against the app, so 5m P&L is quote-availability only.**
 Maker: through-volume / order size on fills: min 12x, median 21506x (volume never the constraint)
 Maker quote freshness (from the read-only audit): recorded ask >5c from same-second prints on 85/205 orders; marketable at post 38/205
 
 ## Ghost (+ Market Stability Monitor (data))
 
-5m checks with no market quote: 234/9501 (2.5%)
-Up+Down asks outside 0.95-1.15 (broken or stale book): 1/8350
-Coinbase proxy disagrees with the official settlement: 70/1893 rounds (proxy only; official winner is used for scoring)
-Runs whose longest BTC price gap exceeded 10s: 7/182
+5m checks with no market quote: 241/9555 (2.5%)
+Up+Down asks outside 0.95-1.15 (broken or stale book): 1/8393
+Coinbase proxy disagrees with the official settlement: 70/1905 rounds (proxy only; official winner is used for scoring)
+Runs whose longest BTC price gap exceeded 10s: 7/183
 Maker: stale recorded quotes 85/205 (see Titan)
 
 ## Hawk (+ Market Stability Monitor (regimes))
@@ -63,7 +63,7 @@ Maker: stale recorded quotes 85/205 (see Titan)
 | maker | distance to target high | 75 | 33 | 91% | +0.04 |
 | 5m | BTC volatility low | 105 alerts | 48 buyable at 30s | picks right 55% | -67.13 total |
 | 5m | BTC volatility mid | 104 alerts | 26 buyable at 30s | picks right 63% | +37.15 total |
-| 5m | BTC volatility high | 103 alerts | 26 buyable at 30s | picks right 60% | -97.93 total |
+| 5m | BTC volatility high | 104 alerts | 26 buyable at 30s | picks right 61% | -97.93 total |
 Cells are small and regimes were cut after the fact: description, not findings.
 
 ## Judge (+ Confidence Auditor, Profit Validator)
@@ -72,11 +72,11 @@ Cells are small and regimes were cut after the fact: description, not findings.
 P&L -115.55 · **per posted order -0.51** (95% by 4-hour blocks: -1.19 to +0.22, 35 blocks)
 Win of fills 101/147 = 68.7% (95% 61%-76%) vs break-even 72.9% · contract-weighted 57.6% vs 62.7%
 Profit Validator: SIMULATED. Fills are a trade-through proxy (conservative on volume) but posted limits used stale quotes on some orders; queue position unknown. Not executable-verified.
-**5-minute**: 100 simulated trades from 312 alerts · screening 100/100 · research 100/300
-P&L -127.91 · per alert -0.410 · win 42/100 (33%-52%) vs break-even 45%
+**5-minute**: 100 simulated trades from 313 alerts · screening 100/100 · research 100/300
+P&L -127.91 · per alert -0.409 · win 42/100 (33%-52%) vs break-even 45%
 Profit Validator: SIMULATED quote availability at 30s; ask size units unverified. Not executable-verified.
-Confidence Auditor (model estimate vs outcome, 1 check per round): 50-60%: won 388/705 (51%-59%) · 60-70%: won 409/611 (63%-71%) · 70-80%: won 289/366 (74%-83%) · 80-90%: won 243/268 (87%-94%)
-Brier: model 0.2011 vs market 0.2060 on 1827 rounds (lower = sharper; sharper is not profit)
+Confidence Auditor (model estimate vs outcome, 1 check per round): 50-60%: won 392/712 (51%-59%) · 60-70%: won 410/614 (63%-70%) · 70-80%: won 291/368 (75%-83%) · 80-90%: won 243/268 (87%-94%)
+Brier: model 0.2012 vs market 0.2063 on 1835 rounds (lower = sharper; sharper is not profit)
 
 ## Nemesis (+ Loss Intelligence)
 
@@ -207,8 +207,8 @@ Assumes the observed fill rates (when right / when wrong) and price mix stay the
 ## Chronos
 
 Maker windows logged 585 of ~585 in its span · coverage gaps over 22 min: 0
-5m settled rounds recorded 2007 · gaps over 7.5 min: 65 (longest 1.2 h)
-5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 207}
+5m settled rounds recorded 2019 · gaps over 7.5 min: 65 (longest 1.2 h)
+5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 208}
 Provenance: 5m prices = Polymarket US gateway (/bbo, /book fallback) · 5m winners = Polymarket US settlementPx · BTC = Coinbase · maker quotes = Kalshi /markets list · maker fills = Kalshi public trades · 15m history = Kalshi candles (Phase 1).
 
 ## Mirror
@@ -229,9 +229,9 @@ Polymarket US feeCoefficient seen live: 15m [0.11] · 5m [0.11] (the 5m bot scor
 ## Overwatch (+ Mechanic)
 
 No health flags.
-Workflows active in the last 24h: 7 · runs 63 · failed 0
-5m tickets data: last update 0.9 h ago (limit 6 h)
-vault: last update 0.0 h ago (limit 6 h)
+Workflows active in the last 24h: 7 · runs 62 · failed 0
+5m tickets data: last update 0.2 h ago (limit 6 h)
+vault: last update 0.2 h ago (limit 6 h)
 Relay: 16 requests tracked, 0 cards waiting for Discord
 
 ## Genesis
