@@ -37,7 +37,7 @@
    "id": "E2-gemini-key"
   },
   {
-   "blocker": "new data collection requires explicit owner approval",
+   "blocker": "needs Jacob's approval: merging the safe5 PR is the approval",
    "id": "S2-safe-forward-test"
   }
  ],
@@ -80,6 +80,16 @@
   "phase1_15m": {
    "confirmed_by": "Jacob 2026-11-26",
    "state": "FINISHED_REFUTED"
+  },
+  "safe5": {
+   "experiment": "safe5-v1",
+   "pnl_after_fees": null,
+   "prereg": "lab/safe/PREREG_DRAFT.md",
+   "research_target": 300,
+   "screening_target": 100,
+   "state": "NOT_STARTED",
+   "trades": 0,
+   "verdict": null
   }
  },
  "fees": {
@@ -95,9 +105,14 @@
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 1.83,
+   "latest_age_h": 1.93,
    "limit_h": 8,
    "state": "OK"
+  },
+  "SAFE signals": {
+   "latest_age_h": null,
+   "limit_h": 8,
+   "state": "NOT_STARTED"
   }
  },
  "gemini": {
@@ -105,7 +120,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-12-02T16:39:52Z",
+ "generated_utc": "2026-12-02T16:45:48Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": "F2-category-live-scan",
@@ -128,10 +143,10 @@
   },
   {
    "id": "S2-safe-forward-test",
-   "question": "Approve the SAFE pre-registration draft (lab/safe/PREREG_DRAFT.md) and its log-only collector?"
+   "question": "Merge the safe5 PR to start the SAFE forward test (lab/safe/PREREG_DRAFT.md)?"
   }
  ],
- "repo_sha": "d9bfe2070e98cdf5a88904bc5e81da4f6adf45e2",
+ "repo_sha": "9e984e2ad001db7bcbddb0284fb8f74bc16c3600",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",

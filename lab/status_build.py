@@ -21,7 +21,8 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 SYS = P("data", "system")
-FRESH_LIMIT_H = {"5m tickets": ("data/tickets.csv", "t_start", 8)}   # maker15 + mirror15 stopped 2026-12-02: no longer collecting
+FRESH_LIMIT_H = {"5m tickets": ("data/tickets.csv", "t_start", 8),   # maker15 + mirror15 stopped 2026-12-02: no longer collecting
+                 "SAFE signals": ("data/safe5_signals.csv", "t_seen", 8)}
 MAKER_STOPPED = "2026-12-02"
 
 
@@ -85,13 +86,20 @@ def maker(report):
             "state": "STOPPED", "stopped": MAKER_STOPPED, "stop_note": "data/maker15/STOPPED.md"}
 
 
+def safe5(report):
+    return {"experiment": "safe5-v1", "state": "COLLECTING" if report else "NOT_STARTED", "prereg": "lab/safe/PREREG_DRAFT.md",
+            "trades": num(r"trades at \+10s: (\d+)", report, int) or 0, "screening_target": 100, "research_target": 300,
+            "pnl_after_fees": num(r"P&L after fees ([+-]\d+(?:\.\d+)?)\*\*", report),
+            "verdict": num(r"\*\*Verdict: (.+?)\.\*\*", report, str)}
+
+
 def freshness(now):
     out = {}
     for name, (path, col, limit) in FRESH_LIMIT_H.items():
         vals = [float(r[col]) for r in rows(path) if (r.get(col) or "").replace(".", "", 1).isdigit()]
         age = (now - max(vals)) / 3600 if vals else None
         out[name] = {"latest_age_h": round(age, 2) if age is not None else None, "limit_h": limit,
-                     "state": "OK" if age is not None and age <= limit else "STALE"}
+                     "state": "OK" if age is not None and age <= limit else "STALE" if os.path.exists(P(path)) else "NOT_STARTED"}
     return out
 
 
@@ -166,7 +174,8 @@ def build(now=None):
         "generated_utc": datetime.fromtimestamp(now, timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "repo_sha": sha(), "mode": "PAPER_ONLY", "live_execution": "DISABLED", "budget": "$0",
         "experiments": {"five_min": five_min(read("data/report.md")), "maker15": maker(read("data/maker15/report.md")),
-                        "phase1_15m": {"state": "FINISHED_REFUTED", "confirmed_by": "Jacob 2026-11-26"}},
+                        "phase1_15m": {"state": "FINISHED_REFUTED", "confirmed_by": "Jacob 2026-11-26"},
+                        "safe5": safe5(read("data/safe5_report.md"))},
         "strategy1": strategy1(), "agents": agents(), "gemini": gemini_state(), "tests": tests_state(),
         "fees": {"judged_5m": 0.095, "observed_5m": list((fees.get("polymarket_us_btc5m") or {}).get("values", {}).keys()),
                  "observed_15m": list((fees.get("polymarket_us_btc15m") or {}).get("values", {}).keys()),
@@ -191,6 +200,7 @@ def packet(st, backlog):
          f"win {f['win_rate']}% vs break-even {f['breakeven']}%" if f.get("trades") is not None else "- 5m: report not found",
          f"- Maker15 (STOPPED {m.get('stopped')}, archived): {m['fills']} fills · first-100 verdict {m['verdict']} · all fills {m['pnl_after_fees_all']:+.2f}"
          if m.get("fills") is not None else "- Maker15: report not found",
+         f"- SAFE forward test (safe5-v1): {st['experiments']['safe5']['state']} · {st['experiments']['safe5']['trades']}/300 trades",
          f"- Strategy #1: {st['strategy1']['state']} (trend definition {st['strategy1']['trend_definition']})",
          f"- Agents: {st['agents']['green']}/{st['agents']['total']} green · tests: {st['tests']}",
          f"- Gemini: {g['state']}" + (f" ({g.get('detail')})" if g.get("detail") else ""),
