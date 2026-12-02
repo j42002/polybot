@@ -1,19 +1,19 @@
 # SAFE forward test (safe5)
 
-Updated 2026-12-02 22:22 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
+Updated 2026-12-02 23:19 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
 
 **Verdict: NOT JUDGED (need 300 trades).** Screening look 0/100 (no verdict) · research target 0/300. The verdict uses only the first 300 trades in time order.
 
-- Signals seen: 1 · settled: 1 · **trades at +10s: 0** · no trade (moved out of the 55-85c band or unconfirmed): 1
+- Signals seen: 2 · settled: 2 · **trades at +10s: 0** · no trade (moved out of the 55-85c band or unconfirmed): 2
 
 ## Every delay graded on its own (diagnostic; the primary stays +10s)
 
 | Simulated tap | Still buyable | Settled trades | P&L ($10 each) | Unconfirmed |
 |---|---|---|---|---|
-| +5s | 1/1 | 1 | +5.28 | 0 |
-| +10s (primary) | 0/1 | 0 | +0.00 | 0 |
-| +20s | 0/1 | 0 | +0.00 | 0 |
-| +30s | 0/1 | 0 | +0.00 | 0 |
+| +5s | 2/2 | 2 | +8.05 | 0 |
+| +10s (primary) | 0/2 | 0 | +0.00 | 0 |
+| +20s | 0/2 | 0 | +0.00 | 0 |
+| +30s | 0/2 | 0 | +0.00 | 0 |
 
 ## Data health
 
