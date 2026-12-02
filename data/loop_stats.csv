@@ -170,3 +170,4 @@ run_utc,version,minutes,ticks,median_ms,p95_ms,max_ms,stalls_5s,stall_secs,worst
 2026-12-02T02:53:09Z,polybot agent v21,55.0,1650,17,35,2233,0,0,,account=0;decide=2;results=1;spot=33;team=0;watchers=0,4.2,0
 2026-12-02T03:48:29Z,polybot agent v21,55.0,1650,23,79,215,0,0,,account=0;decide=4;results=1;spot=43;team=0;watchers=0,2.2,0
 2026-12-02T04:43:49Z,polybot agent v21,55.0,1650,13,33,132,0,0,,account=0;decide=2;results=1;spot=23;team=0;watchers=0,2.1,0
+2026-12-02T05:39:08Z,polybot agent v21,55.0,1650,15,50,1760,0,0,,account=0;decide=7;results=1;spot=28;team=0;watchers=0,2.2,0
