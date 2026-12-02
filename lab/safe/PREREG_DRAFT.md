@@ -22,10 +22,14 @@ Why that is still not evidence:
 - Log-only: no Discord ticket, no human in the loop.
 
 ## Entry / fill rule
-- Signal time = the moment safe5.py sees the SAFE row that agent.py appended to data/checkpoints.csv. That is after agent.py's own quote read, usually about 1 s later, which is conservative. Re-read the best ask on the chosen side at +5, +10, +20 and +30 s from then.
+- Signal time = the moment safe5.py sees the SAFE row that agent.py appended to data/checkpoints.csv, taken **before** any network call. That is after agent.py's own quote read, usually about 1 s later, which is conservative. Re-read the best ask on the chosen side at +5, +10, +20 and +30 s from then.
+- **Stale signal:** a row seen more than 10 s after agent.py logged it is rejected and never becomes a trade (counted in the report).
 - **Primary: +10 s.** Simulated fill at the +10 s ask, only if that ask is still between 55c and 85c. Otherwise NO TRADE (counted, not traded). Other delays are reported, never used for the verdict.
-- A price check that runs more than 3 s late = unconfirmed = no trade (same as tickets).
-- Size: **$10 per trade** (shares = 10 / fill price). Ask size is logged but not verified. Results are "simulated quote availability", not proven fills.
+- A price check whose answer arrives more than 3 s late = unconfirmed = no trade (same as tickets). This is also the stale-quote rule.
+- A price check at or after the round's close = unconfirmed = no trade.
+- **Edge rule timing:** SAFE's 4c edge is checked once, at the signal, by agent.py. It is **not** re-checked at entry. The model's edge at the entry price is logged and reported as a diagnostic only; it never filters a trade.
+- Every delay is graded on its own, whatever the +10 s result was. The other delays are diagnostics and never replace the primary.
+- Size: **$10 per trade** (shares = 10 / fill price). Ask size is logged but not verified. Results are "simulated quote availability", not proof that $10 could actually be filled.
 
 ## Fees
 - Judged at the Polymarket US taker fee used for the 5m experiment: 0.095 × p × (1 − p) per share.
@@ -34,12 +38,12 @@ Why that is still not evidence:
 ## Scoring and verdict
 - Unit: one settled market with a simulated fill. Settlement per Polymarket US result.
 - Screening look at 100 trades: reported only, **no verdict, no rule changes**.
-- Research target: **300 distinct settled paper trades.**
+- Research target: **300 distinct settled paper trades.** The verdict uses **only the first 300 eligible trades in time order** (by round start). Later trades are reported separately and never change it.
 - Primary metric: **P&L after fees** at the +10 s tap.
-- PASS: total P&L > 0 **and** the lower 95% bound of mean P&L per trade > 0.
+- PASS: total P&L > 0 **and** the lower 95% bound of mean P&L per trade > 0, with the bound **clustered by 4-hour block of round start**, because consecutive BTC rounds can be correlated. The simple (independent-trades) bound is reported as a diagnostic only.
 - FAIL: total P&L ≤ 0.
 - Anything else: INCONCLUSIVE (no extension without a new pre-registration).
-- Also reported: win rate vs average break-even, fill rate at each delay, max drawdown, results by checkpoint (3:00 vs 2:00), fee-0.11 sensitivity.
+- Also reported: win rate vs average break-even, P&L per trade and per settled signal (no-trades count as $0), fill rate and P&L at each delay, max drawdown, results by checkpoint (3:00 vs 2:00), fee-0.11 sensitivity, and data health (stale signals, failed market lookups, unconfirmed checks, duplicate markets).
 - No rule, threshold, model or fee change during the test. Any change ends the cohort and starts a new, separately labelled one.
 
 ## Expected duration
@@ -53,3 +57,6 @@ About 22 SAFE signals a day historically (155 in 7.1 days). If about half surviv
 - Fewer than half of signals survive the +10 s tap: the edge is only in prices a human cannot get.
 - P&L ≤ 0 at 300: SAFE is refuted and archived.
 - Positive only at 0.095 but negative at 0.11: report as fee-fragile; not a PASS for real use.
+
+## Revision log
+- 2026-12-02, before any data was collected: ChatGPT's SAFE QC review asked for these changes: independent grading per delay, signal time taken before the market lookup, stale-signal and after-close rejection, verdict locked to the first 300 trades, CI clustered by 4-hour block, and the edge-timing and liquidity wording. The +10 s primary was kept. Merging the PR that makes these changes is Jacob's approval.
