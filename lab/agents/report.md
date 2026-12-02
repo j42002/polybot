@@ -1,6 +1,6 @@
 # Polybot HQ specialist agents
 
-Generated 2026-12-02 16:51 UTC. Deterministic Python checks, read-only, $0. Status 🟢 = self-test with planted failures passed AND the check ran on real data in this run. Nothing here changes a strategy or experiment.
+Generated 2026-12-02 16:56 UTC. Deterministic Python checks, read-only, $0. Status 🟢 = self-test with planted failures passed AND the check ran on real data in this run. Nothing here changes a strategy or experiment.
 
 | | Agent | Folded in | Job | Self-test | Flags |
 |---|---|---|---|---|---|
@@ -223,8 +223,8 @@ Polymarket US feeCoefficient seen live: 15m [0.11] · 5m [0.11] (the 5m bot scor
 
 No health flags.
 Workflows active in the last 24h: 7 · runs 62 · failed 0
-5m tickets data: last update 0.1 h ago (limit 6 h)
-vault: last update 0.1 h ago (limit 6 h)
+5m tickets data: last update 0.2 h ago (limit 6 h)
+vault: last update 0.2 h ago (limit 6 h)
 Relay: 16 requests tracked, 0 cards waiting for Discord
 
 ## Genesis

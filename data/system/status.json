@@ -15,7 +15,7 @@
    "Titan": "\ud83d\udfe2",
    "Velocity": "\ud83d\udfe2"
   },
-  "generated": "2026-12-02 16:51 UTC",
+  "generated": "2026-12-02 16:56 UTC",
   "green": 13,
   "total": 13
  },
@@ -101,11 +101,11 @@
   "observed_5m": [
    "0.11"
   ],
-  "snapshot_utc": "2026-12-02T16:51:56Z"
+  "snapshot_utc": "2026-12-02T16:56:53Z"
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 0.87,
+   "latest_age_h": 0.95,
    "limit_h": 8,
    "state": "OK"
   },
@@ -120,7 +120,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-12-02T16:51:56Z",
+ "generated_utc": "2026-12-02T16:56:53Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": "F2-category-live-scan",
@@ -146,7 +146,7 @@
    "question": "Merge the safe5 PR to start the SAFE forward test (lab/safe/PREREG_DRAFT.md)?"
   }
  ],
- "repo_sha": "deec8a6e3c4f78835432ccc6b1faad3398969ca6",
+ "repo_sha": "b4a8bffcb60c6c4cef64f550a663719e2a322c92",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",
@@ -156,7 +156,7 @@
  },
  "tests": {
   "failed": 0,
-  "passed": 45,
+  "passed": 53,
   "state": "PASS"
  },
  "workflows": [

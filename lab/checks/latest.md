@@ -1,12 +1,12 @@
-# Team checks · 2026-12-02 16:51 UTC
+# Team checks · 2026-12-02 16:56 UTC
 
 Deterministic Python checks, $0, read-only.
 
 ## 🟡 Data Auditor
 
-- ✅ 5m rounds observed in the last 24h: 277/288 (96%)
+- ✅ 5m rounds observed in the last 24h: 276/288 (96%)
 - ✅ duplicate checkpoint rows (v18+): 0
-- ✅ checks with no market quote (24h): 58/1347
+- ✅ checks with no market quote (24h): 57/1342
 - ✅ rows with unreadable timestamps: 0
 - ✅ close samples with gaps (>6s hole or <20 samples): 41/2009
 - ⚠️ alerts that failed delivery (v18+): 6/319
