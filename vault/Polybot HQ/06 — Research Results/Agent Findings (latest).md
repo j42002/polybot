@@ -1,13 +1,13 @@
 ---
 polybot_auto: true
-updated: 2026-12-02 16:39 UTC
+updated: 2026-12-02 16:46 UTC
 tags: [results, agents]
 ---
 # 🧭 Agent Findings (latest)
 
 # Polybot HQ specialist agents
 
-Generated 2026-12-02 16:37 UTC. Deterministic Python checks, read-only, $0. Status 🟢 = self-test with planted failures passed AND the check ran on real data in this run. Nothing here changes a strategy or experiment.
+Generated 2026-12-02 16:39 UTC. Deterministic Python checks, read-only, $0. Status 🟢 = self-test with planted failures passed AND the check ran on real data in this run. Nothing here changes a strategy or experiment.
 
 | | Agent | Folded in | Job | Self-test | Flags |
 |---|---|---|---|---|---|
@@ -206,7 +206,7 @@ Assumes the observed fill rates (when right / when wrong) and price mix stay the
 
 ## Chronos
 
-Maker windows logged 581 of ~581 in its span · coverage gaps over 22 min: 0
+Maker windows logged 585 of ~585 in its span · coverage gaps over 22 min: 0
 5m settled rounds recorded 2007 · gaps over 7.5 min: 65 (longest 1.2 h)
 5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 207}
 Provenance: 5m prices = Polymarket US gateway (/bbo, /book fallback) · 5m winners = Polymarket US settlementPx · BTC = Coinbase · maker quotes = Kalshi /markets list · maker fills = Kalshi public trades · 15m history = Kalshi candles (Phase 1).
@@ -220,7 +220,7 @@ Provenance: 5m prices = Polymarket US gateway (/bbo, /book fallback) · 5m winne
 | Settlement | BRTI 60s average | BRTI 60s average |
 | Settlement agreement (Phase 1) | 696/696 windows identical | |
 Matched events on two venues are the same event, not independent evidence.
-Live snapshots at the maker decision time: 440 · Polymarket US quote found: 395 · missing {'event_none': 45}
+Live snapshots at the maker decision time: 444 · Polymarket US quote found: 399 · missing {'event_none': 45}
 Same moment: the two reads are at most 0.07s apart.
 Maker's chosen side, ask on both venues: 140 pairs · Polymarket minus Kalshi: median +0.0c, mean -0.1c · Polymarket cheaper 63, same 20, Kalshi cheaper 57 · gaps of 5c or more: 26
 Quoted prices before fees. Small sample: descriptive only, no PASS/FAIL rule.
@@ -230,8 +230,8 @@ Polymarket US feeCoefficient seen live: 15m [0.11] · 5m [0.11] (the 5m bot scor
 
 No health flags.
 Workflows active in the last 24h: 7 · runs 63 · failed 0
-5m tickets data: last update 0.8 h ago (limit 6 h)
-vault: last update 5.4 h ago (limit 6 h)
+5m tickets data: last update 0.9 h ago (limit 6 h)
+vault: last update 0.0 h ago (limit 6 h)
 Relay: 16 requests tracked, 0 cards waiting for Discord
 
 ## Genesis
