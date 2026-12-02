@@ -21,8 +21,8 @@ from datetime import datetime, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
 SYS = P("data", "system")
-FRESH_LIMIT_H = {"5m tickets": ("data/tickets.csv", "t_start", 8), "maker15 orders": ("data/maker15/orders.csv", "order_ts", 3),
-                 "mirror quotes": ("data/mirror15/quotes.csv", "decision_ts", 3)}
+FRESH_LIMIT_H = {"5m tickets": ("data/tickets.csv", "t_start", 8)}   # maker15 + mirror15 stopped 2026-12-02: no longer collecting
+MAKER_STOPPED = "2026-12-02"
 
 
 def read(path, default=""):
@@ -81,7 +81,8 @@ def maker(report):
                          "pnl": num(r"First 100 fills:.*?P&L after fees ([+-]\d+(?:\.\d+)?)", report)},
             "pnl_after_fees_all": num(r"P&L after fees \*\*([+-]\d+(?:\.\d+)?)\*\*", report),
             "no_quote_or_data": num(r"no quote or data (\d+)", report, int),
-            "verdict_rule": "first 100 fills: win rate must beat break-even by +3 points (data/maker15/PREREG.md)"}
+            "verdict_rule": "first 100 fills: win rate must beat break-even by +3 points (data/maker15/PREREG.md)",
+            "state": "STOPPED", "stopped": MAKER_STOPPED, "stop_note": "data/maker15/STOPPED.md"}
 
 
 def freshness(now):
@@ -188,7 +189,7 @@ def packet(st, backlog):
          f"- Mode: {st['mode']} · live execution {st['live_execution']} · budget {st['budget']}",
          f"- 5m (frozen v18+): {f['trades']}/100 screening, {f['trades']}/300 research · {f['pnl_after_fees']:+.2f} after fees · "
          f"win {f['win_rate']}% vs break-even {f['breakeven']}%" if f.get("trades") is not None else "- 5m: report not found",
-         f"- Maker15 (frozen): {m['fills']} fills · first-100 verdict {m['verdict']} · all fills {m['pnl_after_fees_all']:+.2f}"
+         f"- Maker15 (STOPPED {m.get('stopped')}, archived): {m['fills']} fills · first-100 verdict {m['verdict']} · all fills {m['pnl_after_fees_all']:+.2f}"
          if m.get("fills") is not None else "- Maker15: report not found",
          f"- Strategy #1: {st['strategy1']['state']} (trend definition {st['strategy1']['trend_definition']})",
          f"- Agents: {st['agents']['green']}/{st['agents']['total']} green · tests: {st['tests']}",

@@ -314,7 +314,7 @@ def maker_notes(d):
         return
     head = re.search(r"\*\*Verdict: (.+?)\*\*", d["m15"])
     write(f"{F['05']}/15-Minute Maker Test (paper).md",
-          "> [!warning] Running · paper only · rules frozen (data/maker15/PREREG.md)\n"
+          "> [!failure] STOPPED 2026-12-02 · archived unchanged · failed its pre-registered 100-fill rule (data/maker15/STOPPED.md)\n"
           f"> {head.group(1) if head else 'see report'} The 100-fill verdict is a **screening** rule, not proof.\n\n"
           "## What it tests\nA resting buy limit 2c below the ask on the 12-minute AGREE side (Kalshi BTC 15m). "
           "Fills only when later public trades print strictly through the limit for the full size.\n\n"
@@ -322,7 +322,7 @@ def maker_notes(d):
           "Unfilled hypothetical wins are not earned P&L.\n- Same signal as the refuted 12-minute rule (2,022 historical trades, negative). "
           "Compare live results with the taker counterfactual in the audit.\n- Few independent days so far.\n\n"
           f"## Latest report\n{d['m15']}\n\nAudit: [[Maker Test QC Audit]] · Merged via PR #9 (2026-11-26).",
-          tags=["experiment", "experiment/maker15", "status/running"], title="🪤 15-Minute Maker (limit-order) Test")
+          tags=["experiment", "experiment/maker15", "status/stopped"], title="🪤 15-Minute Maker (limit-order) Test")
     write(f"{F['06']}/Maker Test QC Audit.md", d["m15audit"] or "_audit not run yet_", tags=["results", "experiment/maker15", "audit"],
           title="🔍 Maker Test QC Audit")
 

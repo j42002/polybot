@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01 17:17 UTC",
+ "generated": "2026-12-02 16:37 UTC",
  "agents": [
   {
    "key": "velocity",
@@ -12,8 +12,8 @@
    "flags": 0,
    "note": "",
    "summary": [
-    "Delivered alerts watched: 284 · first price-crossing slot: 5s 140, 10s 8, 20s 14, 30s 28, 45s 11, 60s 15, none 68",
-    "Crossed only after the 30s deadline (45/60s): 26 · of those scored EXPIRED at 30s despite a 30s ask under the cap: **0** (must be 0)",
+    "Delivered alerts watched: 312 · first price-crossing slot: 5s 157, 10s 9, 20s 14, 30s 32, 45s 14, 60s 15, none 71",
+    "Crossed only after the 30s deadline (45/60s): 29 · of those scored EXPIRED at 30s despite a 30s ask under the cap: **0** (must be 0)",
     "30s check lateness: worst +0.90s (trusted up to +3s) · rows with no 30s check: 0"
    ]
   },
@@ -25,12 +25,12 @@
    "status": "implemented",
    "emoji": "🟢",
    "self_test": "passed",
-   "flags": 103,
+   "flags": 123,
    "note": "",
    "summary": [
-    "5m: 30s ask size logged on 284/284 alerts · size >= $10 at 30s: 252 yes / 32 no / 0 unknown. **Size units are not verified against the app, so 5m P&L is quote-availability only.**",
-    "Maker: through-volume / order size on fills: min 12x, median 19701x (volume never the constraint)",
-    "Maker quote freshness (from the read-only audit): recorded ask >5c from same-second prints on 72/178 orders; marketable at post 31/178"
+    "5m: 30s ask size logged on 312/312 alerts · size >= $10 at 30s: 279 yes / 33 no / 0 unknown. **Size units are not verified against the app, so 5m P&L is quote-availability only.**",
+    "Maker: through-volume / order size on fills: min 12x, median 21506x (volume never the constraint)",
+    "Maker quote freshness (from the read-only audit): recorded ask >5c from same-second prints on 85/205 orders; marketable at post 38/205"
    ]
   },
   {
@@ -44,9 +44,9 @@
    "flags": 8,
    "note": "",
    "summary": [
-    "5m checks with no market quote: 183/8201 (2.2%)",
-    "Up+Down asks outside 0.95-1.15 (broken or stale book): 1/7255",
-    "Coinbase proxy disagrees with the official settlement: 61/1635 rounds (proxy only; official winner is used for scoring)"
+    "5m checks with no market quote: 234/9501 (2.5%)",
+    "Up+Down asks outside 0.95-1.15 (broken or stale book): 1/8350",
+    "Coinbase proxy disagrees with the official settlement: 70/1893 rounds (proxy only; official winner is used for scoring)"
    ]
   },
   {
@@ -62,7 +62,7 @@
    "summary": [
     "| Test | Regime | posted | filled | win of fills | P&L per posted |",
     "|---|---|---|---|---|---|",
-    "| maker | 1-min BTC move low | 63 | 41 | 63% | -1.51 |"
+    "| maker | 1-min BTC move low | 76 | 50 | 64% | -1.37 |"
    ]
   },
   {
@@ -76,9 +76,9 @@
    "flags": 0,
    "note": "",
    "summary": [
-    "**Maker (15m)**: 124 fills / 187 posted · screening 124/100 fills",
-    "P&L -18.17 · **per posted order -0.10** (95% by 4-hour blocks: -0.79 to +0.62, 30 blocks)",
-    "Win of fills 91/124 = 73.4% (95% 65%-80%) vs break-even 75.4% · contract-weighted 69.0% vs 70.1%"
+    "**Maker (15m)**: 147 fills / 226 posted · screening 147/100 fills",
+    "P&L -115.55 · **per posted order -0.51** (95% by 4-hour blocks: -1.19 to +0.22, 35 blocks)",
+    "Win of fills 101/147 = 68.7% (95% 61%-76%) vs break-even 72.9% · contract-weighted 57.6% vs 62.7%"
    ]
   },
   {
@@ -93,8 +93,8 @@
    "note": "",
    "summary": [
     "**Challenges**",
-    "- Maker signal right on 82% of 187 posted orders, but the same AGREE signal won 78.1% (break-even 80.9%) on 2022 historical trades. Expect regression toward history.",
-    "- Adverse selection: fill rate 59% when right vs 100% when wrong. Unfilled 'wins' are not earnings."
+    "- Maker signal right on 80% of 226 posted orders, but the same AGREE signal won 78.1% (break-even 80.9%) on 2022 historical trades. Expect regression toward history.",
+    "- Adverse selection: fill rate 56% when right vs 100% when wrong. Unfilled 'wins' are not earnings."
    ]
   },
   {
@@ -108,9 +108,9 @@
    "flags": 0,
    "note": "",
    "summary": [
-    "Expected P&L per posted order at the live win rate (82%): -0.01",
-    "…at the historical AGREE win rate (78.1%): **-0.51**",
-    "…with the 0.0175 maker fee at the live rate: -0.04"
+    "Expected P&L per posted order at the live win rate (80%): +0.04",
+    "…at the historical AGREE win rate (78.1%): **-0.14**",
+    "…with the 0.0175 maker fee at the live rate: +0.02"
    ]
   },
   {
@@ -124,9 +124,9 @@
    "flags": 0,
    "note": "",
    "summary": [
-    "Maker windows logged 489 of ~489 in its span · coverage gaps over 22 min: 0",
-    "5m settled rounds recorded 1741 · gaps over 7.5 min: 55 (longest 1.2 h)",
-    "5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 179}"
+    "Maker windows logged 581 of ~581 in its span · coverage gaps over 22 min: 0",
+    "5m settled rounds recorded 2007 · gaps over 7.5 min: 65 (longest 1.2 h)",
+    "5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 207}"
    ]
   },
   {
@@ -153,12 +153,12 @@
    "status": "implemented",
    "emoji": "🟢",
    "self_test": "passed",
-   "flags": 1,
+   "flags": 0,
    "note": "",
    "summary": [
-    "**Flags:** maker15 audit stale (9.7 h, limit 6 h)",
-    "Workflows active in the last 24h: 8 · runs 79 · failed 0",
-    "5m tickets data: last update 0.6 h ago (limit 6 h)"
+    "No health flags.",
+    "Workflows active in the last 24h: 7 · runs 63 · failed 0",
+    "5m tickets data: last update 0.8 h ago (limit 6 h)"
    ]
   },
   {

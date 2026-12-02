@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30",
+ "updated": "2026-12-02",
  "statuses": [
   "TODO",
   "READY",
@@ -252,16 +252,16 @@
    "id": "M1-maker-after-100",
    "title": "Maker test hit its 100-fill milestone and FAILED its pre-registered rule",
    "priority": "A2",
-   "status": "BLOCKED",
+   "status": "DONE",
    "depends_on": [],
    "files": [
-    "maker15.py",
-    "data/maker15/report.md"
+    "data/maker15/STOPPED.md",
+    ".github/workflows/maker15.yml (removed)"
    ],
    "tests": [],
-   "evidence": "first 100 fills: 74.0% vs 75.3% break-even, needed +3; -9.81",
-   "blocker": "owner decision",
-   "owner_decision_needed": "Maker test failed at 100 fills. Keep it running unchanged as observation, or stop it?",
+   "evidence": "Stopped 2026-12-02 (Jacob, ChatGPT QC verdict): workflow removed, data archived unchanged, see data/maker15/STOPPED.md; order-book fix not approved",
+   "blocker": "",
+   "owner_decision_needed": "",
    "last_sha": ""
   },
   {
@@ -279,6 +279,38 @@
    "evidence": "",
    "blocker": "",
    "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "Q1-qc-2026-12-02",
+   "title": "ChatGPT QC items: snapshot labels, audit wording, sizing label, SAFE duplicates, paired Brier test",
+   "priority": "A3",
+   "status": "DONE",
+   "depends_on": [],
+   "files": [
+    "audit_maker15.py",
+    "grade.py",
+    "data/team_board.md"
+   ],
+   "tests": [],
+   "evidence": "team board note 2026-12-02; SAFE 155/155 distinct markets; Brier paired z -0.75 (not significant)",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "S2-safe-forward-test",
+   "title": "SAFE forward test with +10s tap delay, 300 trades, log-only",
+   "priority": "D4",
+   "status": "BLOCKED",
+   "depends_on": [],
+   "files": [
+    "lab/safe/PREREG_DRAFT.md"
+   ],
+   "tests": [],
+   "evidence": "",
+   "blocker": "new data collection requires explicit owner approval",
+   "owner_decision_needed": "Approve the SAFE pre-registration draft (lab/safe/PREREG_DRAFT.md) and its log-only collector?",
    "last_sha": ""
   }
  ]

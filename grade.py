@@ -186,8 +186,9 @@ def build_report(rows, results):
              f"Updated {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} | "
              f"{len(rows)} checkpoints logged | {len(graded)} graded | "
              f"{len({r['slug'] for r in graded})} windows settled", "",
-             "PAPER ONLY. P&L is per $1 share after the taker fee; Total assumes "
-             f"{SHARES} shares per bet. Breakeven = win rate needed after the fee (price + fee).", ""]
+             "PAPER ONLY. Two sizes, never mixed: the research report and tickets risk **$10 per trade** "
+             "(shares = $10 / price); the detail tables below show P&L per $1 share and a Total at "
+             f"**{SHARES} shares per bet**. Breakeven = win rate needed after the fee (price + fee).", ""]
     lines += research_lines(graded, res, rows)
     lines += ["---", "", "# Detail and history (ALL versions, mixed models; for context, not evidence)", ""]
     for cp in sorted({int(r["secs_left"]) for r in graded}, reverse=True):

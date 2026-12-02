@@ -15,7 +15,7 @@
    "Titan": "\ud83d\udfe2",
    "Velocity": "\ud83d\udfe2"
   },
-  "generated": "2026-12-01 17:17 UTC",
+  "generated": "2026-12-02 16:37 UTC",
   "green": 13,
   "total": 13
  },
@@ -37,8 +37,8 @@
    "id": "E2-gemini-key"
   },
   {
-   "blocker": "owner decision",
-   "id": "M1-maker-after-100"
+   "blocker": "new data collection requires explicit owner approval",
+   "id": "S2-safe-forward-test"
   }
  ],
  "budget": "$0",
@@ -46,31 +46,34 @@
   "five_min": {
    "breakeven": 45,
    "ci95_per_trade": [
-    -3.51,
-    1.18
+    -3.55,
+    0.99
    ],
-   "expired_alerts": 190,
+   "expired_alerts": 212,
    "fee_judged": 0.095,
-   "max_drawdown": -157.53,
-   "pnl_after_fees": -109.39,
+   "max_drawdown": -184.12,
+   "pnl_after_fees": -127.91,
    "research_target": 300,
    "screening_target": 100,
-   "trades": 94,
+   "trades": 100,
    "verdict_rule": "nothing judged before 300 settled simulated trades; 100 is a screening look",
    "version_rule": "v18+ frozen (agent.py MODEL_FROZEN)",
-   "win_rate": 43
+   "win_rate": 42
   },
   "maker15": {
-   "fills": 124,
+   "fills": 147,
    "first100": {
     "breakeven": 75.3,
     "pnl": -9.81,
     "win": 74.0
    },
    "milestone": 100,
-   "no_quote_or_data": 98,
-   "pnl_after_fees_all": -18.17,
-   "posted": 187,
+   "no_quote_or_data": 106,
+   "pnl_after_fees_all": -115.55,
+   "posted": 226,
+   "state": "STOPPED",
+   "stop_note": "data/maker15/STOPPED.md",
+   "stopped": "2026-12-02",
    "verdict": "FAILED",
    "verdict_rule": "first 100 fills: win rate must beat break-even by +3 points (data/maker15/PREREG.md)"
   },
@@ -92,18 +95,8 @@
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 1.29,
+   "latest_age_h": 1.8,
    "limit_h": 8,
-   "state": "OK"
-  },
-  "maker15 orders": {
-   "latest_age_h": 0.84,
-   "limit_h": 3,
-   "state": "OK"
-  },
-  "mirror quotes": {
-   "latest_age_h": 0.84,
-   "limit_h": 3,
    "state": "OK"
   }
  },
@@ -112,7 +105,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-12-01T17:17:26Z",
+ "generated_utc": "2026-12-02T16:37:54Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": "F2-category-live-scan",
@@ -134,11 +127,11 @@
    "question": "Create a free Google AI Studio key and paste it as the GEMINI_API_KEY secret?"
   },
   {
-   "id": "M1-maker-after-100",
-   "question": "Maker test failed at 100 fills. Keep it running unchanged as observation, or stop it?"
+   "id": "S2-safe-forward-test",
+   "question": "Approve the SAFE pre-registration draft (lab/safe/PREREG_DRAFT.md) and its log-only collector?"
   }
  ],
- "repo_sha": "ab184f31bb68b76463584e341eb97234652a89f4",
+ "repo_sha": "faf7f6fc2f5385569a5b6b2980339a298f544e05",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",
@@ -156,7 +149,6 @@
   "backtest15",
   "claude-fast",
   "lab",
-  "maker15",
   "polybot",
   "relay",
   "share",

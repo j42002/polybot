@@ -216,12 +216,19 @@ def stats(rows):
     return out
 
 
+def snapshot_end(rows):
+    ts = [int(r["order_ts"]) for r in rows if (r.get("order_ts") or "").isdigit()]
+    return datetime.fromtimestamp(max(ts), timezone.utc).strftime("%Y-%m-%d %H:%M UTC") if ts else "n/a"
+
+
 def main(online=True):
     os.makedirs(OUT, exist_ok=True)
     rows = M.load(M.ORDERS)
     md = ["# maker15 QC audit (read-only)", "",
           f"Generated {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M UTC')} from data/maker15/orders.csv. "
-          "Does not change maker15.py, its rules or its data. Requested in ChatGPT's QC review (PR #9).", ""]
+          "Does not change maker15.py, its rules or its data. Requested in ChatGPT's QC review (PR #9).", "",
+          f"**Snapshot:** {sum(r['status'] in ('FILLED', 'UNFILLED', 'PARTIAL') for r in rows)} posted orders, last order "
+          f"{snapshot_end(rows)}. data/maker15/report.md is its own snapshot; compare the two only at the same order count.", ""]
     if online:
         P = [r for r in rows if r["status"] in ("FILLED", "UNFILLED", "PARTIAL")]
         res = []
@@ -243,6 +250,8 @@ def main(online=True):
                                if x["last_print_before"] is not None) if v is not None]
         errs = [r for r in res if r["error"]]
         mism = [r for r in res if r["status"] != r["recomputed"]]
+        far = [r for r in res if "QUOTE_FAR_FROM_LAST_PRINT" in r["flags"]]
+        far_ok = sum(r["status"] == r["recomputed"] for r in far)
         ages = sorted(r["last_print_age_s"] for r in res if r["last_print_age_s"] is not None)
         md += ["## Integrity audit", "",
                f"- Orders re-checked: {len(res)} · fetch errors: {len(errs)} · incomplete pagination: {fl.get('INCOMPLETE_PAGES', 0)}",
@@ -257,14 +266,15 @@ def main(online=True):
                "", "### Quote staleness (discovered issue: design faithfulness, not fill correctness)", "",
                f"- The ask maker15 records comes from the `/markets` list. On {fl.get('QUOTE_FAR_FROM_LAST_PRINT', 0)}/{len(res)} orders it was more than 5c "
                "from trades printing in the same second, so the posted limit was often not really 'ask minus 2c'. Fill grading stays valid for the "
-               "limit actually posted (53/53 recomputed), but the test is not cleanly testing its stated rule.",
+               f"limit actually posted ({far_ok}/{len(far)} of these orders recompute to the same fill status), but the test is not "
+               "cleanly testing its stated rule.",
                f"- Maker P&L on clean-quote orders: {qpl(clean):+.2f} ({len(clean)} orders) · on flagged-quote orders: {qpl(flagged):+.2f} ({len(flagged)})",
                f"- Marketable-at-post orders would really have executed at once as takers: a taker fee at the limit would cost "
                f"{mk_fee:.2f} in total (and the price could only have been better). Not material to P&L.",
                f"- **Taker counterfactual at the last real print** (instead of the stale ask): {sum(tk_last):+.2f} on {len(tk_last)} orders "
                "vs maker P&L in the headline below. The stale-ask taker line further down is kept for transparency but is not reliable.",
-               "- Proposed fix (needs Jacob's approval, would start a separately labelled cohort): read the ask from the order book "
-               "at post time. Not applied: the running cohort stays frozen.",
+               "- Proposed fix (read the ask from the order book at post time) was NOT approved: the maker test was stopped "
+               "on 2026-12-02 (Jacob, on ChatGPT's QC verdict). Results are archived unchanged.",
                "", "Per-order detail: data/maker15_audit/audit.csv.", ""]
     md += stats(rows)
     with open(os.path.join(OUT, "audit.md"), "w", encoding="utf-8") as f:

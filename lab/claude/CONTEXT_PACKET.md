@@ -1,29 +1,29 @@
-# Claude context packet (generated 2026-12-01T17:17:26Z, SHA ab184f3)
+# Claude context packet (generated 2026-12-02T16:37:54Z, SHA faf7f6f)
 
 Read this, `PROJECT_INSTRUCTIONS.md` and `lab/claude/BACKLOG.json`. Do not re-read the repo to learn state.
 
 - Mode: PAPER_ONLY · live execution DISABLED · budget $0
-- 5m (frozen v18+): 94/100 screening, 94/300 research · -109.39 after fees · win 43% vs break-even 45%
-- Maker15 (frozen): 124 fills · first-100 verdict FAILED · all fills -18.17
+- 5m (frozen v18+): 100/100 screening, 100/300 research · -127.91 after fees · win 42% vs break-even 45%
+- Maker15 (STOPPED 2026-12-02, archived): 147 fills · first-100 verdict FAILED · all fills -115.55
 - Strategy #1: AWAITING_OWNER_TREND_DEFINITION (trend definition PENDING_OWNER_APPROVAL)
 - Agents: 13/13 green · tests: {'state': 'PASS', 'passed': 38, 'failed': 0}
 - Gemini: NO_KEY (GEMINI_API_KEY secret is empty in the 5m run (run 46506067106); no requests made)
 - Fees: judged 5m 0.095 · observed 5m ['0.11'] · 15m ['0.11']
-- Freshness: 5m tickets OK, maker15 orders OK, mirror quotes OK
+- Freshness: 5m tickets OK
 
 ## Owner decisions open
 - C2-fee-report-line: Add the observed-fee (0.11) line to data/report.md as a labelled sensitivity line, or keep it only in lab/fees/SENSITIVITY.md?
 - D2-s1-trend-definition: Is Strategy #1 back on? If yes, which trend definition (T1-T5 in PREREG_DRAFT.md), chosen for a reason other than past results?
 - D3-s1-recorder: Approve a new read-only data-collection job for Strategy #1 (runs inside an existing workflow, no new schedule)?
 - E2-gemini-key: Create a free Google AI Studio key and paste it as the GEMINI_API_KEY secret?
-- M1-maker-after-100: Maker test failed at 100 fills. Keep it running unchanged as observation, or stop it?
+- S2-safe-forward-test: Approve the SAFE pre-registration draft (lab/safe/PREREG_DRAFT.md) and its log-only collector?
 
 ## Blockers
 - C2-fee-report-line: needs owner + research director approval (reporting change on a frozen experiment's report)
 - D2-s1-trend-definition: owner decision; 12-minute rule was refuted on history and new strategy work is paused (Jacob, 2026-11-26)
 - D3-s1-recorder: new data collection requires explicit owner approval
 - E2-gemini-key: only Jacob can create and paste the key (free tier, no billing)
-- M1-maker-after-100: owner decision
+- S2-safe-forward-test: new data collection requires explicit owner approval
 
 ## Next task: F2-category-live-scan
 

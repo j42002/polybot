@@ -1,0 +1,54 @@
+# Pre-registration DRAFT: SAFE forward test (Polymarket US BTC 5m)
+
+**Status: DRAFT, NOT APPROVED, NOT COLLECTING.** Requested by ChatGPT (research director QC, 2026-12-02). Needs Jacob's approval before any code or data collection. Kept separate from the frozen 5m v18+ experiment (agent.py, grade.py) and from the stopped maker15 test; neither is changed.
+
+## Why test it
+Existing SAFE data, exploratory only (data/safe_stats.json, recomputed 2026-12-02):
+- 155 bets, one per market (155 distinct markets, no duplicates). 101 at 3:00 left, 54 at 2:00 left.
+- 153 of 155 come from the frozen v18+ model (single model_id `rw-m1.4-c0.88-b15`). The rule has not changed since v7, which predates v18. So the sample is **not** contaminated by pre-v18 bugs (correction to the earlier "mixed versions" description).
+- v18+ only: hit 85.6% vs break-even 72.2%.
+
+Why that is still not evidence:
+1. **No tap delay.** Bets are priced at the checkpoint quote. SAFE tickets were paused at v10 because late-window favorites reprice faster than a human can tap. The 5m tickets show the same effect: the side was right 60% of the time, but trades lost after the delay.
+2. **Multiple testing.** SAFE is one of about 20 strategy × checkpoint cells in data/report.md, picked after looking.
+3. Size at the ask is not verified, and n = 155 < 300.
+
+## Data (public, $0)
+- Same feeds as agent.py: Coinbase BTC spot and the Polymarket US btc-updown-5m book. Same frozen model and SAFE constants (agent.py: SAFE_CHECKPOINTS 180/120, SAFE_PROB 0.75, SAFE_PRICE 0.55-0.85, SAFE_EDGE 0.04).
+- Only rounds that **start after the approval timestamp** count. The 155 existing bets are excluded.
+
+## Decision rule (no look-ahead)
+- At 3:00 left, then at 2:00 left, apply the frozen SAFE rule to the live quote. Take the first checkpoint that qualifies. **Maximum one entry per market.**
+- Log-only: no Discord ticket, no human in the loop.
+
+## Entry / fill rule
+- Signal time = decision timestamp. Re-read the best ask on the chosen side at +5, +10, +20 and +30 s.
+- **Primary: +10 s.** Simulated fill at the +10 s ask, only if that ask is still between 55c and 85c. Otherwise NO TRADE (counted, not traded). Other delays are reported, never used for the verdict.
+- A price check that runs more than 3 s late = unconfirmed = no trade (same as tickets).
+- Size: **$10 per trade** (shares = 10 / fill price). Ask size is logged but not verified. Results are "simulated quote availability", not proven fills.
+
+## Fees
+- Judged at the Polymarket US taker fee used for the 5m experiment: 0.095 × p × (1 − p) per share.
+- Sensitivity line (reported, not judged): observed fee 0.11.
+
+## Scoring and verdict
+- Unit: one settled market with a simulated fill. Settlement per Polymarket US result.
+- Screening look at 100 trades: reported only, **no verdict, no rule changes**.
+- Research target: **300 distinct settled paper trades.**
+- Primary metric: **P&L after fees** at the +10 s tap.
+- PASS: total P&L > 0 **and** the lower 95% bound of mean P&L per trade > 0.
+- FAIL: total P&L ≤ 0.
+- Anything else: INCONCLUSIVE (no extension without a new pre-registration).
+- Also reported: win rate vs average break-even, fill rate at each delay, max drawdown, results by checkpoint (3:00 vs 2:00), fee-0.11 sensitivity.
+- No rule, threshold, model or fee change during the test. Any change ends the cohort and starts a new, separately labelled one.
+
+## Expected duration
+About 22 SAFE signals a day historically (155 in 7.1 days). If about half survive the +10 s tap, 300 trades take roughly 4 weeks. This is an estimate, not a deadline.
+
+## Build plan (after approval only)
+- A separate log-only module (for example safe5.py) importing agent.py helpers, so agent.py stays byte-identical. Own folder data/safe5/, own experiment id, own report section. Runs inside the existing polybot workflow; no new schedule.
+
+## What would change our mind
+- Fewer than half of signals survive the +10 s tap: the edge is only in prices a human cannot get.
+- P&L ≤ 0 at 300: SAFE is refuted and archived.
+- Positive only at 0.095 but negative at 0.11: report as fee-fragile; not a PASS for real use.
