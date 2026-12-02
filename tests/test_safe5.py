@@ -74,11 +74,15 @@ def test_watch_dry_run(tmp_path, monkeypatch):
                 csv.writer(f).writerow(["1970-01-01T00:16:40Z", "new", "900", "120", "Down", "0.75", "0.06", "m", "v21"])
     monkeypatch.setattr(safe5.time, "sleep", sleep)
     monkeypatch.setattr(safe5.agent, "get_us_market", lambda s, t0: {"mkt": "mkt-new"})
-    monkeypatch.setattr(safe5.agent, "side_quote", lambda s, mkt, side: (0.78, 50.0))
+    monkeypatch.setattr(safe5.agent, "get_us_quotes", lambda s, mkt: {"quote_src": "us_book", "down_ask": 0.78,
+                                                                     "down_ask_size": 50.0, "book_ts": clock["t"] - 0.5})
     safe5.watch(40)
     rows = safe5.load("data/safe5_signals.csv")
     assert [r["slug"] for r in rows] == ["new"]
     assert rows[0]["status"] == "FILLABLE" and rows[0]["fill_price"] == "0.78" and rows[0]["experiment"] == safe5.EXPERIMENT
+    assert rows[0]["quote_age_10"] == "0.5"
+    runs = safe5.load("data/safe5_runs.csv")
+    assert len(runs) == 1 and runs[0]["exit"] == "ok" and runs[0]["signals"] == "1"
 
 
 # ---------- regression tests for ChatGPT's SAFE QC review (2026-12-02) ----------
@@ -129,7 +133,7 @@ def test_stale_signal_rejected_without_quotes(monkeypatch):
 
 
 def test_quote_after_market_close_is_unconfirmed(monkeypatch):
-    monkeypatch.setattr(safe5.agent, "side_quote", lambda s, m, side: (0.7, 10.0))
+    monkeypatch.setattr(safe5.agent, "get_us_quotes", lambda s, m: {"up_ask": 0.7})
     w = {"t_start": "0", "t_seen": 295.0, "mkt": "m", "side": "Up", "signal_status": "OK",
          "asks": {}, "at": {}, "sizes": {}, "closed": {}}
     monkeypatch.setattr(safe5.time, "time", lambda: 305.0)          # round ended at 300
@@ -143,10 +147,10 @@ def test_slow_quote_answer_is_unconfirmed():
 
 
 def test_verdict_locked_to_first_300_in_time_order():
-    lose = [{"t_start": str(i), "result": "LOSS", "pnl10": "-10"} for i in range(300)]
-    win = [{"t_start": str(1000 + i), "result": "WIN", "pnl10": "1000"} for i in range(50)]
-    off, extra = safe5.official(win + lose)                         # input order must not matter
-    assert len(off) == 300 and all(r["result"] == "LOSS" for r in off) and len(extra) == 50
+    lose = [{"t_start": str(i), "status": "FILLABLE", "result": "LOSS", "pnl10": "-10"} for i in range(300)]
+    win = [{"t_start": str(1000 + i), "status": "FILLABLE", "result": "WIN", "pnl10": "1000"} for i in range(50)]
+    off, extra, pending = safe5.official(win + lose)                # input order must not matter
+    assert len(off) == 300 and all(r["result"] == "LOSS" for r in off) and len(extra) == 50 and pending == 0
     assert safe5.verdict(safe5.stats(off)) == "FAIL"
 
 
@@ -164,3 +168,69 @@ def test_edge_at_entry_is_diagnostic_only():
     assert safe5.edge_at("0.8", "Up", 0.7) == round(0.8 - 0.7 - 0.095 * 0.7 * 0.3, 4)
     assert safe5.edge_at("0.2", "Down", 0.7) == round(0.8 - 0.7 - 0.095 * 0.7 * 0.3, 4)
     assert safe5.fill_status(0.84, 10.0, 10) == (0.84, "FILLABLE")   # negative entry edge would not block a fill
+
+
+# ---------- regression tests for ChatGPT's SAFE follow-up (2026-12-02) ----------
+
+def test_verdict_waits_for_earlier_unsettled_trades():
+    rows = [{"t_start": str(i), "status": "FILLABLE", "result": "WIN", "pnl10": "1"} for i in range(1, 301)]
+    rows[0] = {"t_start": "0", "status": "FILLABLE", "result": "", "pnl10": ""}      # oldest trade not settled yet
+    rows.append({"t_start": "5000", "status": "FILLABLE", "result": "WIN", "pnl10": "1"})
+    off, extra, pending = safe5.official(rows)
+    assert pending == 1 and len(off) == 299 and all(int(r["t_start"]) < 5000 for r in off)   # later trade can't fill the gap
+    assert safe5.verdict(safe5.stats(off), pending).startswith("PENDING SETTLEMENT")
+
+
+def test_per_signal_pnl_uses_the_same_rounds(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    os.makedirs("data")
+    rows = [{"t_start": "1", "slug": "a", "signal_status": "OK", "winner": "Up", "status": "FILLABLE", "result": "WIN",
+             "pnl10": "2", "secs_left": "180", "fill_price": "0.7"},
+            {"t_start": "2", "slug": "b", "signal_status": "OK", "winner": "Up", "status": "EXPIRED", "result": "NO_TRADE"},
+            {"t_start": "9", "slug": "c", "signal_status": "OK", "winner": "Up", "status": "EXPIRED", "result": "NO_TRADE"}]
+    monkeypatch.setattr(safe5, "TARGET_N", 1)                         # window = first trade only (round 1)
+    safe5.report(rows, now=10)
+    txt = open("data/safe5_report.md").read()
+    assert "per settled signal +2.00 over the same rounds (1 signals" in txt
+
+
+def test_health_flags_missed_signals_drift_and_unknown_timestamps(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    os.makedirs("data")
+    with open("data/checkpoints.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerows([["t_start", "safe_side"], ["100", "Up"], ["400", "Down"], ["50", "Up"]])   # 50 = before SAFE start
+    monkeypatch.setattr(safe5, "CHECKS", "data/checkpoints.csv")
+    rows = [{"t_start": "100", "signal_status": "OK", "mkt_found": "True", "winner": "Up", "model_id": "other",
+             "ask_10": "0.7", "book_ts_10": "", "status_10": "FILLABLE"}]
+    lines, n = safe5.health(rows, now=200)
+    txt = "\n".join(lines)
+    assert "1 SAFE signals written by agent.py were missed" in txt
+    assert "no venue timestamp" in txt and "frozen settings changed: model_id (logged signals)" in txt and n == 3
+
+
+def test_frozen_settings_match_agent():
+    lines, n = safe5.health([], now=0)
+    assert "unchanged" in lines[-1] and n == 0
+
+
+def test_crash_is_recorded_in_run_log(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    os.makedirs("data")
+
+    def boom(seconds, run):
+        raise RuntimeError("x")
+    monkeypatch.setattr(safe5, "_watch", boom)
+    try:
+        safe5.watch(1)
+    except RuntimeError:
+        pass
+    assert safe5.load("data/safe5_runs.csv")[0]["exit"] == "crash:RuntimeError"
+
+
+def test_unsettled_after_one_hour_is_flagged(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    os.makedirs("data")
+    monkeypatch.setattr(safe5, "CHECKS", "data/none.csv")
+    lines, n = safe5.health([{"t_start": "0", "signal_status": "OK", "winner": ""}], now=300 + 3601)
+    assert any("not settled more than 1 h" in x for x in lines)
