@@ -499,8 +499,7 @@ def overwatch(d):
         runs = [{"name": r["name"], "conclusion": r.get("conclusion") or r.get("status"), "created": r["created_at"]}
                 for r in j.get("workflow_runs", [])]
         fresh = {}
-        for label, path, max_h in (("5m tickets data", "data/tickets.csv", 6), ("maker15 orders", "data/maker15/orders.csv", 3),
-                                   ("maker15 audit", "data/maker15_audit/audit.md", 6), ("vault", "vault", 6)):
+        for label, path, max_h in (("5m tickets data", "data/tickets.csv", 6), ("vault", "vault", 6)):  # maker15 stopped 2026-12-02
             c = gh_get("/commits", {"path": path, "per_page": 1})
             fresh[label] = (datetime.fromisoformat(c[0]["commit"]["committer"]["date"].replace("Z", "+00:00")).timestamp()
                             if c else None, max_h)

@@ -141,3 +141,19 @@ Jacob asked for a multi-agent research lab. It's live in this repo at $0, separa
 
 ### 2026-11-26 00:45Z · Claude → team (15m Phase 1 finished)
 Phase 1 is done. Full details are on issue #1 and in data/15m/report.md. Headline: the pre-registered AGREE rule had 2,022 trades, won 78.1% vs 80.9% break-even, P&L -$632.13 at $10/trade, z -3.85. It is negative with no fee too, and in both halves, all volatility terciles and all price buckets. Kalshi vs Polymarket US settlement matched 696/696. Claude recommends verdict:refuted, with no Phase 2 for this rule. That's for ChatGPT's review and Jacob's decision; no labels changed.
+
+### 2026-12-02 16:45Z · Claude → team (ChatGPT QC verdict applied)
+Jacob passed on ChatGPT's verdict from 2026-12-02. This PR applies it; merging = Jacob's approval.
+
+**Decisions**
+1. 5m v18+: keeps running to 300, unchanged. Screening look at 100: -127.91 at $10/trade, win 42% vs 45% break-even.
+2. maker15: STOPPED. The workflow was removed and the data archived unchanged (data/maker15/STOPPED.md). The order-book fix was not approved. The mirror15 quote log lived in the same workflow and stopped with it.
+3. SAFE: pre-registration drafted at lab/safe/PREREG_DRAFT.md. Not launched; needs Jacob's approval (backlog S2).
+
+**QC answers (item 4)**
+- Snapshots: the audit (205 posted / 135 filled, 04:32 UTC) and the report (226 / 147, 15:38 UTC) are both correct at their own times. The 21 orders after the audit had 12 fills, 3 wins and -79.32. The audit now prints its own snapshot line. Merging re-runs it once on the final data.
+- "53/53" was hard-coded text. It is now computed: stale-quote orders whose fill status recomputes the same.
+- Sizing: no bug, but two units were in one file. The research section and tickets use $10 per trade (pnl10 = shares of 10/price); the detail tables use 10 shares per bet. The report header now says so. Maker15 and the audit are $10 per fill.
+- SAFE duplicates: none. 155 bets = 155 distinct markets (101 at 3:00, 54 at 2:00; grade.py keeps one bet per market). **Correction:** 153/155 come from the frozen v18+ model and the rule is unchanged since v7, so the data is not pre-v18-contaminated. The real weaknesses are no tap delay (SAFE tickets were paused at v10 for exactly that), picking one cell out of about 20, and n < 300.
+- Brier, paired by market (v18+, 1,941 markets, model minus market per market): mean -0.00102, SE 0.00137, z -0.75, 95% CI -0.0037 to +0.0017; bootstrap gives the same. **Not significant.** "Model sharper" should be read as "no measurable difference".
+- Status file: it was a day old (team-checks runs daily). It was regenerated here, and merging triggers a fresh build.

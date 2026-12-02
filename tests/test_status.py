@@ -47,3 +47,10 @@ def test_milestones_once_and_only_after_delivery(monkeypatch, tmp_path):
     sb.main(post=True)
     sb.main(post=True)
     assert len(calls) == 1 and "maker-100" in calls[0]["embeds"][0]["title"]                 # posted once, not twice
+
+
+def test_maker_stopped_and_not_watched_for_freshness():
+    m = sb.maker(MAKER)
+    assert m["state"] == "STOPPED" and m["stopped"] == "2026-12-02"
+    assert set(sb.FRESH_LIMIT_H) == {"5m tickets"}                     # stopped collectors must not raise STALE alarms
+    assert not os.path.exists(os.path.join(ROOT, ".github", "workflows", "maker15.yml"))

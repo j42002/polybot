@@ -5,9 +5,6 @@ on:
   push:
     branches: [main]
     paths: ["audit_maker15.py", ".github/workflows/audit-maker15.yml"]
-  workflow_run:
-    workflows: ["maker15 (limit-order paper test, BTC 15m)"]
-    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
