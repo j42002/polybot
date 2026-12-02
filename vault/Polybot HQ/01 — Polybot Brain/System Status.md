@@ -1,16 +1,16 @@
 ---
 polybot_auto: true
-updated: 2026-12-02 11:11 UTC
+updated: 2026-12-02 16:39 UTC
 tags: [brain, status]
 ---
 # System Status
 
 > [!important] PAPER_ONLY · LIVE EXECUTION DISABLED · budget $0
-> Source of truth: `data/system/status.json` (generated 2026-12-02T11:11:15Z, SHA `540d722`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
+> Source of truth: `data/system/status.json` (generated 2026-12-02T16:39:42Z, SHA `d9bfe20`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
 
 ## Experiments
-- 5m (frozen v18+): 99/100 screening · 99/300 research · -135.99 after fees · win 41% vs break-even 45% · max drawdown -184.12
-- Maker15 (frozen): 141 fills · first-100 verdict **FAILED** (74.0% vs 75.3%, needed +3) · all fills -83.1
+- 5m (frozen v18+): 100/100 screening · 100/300 research · -127.91 after fees · win 42% vs break-even 45% · max drawdown -184.12
+- Maker15 (frozen): 147 fills · first-100 verdict **FAILED** (74.0% vs 75.3%, needed +3) · all fills -115.55
 - Strategy #1 (12-minute method): AWAITING_OWNER_TREND_DEFINITION · trend definition PENDING_OWNER_APPROVAL · collecting: False
 
 ## Health
@@ -19,16 +19,14 @@ tags: [brain, status]
 
 | Data | State | Age |
 |---|---|---|
-| 5m tickets | OK | 0.85h (limit 8h) |
-| maker15 orders | OK | 0.23h (limit 3h) |
-| mirror quotes | OK | 0.24h (limit 3h) |
+| 5m tickets | OK | 1.83h (limit 8h) |
 
 ## Owner decisions open
 - **C2-fee-report-line**: Add the observed-fee (0.11) line to data/report.md as a labelled sensitivity line, or keep it only in lab/fees/SENSITIVITY.md?
 - **D2-s1-trend-definition**: Is Strategy #1 back on? If yes, which trend definition (T1-T5 in PREREG_DRAFT.md), chosen for a reason other than past results?
 - **D3-s1-recorder**: Approve a new read-only data-collection job for Strategy #1 (runs inside an existing workflow, no new schedule)?
 - **E2-gemini-key**: Create a free Google AI Studio key and paste it as the GEMINI_API_KEY secret?
-- **M1-maker-after-100**: Maker test failed at 100 fills. Keep it running unchanged as observation, or stop it?
+- **S2-safe-forward-test**: Approve the SAFE pre-registration draft (lab/safe/PREREG_DRAFT.md) and its log-only collector?
 
 ---
 *Auto-generated from GitHub by `vault_sync.py`. Edits here are overwritten; write your own notes in a new file.*

@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-01 17:17 UTC
+updated: 2026-12-02 16:39 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Nemesis
@@ -11,11 +11,11 @@ tags: [agents, agents/implemented]
 
 ## Latest findings
 **Challenges**
-- Maker signal right on 82% of 187 posted orders, but the same AGREE signal won 78.1% (break-even 80.9%) on 2022 historical trades. Expect regression toward history.
-- Adverse selection: fill rate 59% when right vs 100% when wrong. Unfilled 'wins' are not earnings.
-- Price risk: 48 fills at 85c+ earn about +0.87 each when right; one loss costs up to -9.96. A high win rate on expensive contracts can still lose.
-- Independence: 187 orders over 6 calendar day(s). Few independent periods: one regime can explain it all.
-- 5m survivorship: picks right on 59% of all alerts but 43% of the ones still buyable at 30s.
+- Maker signal right on 80% of 226 posted orders, but the same AGREE signal won 78.1% (break-even 80.9%) on 2022 historical trades. Expect regression toward history.
+- Adverse selection: fill rate 56% when right vs 100% when wrong. Unfilled 'wins' are not earnings.
+- Price risk: 54 fills at 85c+ earn about +0.88 each when right; one loss costs up to -10.00. A high win rate on expensive contracts can still lose.
+- Independence: 226 orders over 7 calendar day(s). Few independent periods: one regime can explain it all.
+- 5m survivorship: picks right on 60% of all alerts but 42% of the ones still buyable at 30s.
 
 **Every loss (Loss Intelligence)**
 | Test | Market | Entry | P&L | Time | Context | Context | Fill |
@@ -53,6 +53,19 @@ tags: [agents, agents/implemented]
 | maker | M-26NOV302300-00 | Down at 0.82 x12 | -9.84 | 22h ET | move 17 | dist 48 | filled +1s |
 | maker | M-26DEC010515-15 | Down at 0.84 x11 | -9.24 | 05h ET | move 11 | dist 53 | filled +10s |
 | maker | M-26DEC010800-00 | Up at 0.87 x11 | -9.57 | 07h ET | move 10 | dist 97 | filled +4s |
+| maker | M-26DEC011400-00 | Up at 0.72 x13 | -9.36 | 13h ET | move 2 | dist 99 | filled +1s |
+| maker | M-26DEC011415-15 | Down at 0.1 x100 | -10.00 | 14h ET | move 44 | dist 8 | filled +1s |
+| maker | M-26DEC011630-30 | Down at 0.29 x34 | -9.86 | 16h ET | move 34 | dist 16 | filled +7s |
+| maker | M-26DEC012045-45 | Up at 0.4 x25 | -10.00 | 20h ET | move 0 | dist 11 | filled +3s |
+| maker | M-26DEC020015-15 | Up at 0.3 x33 | -9.90 | 00h ET | move 31 | dist 38 | filled +58s |
+| maker | M-26DEC020030-30 | Down at 0.9 x11 | -9.90 | 00h ET | move 2 | dist 72 | filled +7s |
+| maker | M-26DEC020115-15 | Up at 0.37 x27 | -9.99 | 01h ET | move 12 | dist 47 | filled +1s |
+| maker | M-26DEC020145-45 | Down at 0.33 x30 | -9.90 | 01h ET | move 20 | dist 49 | filled +1s |
+| maker | M-26DEC020530-30 | Down at 0.14 x71 | -9.94 | 05h ET | move 70 | dist 58 | filled +1s |
+| maker | M-26DEC020600-00 | Down at 0.72 x13 | -9.36 | 05h ET | move 25 | dist 14 | filled +1s |
+| maker | M-26DEC020715-15 | Down at 0.72 x13 | -9.36 | 07h ET | move 17 | dist 24 | filled +1s |
+| maker | M-26DEC020800-00 | Up at 0.3 x33 | -9.90 | 07h ET | move 22 | dist 20 | filled +1s |
+| maker | M-26DEC020830-30 | Up at 0.36 x27 | -9.72 | 08h ET | move 20 | dist 41 | filled +96s |
 | 5m | 1-25-2005z | Up at 0.3 | -10.66 | 15h ET | alert 0.42 cap 0.52 | 237.3s left | - |
 | 5m | 1-25-2240z | Up at 0.33 | -10.64 | 17h ET | alert 0.37 cap 0.5 | 205.2s left | - |
 | 5m | 1-26-0755z | Up at 0.39 | -10.58 | 02h ET | alert 0.37 cap 0.41 | 238.1s left | - |
@@ -107,6 +120,10 @@ tags: [agents, agents/implemented]
 | 5m | 2-01-0615z | Down at 0.36 | -10.61 | 01h ET | alert 0.37 cap 0.46 | 207.4s left | - |
 | 5m | 2-01-0650z | Down at 0.27 | -10.69 | 01h ET | alert 0.38 cap 0.45 | 237.1s left | - |
 | 5m | 2-01-0815z | Down at 0.23 | -10.73 | 03h ET | alert 0.38 cap 0.44 | 235.2s left | - |
+| 5m | 2-01-1700z | Down at 0.72 | -10.27 | 12h ET | alert 0.68 cap 0.79 | 238.1s left | - |
+| 5m | 2-01-2040z | Down at 0.23 | -10.73 | 15h ET | alert 0.47 cap 0.51 | 237.4s left | - |
+| 5m | 2-02-0915z | Down at 0.21 | -10.75 | 04h ET | alert 0.35 cap 0.4 | 207.9s left | - |
+| 5m | 2-02-0950z | Up at 0.39 | -10.58 | 04h ET | alert 0.36 cap 0.41 | 237.5s left | - |
 
 ## Links
 - [[Specialist Agents]] · [[System Blueprint]] · [[Brain Overview]]

@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-01 17:17 UTC
+updated: 2026-12-02 16:39 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Judge
@@ -10,15 +10,15 @@ tags: [agents, agents/implemented]
 > Folded in: Confidence Auditor, Profit Validator
 
 ## Latest findings
-**Maker (15m)**: 124 fills / 187 posted · screening 124/100 fills
-P&L -18.17 · **per posted order -0.10** (95% by 4-hour blocks: -0.79 to +0.62, 30 blocks)
-Win of fills 91/124 = 73.4% (95% 65%-80%) vs break-even 75.4% · contract-weighted 69.0% vs 70.1%
+**Maker (15m)**: 147 fills / 226 posted · screening 147/100 fills
+P&L -115.55 · **per posted order -0.51** (95% by 4-hour blocks: -1.19 to +0.22, 35 blocks)
+Win of fills 101/147 = 68.7% (95% 61%-76%) vs break-even 72.9% · contract-weighted 57.6% vs 62.7%
 Profit Validator: SIMULATED. Fills are a trade-through proxy (conservative on volume) but posted limits used stale quotes on some orders; queue position unknown. Not executable-verified.
-**5-minute**: 94 simulated trades from 284 alerts · screening 94/100 · research 94/300
-P&L -109.39 · per alert -0.385 · win 40/94 (33%-53%) vs break-even 45%
+**5-minute**: 100 simulated trades from 312 alerts · screening 100/100 · research 100/300
+P&L -127.91 · per alert -0.410 · win 42/100 (33%-52%) vs break-even 45%
 Profit Validator: SIMULATED quote availability at 30s; ask size units unverified. Not executable-verified.
-Confidence Auditor (model estimate vs outcome, 1 check per round): 50-60%: won 338/615 (51%-59%) · 60-70%: won 348/526 (62%-70%) · 70-80%: won 247/317 (73%-82%) · 80-90%: won 205/226 (86%-94%)
-Brier: model 0.2027 vs market 0.2084 on 1594 rounds (lower = sharper; sharper is not profit)
+Confidence Auditor (model estimate vs outcome, 1 check per round): 50-60%: won 388/705 (51%-59%) · 60-70%: won 409/611 (63%-71%) · 70-80%: won 289/366 (74%-83%) · 80-90%: won 243/268 (87%-94%)
+Brier: model 0.2011 vs market 0.2060 on 1827 rounds (lower = sharper; sharper is not profit)
 
 ## Links
 - [[Specialist Agents]] · [[System Blueprint]] · [[Brain Overview]]

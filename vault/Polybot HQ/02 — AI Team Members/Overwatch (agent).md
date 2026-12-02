@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-01 17:17 UTC
+updated: 2026-12-02 16:39 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Overwatch
@@ -10,12 +10,10 @@ tags: [agents, agents/implemented]
 > Folded in: Mechanic
 
 ## Latest findings
-**Flags:** maker15 audit stale (9.7 h, limit 6 h)
-Workflows active in the last 24h: 8 · runs 79 · failed 0
-5m tickets data: last update 0.6 h ago (limit 6 h)
-maker15 orders: last update 0.8 h ago (limit 3 h)
-maker15 audit: last update 9.7 h ago (limit 6 h)
-vault: last update 5.2 h ago (limit 6 h)
+No health flags.
+Workflows active in the last 24h: 7 · runs 63 · failed 0
+5m tickets data: last update 0.8 h ago (limit 6 h)
+vault: last update 5.4 h ago (limit 6 h)
 Relay: 16 requests tracked, 0 cards waiting for Discord
 
 ## Links
