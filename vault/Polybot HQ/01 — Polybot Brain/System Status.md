@@ -1,16 +1,16 @@
 ---
 polybot_auto: true
-updated: 2026-12-02 03:32 UTC
+updated: 2026-12-02 11:11 UTC
 tags: [brain, status]
 ---
 # System Status
 
 > [!important] PAPER_ONLY · LIVE EXECUTION DISABLED · budget $0
-> Source of truth: `data/system/status.json` (generated 2026-12-02T03:32:18Z, SHA `b410fd3`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
+> Source of truth: `data/system/status.json` (generated 2026-12-02T11:11:15Z, SHA `540d722`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
 
 ## Experiments
-- 5m (frozen v18+): 97/100 screening · 97/300 research · -114.66 after fees · win 42% vs break-even 45% · max drawdown -167.79
-- Maker15 (frozen): 133 fills · first-100 verdict **FAILED** (74.0% vs 75.3%, needed +3) · all fills -38.54
+- 5m (frozen v18+): 99/100 screening · 99/300 research · -135.99 after fees · win 41% vs break-even 45% · max drawdown -184.12
+- Maker15 (frozen): 141 fills · first-100 verdict **FAILED** (74.0% vs 75.3%, needed +3) · all fills -83.1
 - Strategy #1 (12-minute method): AWAITING_OWNER_TREND_DEFINITION · trend definition PENDING_OWNER_APPROVAL · collecting: False
 
 ## Health
@@ -19,9 +19,9 @@ tags: [brain, status]
 
 | Data | State | Age |
 |---|---|---|
-| 5m tickets | OK | 1.12h (limit 8h) |
-| maker15 orders | OK | 1.09h (limit 3h) |
-| mirror quotes | OK | 1.09h (limit 3h) |
+| 5m tickets | OK | 0.85h (limit 8h) |
+| maker15 orders | OK | 0.23h (limit 3h) |
+| mirror quotes | OK | 0.24h (limit 3h) |
 
 ## Owner decisions open
 - **C2-fee-report-line**: Add the observed-fee (0.11) line to data/report.md as a labelled sensitivity line, or keep it only in lab/fees/SENSITIVITY.md?
