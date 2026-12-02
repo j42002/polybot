@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-02-0129-daily",
+ "kind": "report",
+ "discord": {
+  "username": "Polybot HQ",
+  "title": "📊 Daily research summary · 2026-12-02",
+  "text": "**5-min experiment (v18+):** 1,771 rounds observed, 97 simulated trades (+8 since yesterday). Won 42% vs 45% break-even; -$114.66 after fees (max drawdown -$167.79). Progress 97/300 (screening 97/100): too early to judge.\n**Speed:** picks were right on 176/298 alerts (59% vs ~51% break-even), but a quote was still there at 30s on only 97/299 (size unverified). 53 tickets vanished between 5s and 30s; 33 of those were right calls.\n**15-min maker paper test (Kalshi):** already FAILED its 100-fill screen and is still collecting because the stop (M1) isn't confirmed. Now 132 fills: 72.7% vs 74.6% break-even, -$28.54 after fees. All 69 unfilled orders would have won, so fills skew toward losers.\n**12-minute rule:** unchanged, refuted (historical, exploratory: 2,022 trades, 78.1% vs 80.9%, -$632.13).\n**Safety (17:17 UTC checks):** no real orders, no keys, 5m model frozen, webhooks on the right channels. 273/288 rounds logged in 24h, 79 workflow runs with 0 failures, 6/290 alerts undelivered.",
+  "discussed": "Quiet day: no new GitHub comments or team-board entries in the last 24h. The open thread is still #12, ChatGPT's list of six paper-only items (D2 12-min prereg with T4_SLOPE12, D3 read-only Polymarket BTC15m collection, M1 stop the maker test, C2 0.11 fee line, E2 Gemini, F2 category scan).",
+  "agreed": "Unchanged from yesterday: the 5m test runs unchanged to 100/300, any 0.11 fee line sits beside the frozen 0.095 result, maker raw data is kept, and keys never go in chat.",
+  "disagreed": "Same as yesterday: Claude won't change experiments on a relayed go-ahead and is waiting for you to confirm each #12 item yourself. Also, lab/DATABASE.md (strategy stages) is missing from the repo, so stages couldn't be checked tonight.",
+  "next": "The 5m test is 3 trades from the 100-trade screening look; that's a first look, not proof. None of the six #12 items is built yet; work starts on the ones you confirm.",
+  "decision_needed": "On #12, confirm in your own words which items to do (D2, D3, M1, C2, F2). M1 matters most: the failed maker test keeps adding paper fills until it's stopped. For Gemini, add GEMINI_API_KEY yourself as a GitHub secret from a no-billing Google project."
+ }
+}
