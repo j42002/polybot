@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-02 16:39 UTC
+updated: 2026-12-02 22:39 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Nemesis
@@ -11,10 +11,10 @@ tags: [agents, agents/implemented]
 
 ## Latest findings
 **Challenges**
-- Maker signal right on 80% of 226 posted orders, but the same AGREE signal won 78.1% (break-even 80.9%) on 2022 historical trades. Expect regression toward history.
-- Adverse selection: fill rate 56% when right vs 100% when wrong. Unfilled 'wins' are not earnings.
+- Maker signal right on 80% of 228 posted orders, but the same AGREE signal won 78.1% (break-even 80.9%) on 2022 historical trades. Expect regression toward history.
+- Adverse selection: fill rate 57% when right vs 100% when wrong. Unfilled 'wins' are not earnings.
 - Price risk: 54 fills at 85c+ earn about +0.88 each when right; one loss costs up to -10.00. A high win rate on expensive contracts can still lose.
-- Independence: 226 orders over 7 calendar day(s). Few independent periods: one regime can explain it all.
+- Independence: 228 orders over 7 calendar day(s). Few independent periods: one regime can explain it all.
 - 5m survivorship: picks right on 60% of all alerts but 42% of the ones still buyable at 30s.
 
 **Every loss (Loss Intelligence)**
@@ -124,6 +124,7 @@ tags: [agents, agents/implemented]
 | 5m | 2-01-2040z | Down at 0.23 | -10.73 | 15h ET | alert 0.47 cap 0.51 | 237.4s left | - |
 | 5m | 2-02-0915z | Down at 0.21 | -10.75 | 04h ET | alert 0.35 cap 0.4 | 207.9s left | - |
 | 5m | 2-02-0950z | Up at 0.39 | -10.58 | 04h ET | alert 0.36 cap 0.41 | 237.5s left | - |
+| 5m | 2-02-2210z | Down at 0.32 | -10.65 | 17h ET | alert 0.41 cap 0.47 | 206.1s left | - |
 
 ## Links
 - [[Specialist Agents]] · [[System Blueprint]] · [[Brain Overview]]

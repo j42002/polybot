@@ -1,34 +1,34 @@
 ---
 polybot_auto: true
-updated: 2026-12-02 17:07 UTC
+updated: 2026-12-02 22:39 UTC
 tags: [results, checks]
 ---
 # 🧮 Team Checks (latest)
 
-# Team checks · 2026-12-02 16:56 UTC
+# Team checks · 2026-12-02 22:39 UTC
 
 Deterministic Python checks, $0, read-only.
 
 ## 🟡 Data Auditor
 
-- ✅ 5m rounds observed in the last 24h: 276/288 (96%)
+- ✅ 5m rounds observed in the last 24h: 277/288 (96%)
 - ✅ duplicate checkpoint rows (v18+): 0
-- ✅ checks with no market quote (24h): 57/1342
+- ✅ checks with no market quote (24h): 46/1342
 - ✅ rows with unreadable timestamps: 0
-- ✅ close samples with gaps (>6s hole or <20 samples): 41/2009
-- ⚠️ alerts that failed delivery (v18+): 6/319
+- ✅ close samples with gaps (>6s hole or <20 samples): 42/2075
+- ⚠️ alerts that failed delivery (v18+): 6/324
 - ✅ loop stalls >5s (last runs): 0 · longest BTC price gap 5.9s
 - ✅ 15m backtest settlement mismatches: 0/6456
 - ✅ 15m markets without a usable candle: 0/6456
 
 ## 🟢 Quant Analyst
 
-- 5m experiment: 100 simulated trades, win rate 42% (95% range 33%–52%) vs break-even 45% → can't tell yet: break-even is inside the range
-- 5m paper P&L after fees: -127.91 at $10/trade · progress 100/300 separate rounds
+- 5m experiment: 101 simulated trades, win rate 42% (95% range 32%–51%) vs break-even 45% → can't tell yet: break-even is inside the range
+- 5m paper P&L after fees: -138.56 at $10/trade · progress 101/300 separate rounds
 - 15m Phase 1 primary row (exploratory): | 2022 | 78.1% | 80.9% | -632.13 | -0.313 (-0.713 to +0.088) | -3.85 | -768.38 | 4 |
 - Reminder: historical results are exploratory; only the forward test can confirm. Secondary rules carry multiple-testing risk.
 
-## 🟢 Risk Sentinel
+## 🟡 Risk Sentinel
 
 - ✅ no credentials committed to the repo
 - ✅ no code that places real orders
@@ -39,7 +39,7 @@ Deterministic Python checks, $0, read-only.
 - ✅ DISCORD_WEBHOOK → #polybot-moves (tickets only) (verified with Discord)
 - ✅ DISCORD_TEAM_WEBHOOK → #ai-team-chat (verified with Discord)
 - ✅ DISCORD_RESEARCH_WEBHOOK → #research-reports (verified with Discord)
-- ✅ workflow runs in 24h: 62, failed: 0
+- ⚠️ workflow runs in 24h: 69, failed: 1 (maker15 (limit-order paper test, BTC 15m))
 
 ---
 *Auto-generated from GitHub by `vault_sync.py`. Edits here are overwritten; write your own notes in a new file.*

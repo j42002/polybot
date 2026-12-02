@@ -1,12 +1,12 @@
 ---
 polybot_auto: true
-updated: 2026-12-02 21:49 UTC
+updated: 2026-12-02 22:39 UTC
 tags: [experiment, experiment/5m, status/running]
 ---
 # ⏱️ 5-Minute Experiment (v18, frozen)
 
 > [!success] Running · paper only · model frozen
-> Progress **100 / 300** separate settled simulated trades. Nothing is judged before 300.
+> Progress **101 / 300** separate settled simulated trades. Nothing is judged before 300.
 
 ## What it tests
 Polymarket US *BTC Up or Down 5 min*: does the frozen model's win chance beat the ask (6-15% edge after fees)?
@@ -16,26 +16,26 @@ Polymarket US *BTC Up or Down 5 min*: does the frozen model's win chance beat th
 - Experiment rows start at agent v18. Older versions had measurement bugs and are excluded.
 - Only FILLABLE quotes count as trades. Break-even includes the 0.095 taker fee.
 
-## Latest numbers (2026-12-02 21:26 UTC)
+## Latest numbers (2026-12-02 22:22 UTC)
 Strategy and model are frozen during this experiment. Older versions had known measurement bugs and are excluded.
 
-**Data:** 2008 settled rounds observed · 321 alerts (315 delivered) · **100 simulated trades**. Rounds observed are not trades.
+**Data:** 2018 settled rounds observed · 324 alerts (318 delivered) · **101 simulated trades**. Rounds observed are not trades.
 
-1. **Settlement disagreement:** 72/1957 valid rounds (3.7%) where Coinbase points at the wrong winner · missing 107
-2. **Model vs market accuracy (Brier, lower is better):** model 0.1561 vs market 0.1575 on 2008 rounds -> model sharper
-3. **Simulated profit after fees:** -127.91 on 100 trades of $10 · win rate 42% vs break-even 45%, 95% range per trade -3.55 to +0.99
-4. **Quote available at simulated tap (size not verified):** 5s 156/315 · 10s 147/315 · 20s 132/315 · 30s 100/315
-5. **Max drawdown:** -184.12
-6. **Loop health and missing data:** 188 runs, stalls over 5s 20/310136 loops, longest BTC price gap 21.8s · checks with no market quote 242/9820 (book fallback used 4047) · bad close samples 42 · undelivered alerts 6 · unconfirmed price checks 0
+1. **Settlement disagreement:** 72/1966 valid rounds (3.7%) where Coinbase points at the wrong winner · missing 109
+2. **Model vs market accuracy (Brier, lower is better):** model 0.1565 vs market 0.1582 on 2018 rounds -> model sharper
+3. **Simulated profit after fees:** -138.56 on 101 trades of $10 · win rate 42% vs break-even 45%, 95% range per trade -3.62 to +0.88
+4. **Quote available at simulated tap (size not verified):** 5s 159/318 · 10s 150/318 · 20s 134/318 · 30s 101/318
+5. **Max drawdown:** -186.69
+6. **Loop health and missing data:** 189 runs, stalls over 5s 20/311786 loops, longest BTC price gap 21.8s · checks with no market quote 243/9871 (book fallback used 4059) · bad close samples 42 · undelivered alerts 6 · unconfirmed price checks 0
 7. **Gemini:** not enabled or no opinions yet
 
-**Thresholds (reported separately, never merged):** screening milestone 100/100 (set by Jacob 2026-11-26: a first look, not proof) · research target 100/300 (pre-registered: nothing is judged before 300 separate settled rounds with simulated trades).
+**Thresholds (reported separately, never merged):** screening milestone 101/100 (set by Jacob 2026-11-26: a first look, not proof) · research target 101/300 (pre-registered: nothing is judged before 300 separate settled rounds with simulated trades).
 
 **Speed vs picks (reporting only, quote availability not verified fills):**
 
-- Picks: the side was right on 189/315 delivered alerts (60%) vs average break-even 51% at the alert price.
-- Same 100 tickets at every delay (right 42/100): 5s -144.10 · 10s -146.08 · 20s -140.74 · 30s -127.91. Within the same tickets, waiting barely changes the result.
-- Buyable at 5s but gone by 30s: 56, of which right 36/56. Correct calls get priced in fastest, so slower taps keep a larger share of wrong calls.
+- Picks: the side was right on 191/318 delivered alerts (60%) vs average break-even 51% at the alert price.
+- Same 101 tickets at every delay (right 42/101): 5s -154.66 · 10s -156.64 · 20s -151.39 · 30s -138.56. Within the same tickets, waiting barely changes the result.
+- Buyable at 5s but gone by 30s: 58, of which right 38/58. Correct calls get priced in fastest, so slower taps keep a larger share of wrong calls.
 
 ---
 
