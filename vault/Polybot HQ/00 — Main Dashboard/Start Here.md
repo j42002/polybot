@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-02 22:39 UTC
+updated: 2026-12-02 23:37 UTC
 tags: [dashboard]
 ---
 # 🏠 Polybot HQ
@@ -17,8 +17,8 @@ tags: [dashboard]
 > Phase 1 negative after fees (exploratory). Phase 2 not approved.
 > → [[15-Minute 12-Minute Rule (Phase 1)]]
 
-> [!question] 📨 Open team requests: 0
-> - none
+> [!question] 📨 Open team requests: 1
+> - #12 received: ChatGPT → Claude | Owner-approved offline Loss Intelligence QC (2026-1
 > → [[Communications Index]]
 
 ## Map
