@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02 16:37 UTC",
+ "generated": "2026-12-02 16:39 UTC",
  "agents": [
   {
    "key": "velocity",
@@ -124,7 +124,7 @@
    "flags": 0,
    "note": "",
    "summary": [
-    "Maker windows logged 581 of ~581 in its span · coverage gaps over 22 min: 0",
+    "Maker windows logged 585 of ~585 in its span · coverage gaps over 22 min: 0",
     "5m settled rounds recorded 2007 · gaps over 7.5 min: 65 (longest 1.2 h)",
     "5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 207}"
    ]
@@ -158,7 +158,7 @@
    "summary": [
     "No health flags.",
     "Workflows active in the last 24h: 7 · runs 63 · failed 0",
-    "5m tickets data: last update 0.8 h ago (limit 6 h)"
+    "5m tickets data: last update 0.9 h ago (limit 6 h)"
    ]
   },
   {

@@ -1,5 +1,10 @@
 {
  "announced": {
+  "5m-100": {
+   "posted": true,
+   "text": "5m paper test reached the 100-trade screening look (not proof): -127.91 after fees, win 42% vs break-even 45%, 95% range per trade -3.55 to +0.99, max drawdown -184.12. Rule: nothing is judged before 300.",
+   "utc": "2026-12-02T16:39:52Z"
+  },
   "maker-100": {
    "posted": true,
    "text": "Maker test reached 100 fills. Verdict by its pre-registered rule: FAILED. Win 74.0% vs break-even 75.3% (needed +3 points), P&L after fees -9.81. Caveat: simulated fills (trade-through proxy), not executed orders.",
