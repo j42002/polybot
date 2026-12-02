@@ -15,7 +15,7 @@
    "Titan": "\ud83d\udfe2",
    "Velocity": "\ud83d\udfe2"
   },
-  "generated": "2026-12-02 16:56 UTC",
+  "generated": "2026-12-02 22:39 UTC",
   "green": 13,
   "total": 13
  },
@@ -46,31 +46,31 @@
   "five_min": {
    "breakeven": 45,
    "ci95_per_trade": [
-    -3.55,
-    0.99
+    -3.62,
+    0.88
    ],
-   "expired_alerts": 213,
+   "expired_alerts": 217,
    "fee_judged": 0.095,
-   "max_drawdown": -184.12,
-   "pnl_after_fees": -127.91,
+   "max_drawdown": -186.69,
+   "pnl_after_fees": -138.56,
    "research_target": 300,
    "screening_target": 100,
-   "trades": 100,
+   "trades": 101,
    "verdict_rule": "nothing judged before 300 settled simulated trades; 100 is a screening look",
    "version_rule": "v18+ frozen (agent.py MODEL_FROZEN)",
    "win_rate": 42
   },
   "maker15": {
-   "fills": 147,
+   "fills": 149,
    "first100": {
     "breakeven": 75.3,
     "pnl": -9.81,
     "win": 74.0
    },
    "milestone": 100,
-   "no_quote_or_data": 108,
-   "pnl_after_fees_all": -115.55,
-   "posted": 226,
+   "no_quote_or_data": 109,
+   "pnl_after_fees_all": -99.61,
+   "posted": 228,
    "state": "STOPPED",
    "stop_note": "data/maker15/STOPPED.md",
    "stopped": "2026-12-02",
@@ -87,9 +87,9 @@
    "prereg": "lab/safe/PREREG_DRAFT.md",
    "research_target": 300,
    "screening_target": 100,
-   "state": "NOT_STARTED",
+   "state": "COLLECTING",
    "trades": 0,
-   "verdict": null
+   "verdict": "NOT JUDGED (need 300 trades)"
   }
  },
  "fees": {
@@ -101,18 +101,18 @@
   "observed_5m": [
    "0.11"
   ],
-  "snapshot_utc": "2026-12-02T16:56:53Z"
+  "snapshot_utc": "2026-12-02T22:39:33Z"
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 0.95,
+   "latest_age_h": 0.49,
    "limit_h": 8,
    "state": "OK"
   },
   "SAFE signals": {
-   "latest_age_h": null,
+   "latest_age_h": 3.46,
    "limit_h": 8,
-   "state": "NOT_STARTED"
+   "state": "OK"
   }
  },
  "gemini": {
@@ -120,7 +120,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-12-02T16:56:53Z",
+ "generated_utc": "2026-12-02T22:39:33Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": "F2-category-live-scan",
@@ -146,7 +146,7 @@
    "question": "Merge the safe5 PR to start the SAFE forward test (lab/safe/PREREG_DRAFT.md)?"
   }
  ],
- "repo_sha": "b4a8bffcb60c6c4cef64f550a663719e2a322c92",
+ "repo_sha": "ac5650e71f159dd14dcfe9a77a208cafb7496e10",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",

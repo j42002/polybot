@@ -1,16 +1,16 @@
-# Claude context packet (generated 2026-12-02T16:56:53Z, SHA b4a8bff)
+# Claude context packet (generated 2026-12-02T22:39:33Z, SHA ac5650e)
 
 Read this, `PROJECT_INSTRUCTIONS.md` and `lab/claude/BACKLOG.json`. Do not re-read the repo to learn state.
 
 - Mode: PAPER_ONLY · live execution DISABLED · budget $0
-- 5m (frozen v18+): 100/100 screening, 100/300 research · -127.91 after fees · win 42% vs break-even 45%
-- Maker15 (STOPPED 2026-12-02, archived): 147 fills · first-100 verdict FAILED · all fills -115.55
-- SAFE forward test (safe5-v1): NOT_STARTED · 0/300 trades
+- 5m (frozen v18+): 101/100 screening, 101/300 research · -138.56 after fees · win 42% vs break-even 45%
+- Maker15 (STOPPED 2026-12-02, archived): 149 fills · first-100 verdict FAILED · all fills -99.61
+- SAFE forward test (safe5-v1): COLLECTING · 0/300 trades
 - Strategy #1: AWAITING_OWNER_TREND_DEFINITION (trend definition PENDING_OWNER_APPROVAL)
 - Agents: 13/13 green · tests: {'state': 'PASS', 'passed': 53, 'failed': 0}
 - Gemini: NO_KEY (GEMINI_API_KEY secret is empty in the 5m run (run 46506067106); no requests made)
 - Fees: judged 5m 0.095 · observed 5m ['0.11'] · 15m ['0.11']
-- Freshness: 5m tickets OK, SAFE signals NOT_STARTED
+- Freshness: 5m tickets OK, SAFE signals OK
 
 ## Owner decisions open
 - C2-fee-report-line: Add the observed-fee (0.11) line to data/report.md as a labelled sensitivity line, or keep it only in lab/fees/SENSITIVITY.md?
