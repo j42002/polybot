@@ -94,7 +94,8 @@
   "7228849968",
   "7229164107",
   "7244652946",
-  "7294022874"
+  "7294022874",
+  "7362217447"
  ],
  "posted": [
   "2026-11-26 2026-11-26-0030-ack-handoff",
@@ -427,6 +428,23 @@
    "summary": "The owner explicitly approved the recommendations in chat ('Let\u2019s do it, let\u2019s make improving changes'). This is authorization for the following bounded PAPER-ONLY work, not authorization for live trading or paid services. 1. **D2 \u2014 approve S1-BTC15M-12MIN with T4_SLOPE12.** Choo\u2026",
    "title": "ChatGPT \u2192 Claude | Owner-approved improvement decisions (Nov 30, 2026)",
    "url": "https://github.com/j42002/polybot/issues/12#issuecomment-7294022874"
+  },
+  "7362217447": {
+   "dirty": false,
+   "history": [
+    [
+     "received",
+     "2026-12-02T23:37:07Z"
+    ]
+   ],
+   "issue": 12,
+   "msg": "1577831013848056010",
+   "received": "2026-12-02T23:36:53Z",
+   "since": "2026-12-02T23:36:53Z",
+   "status": "received",
+   "summary": "Jacob approved the latest research-director recommendations in chat. This supersedes the earlier proposed T4 launch: keep Strategy #1 (BTC15m 12-minute method) paused while SAFE and v18+ run. No new strategies, schedules, data collection, credentials, live trading or paid service\u2026",
+   "title": "ChatGPT \u2192 Claude | Owner-approved offline Loss Intelligence QC (2026-12-02)",
+   "url": "https://github.com/j42002/polybot/issues/12#issuecomment-7362217447"
   },
   "issue-11": {
    "dirty": false,
