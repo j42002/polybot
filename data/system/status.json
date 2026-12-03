@@ -21,24 +21,20 @@
  },
  "blockers": [
   {
-   "blocker": "needs owner + research director approval (reporting change on a frozen experiment's report)",
-   "id": "C2-fee-report-line"
-  },
-  {
-   "blocker": "owner decision; 12-minute rule was refuted on history and new strategy work is paused (Jacob, 2026-11-26)",
+   "blocker": "PAUSED by owner 2026-12-02 (T4 launch superseded) while SAFE and v18+ run",
    "id": "D2-s1-trend-definition"
   },
   {
-   "blocker": "new data collection requires explicit owner approval",
+   "blocker": "paused with Strategy #1 (owner 2026-12-02)",
    "id": "D3-s1-recorder"
   },
   {
-   "blocker": "only Jacob can create and paste the key (free tier, no billing)",
+   "blocker": "DEFERRED by owner 2026-12-02",
    "id": "E2-gemini-key"
   },
   {
-   "blocker": "needs Jacob's approval: merging the safe5 PR is the approval",
-   "id": "S2-safe-forward-test"
+   "blocker": "logging change to the frozen 5m bot; needs owner approval",
+   "id": "L2-book-logging"
   }
  ],
  "budget": "$0",
@@ -46,19 +42,19 @@
   "five_min": {
    "breakeven": 45,
    "ci95_per_trade": [
-    -3.62,
-    0.88
+    -3.65,
+    0.77
    ],
-   "expired_alerts": 217,
+   "expired_alerts": 218,
    "fee_judged": 0.095,
-   "max_drawdown": -186.69,
-   "pnl_after_fees": -138.56,
+   "max_drawdown": -207.79,
+   "pnl_after_fees": -150.13,
    "research_target": 300,
    "screening_target": 100,
-   "trades": 101,
+   "trades": 104,
    "verdict_rule": "nothing judged before 300 settled simulated trades; 100 is a screening look",
    "version_rule": "v18+ frozen (agent.py MODEL_FROZEN)",
-   "win_rate": 42
+   "win_rate": 41
   },
   "maker15": {
    "fills": 149,
@@ -105,12 +101,12 @@
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 0.49,
+   "latest_age_h": 0.86,
    "limit_h": 8,
    "state": "OK"
   },
   "SAFE signals": {
-   "latest_age_h": 3.46,
+   "latest_age_h": 2.72,
    "limit_h": 8,
    "state": "OK"
   }
@@ -120,38 +116,22 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-12-02T22:39:33Z",
+ "generated_utc": "2026-12-03T02:31:19Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
- "next_task": "F2-category-live-scan",
+ "next_task": "L3-settle-ids",
  "owner_decisions": [
   {
-   "id": "C2-fee-report-line",
-   "question": "Add the observed-fee (0.11) line to data/report.md as a labelled sensitivity line, or keep it only in lab/fees/SENSITIVITY.md?"
-  },
-  {
-   "id": "D2-s1-trend-definition",
-   "question": "Is Strategy #1 back on? If yes, which trend definition (T1-T5 in PREREG_DRAFT.md), chosen for a reason other than past results?"
-  },
-  {
-   "id": "D3-s1-recorder",
-   "question": "Approve a new read-only data-collection job for Strategy #1 (runs inside an existing workflow, no new schedule)?"
-  },
-  {
-   "id": "E2-gemini-key",
-   "question": "Create a free Google AI Studio key and paste it as the GEMINI_API_KEY secret?"
-  },
-  {
-   "id": "S2-safe-forward-test",
-   "question": "Merge the safe5 PR to start the SAFE forward test (lab/safe/PREREG_DRAFT.md)?"
+   "id": "L2-book-logging",
+   "question": "Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?"
   }
  ],
- "repo_sha": "ac5650e71f159dd14dcfe9a77a208cafb7496e10",
+ "repo_sha": "7e18ddfac17c91d0075c8c3d9c2c5e6806b306d0",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",
   "prereg": "lab/strategy12/PREREG_DRAFT.md",
-  "state": "AWAITING_OWNER_TREND_DEFINITION",
+  "state": "PAUSED_BY_OWNER",
   "trend_definition": "PENDING_OWNER_APPROVAL"
  },
  "tests": {

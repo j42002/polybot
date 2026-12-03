@@ -136,8 +136,10 @@ def tests_state():
 def strategy1():
     h = read("lab/strategy12/harness.py")
     td = num(r'TREND_DEFINITION = "([A-Z0-9_]+)"', h, str)
+    reg = {x["id"]: x for x in (jread("lab/EXPERIMENTS.json", {}) or {}).get("experiments", [])}
+    paused = reg.get("S1-BTC15M-12MIN", {}).get("status") == "PAUSED"
     return {"id": "S1-BTC15M-12MIN", "trend_definition": td,
-            "state": "AWAITING_OWNER_TREND_DEFINITION" if td == "PENDING_OWNER_APPROVAL" else "APPROVED_NOT_COLLECTING",
+            "state": "PAUSED_BY_OWNER" if paused else "AWAITING_OWNER_TREND_DEFINITION" if td == "PENDING_OWNER_APPROVAL" else "APPROVED_NOT_COLLECTING",
             "collecting": False, "prereg": "lab/strategy12/PREREG_DRAFT.md"}
 
 

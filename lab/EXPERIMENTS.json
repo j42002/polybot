@@ -16,7 +16,7 @@
    "evidence": "A (official settlementPx) for outcomes; fills simulated",
    "status": "RUNNING",
    "decision": "continue unchanged to 100 screening / 300 research (Jacob 2026-11-27)",
-   "lessons": "correct picks disproportionately expire before the 30s check"
+   "lessons": "loss audit 2026-12-02: picks 59.6% right vs 50.8% break-even, but quote availability favours wrong calls (22% vs 47% at 30s); see lab/research/LOSS_AUDIT_2026-12-02.md"
   },
   {
    "id": "E15-P1",
@@ -44,8 +44,8 @@
    ],
    "report": "data/maker15/report.md",
    "evidence": "A (Kalshi trades/settlement), fills by trade-through proxy",
-   "status": "MILESTONE_100_FAILED",
-   "decision": "pending owner: continue as observation or stop",
+   "status": "STOPPED",
+   "decision": "stopped 2026-12-02 by Jacob on research-director QC (data/maker15/STOPPED.md)",
    "lessons": "adverse selection: unfilled orders won 100%, fills skew to losers"
   },
   {
@@ -57,8 +57,23 @@
    "raw_data": [],
    "report": "lab/strategy12/report.py",
    "evidence": "D (TikTok source with referral code)",
-   "status": "AWAITING_OWNER",
-   "decision": "",
+   "status": "PAUSED",
+   "decision": "paused by owner 2026-12-02 while SAFE and v18+ run",
+   "lessons": ""
+  },
+  {
+   "id": "SAFE5",
+   "name": "SAFE forward test, 5m, +10s simulated tap (log-only)",
+   "hypothesis": "SAFE signals stay profitable after a 10s tap delay",
+   "prereg": "lab/safe/PREREG_DRAFT.md (approved by merging PR #14)",
+   "code_sha": "dffc3f7",
+   "raw_data": [
+    "data/safe5_signals.csv"
+   ],
+   "report": "data/safe5_report.md",
+   "evidence": "A (official settlement); fills simulated",
+   "status": "RUNNING",
+   "decision": "approved by merge 2026-12-02",
    "lessons": ""
   }
  ]

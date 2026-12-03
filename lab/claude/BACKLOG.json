@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-02",
+ "updated": "2026-12-03",
  "statuses": [
   "TODO",
   "READY",
@@ -70,7 +70,7 @@
    "id": "C2-fee-report-line",
    "title": "Show the 0.11 sensitivity line in data/report.md (reporting only)",
    "priority": "C2",
-   "status": "BLOCKED",
+   "status": "DONE",
    "depends_on": [
     "C1-fee-registry"
    ],
@@ -80,9 +80,9 @@
    "tests": [
     "tests/test_fees.py"
    ],
-   "evidence": "",
-   "blocker": "needs owner + research director approval (reporting change on a frozen experiment's report)",
-   "owner_decision_needed": "Add the observed-fee (0.11) line to data/report.md as a labelled sensitivity line, or keep it only in lab/fees/SENSITIVITY.md?",
+   "evidence": "owner-approved #12 2026-12-02; line in grade.py research section; tests/test_loss_audit.py",
+   "blocker": "",
+   "owner_decision_needed": "",
    "last_sha": ""
   },
   {
@@ -122,8 +122,8 @@
     "tests/test_strategy12.py"
    ],
    "evidence": "",
-   "blocker": "owner decision; 12-minute rule was refuted on history and new strategy work is paused (Jacob, 2026-11-26)",
-   "owner_decision_needed": "Is Strategy #1 back on? If yes, which trend definition (T1-T5 in PREREG_DRAFT.md), chosen for a reason other than past results?",
+   "blocker": "PAUSED by owner 2026-12-02 (T4 launch superseded) while SAFE and v18+ run",
+   "owner_decision_needed": "",
    "last_sha": ""
   },
   {
@@ -139,8 +139,8 @@
    ],
    "tests": [],
    "evidence": "",
-   "blocker": "new data collection requires explicit owner approval",
-   "owner_decision_needed": "Approve a new read-only data-collection job for Strategy #1 (runs inside an existing workflow, no new schedule)?",
+   "blocker": "paused with Strategy #1 (owner 2026-12-02)",
+   "owner_decision_needed": "",
    "last_sha": ""
   },
   {
@@ -173,8 +173,8 @@
    "files": [],
    "tests": [],
    "evidence": "",
-   "blocker": "only Jacob can create and paste the key (free tier, no billing)",
-   "owner_decision_needed": "Create a free Google AI Studio key and paste it as the GEMINI_API_KEY secret?",
+   "blocker": "DEFERRED by owner 2026-12-02",
+   "owner_decision_needed": "",
    "last_sha": ""
   },
   {
@@ -259,7 +259,7 @@
     ".github/workflows/maker15.yml (removed)"
    ],
    "tests": [],
-   "evidence": "Stopped 2026-12-02 (Jacob, ChatGPT QC verdict): workflow removed, data archived unchanged, see data/maker15/STOPPED.md; order-book fix not approved",
+   "evidence": "STOPPED 2026-12-02 (data/maker15/STOPPED.md); archive and Mirror evidence kept",
    "blocker": "",
    "owner_decision_needed": "",
    "last_sha": ""
@@ -302,7 +302,7 @@
    "id": "S2-safe-forward-test",
    "title": "SAFE forward test with +10s tap delay, 300 trades, log-only",
    "priority": "D4",
-   "status": "BLOCKED",
+   "status": "DONE",
    "depends_on": [],
    "files": [
     "safe5.py",
@@ -313,9 +313,81 @@
    "tests": [
     "tests/test_safe5.py"
    ],
-   "evidence": "safe5.py built and tested; not collecting until merged",
-   "blocker": "needs Jacob's approval: merging the safe5 PR is the approval",
-   "owner_decision_needed": "Merge the safe5 PR to start the SAFE forward test (lab/safe/PREREG_DRAFT.md)?",
+   "evidence": "approved by merge: PR #14 (deec8a6) + QC fixes PR #15 (b4a8bff); runs log-only, +10s primary, 100 screening / 300 target",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "L1-loss-audit",
+   "title": "Offline Loss Intelligence Audit (5m v18+)",
+   "priority": "A3",
+   "status": "DONE",
+   "depends_on": [],
+   "files": [
+    "lab/research/loss_audit.py",
+    "lab/research/LOSS_AUDIT_2026-12-02.md",
+    "lab/research/loss_audit.json"
+   ],
+   "tests": [
+    "tests/test_loss_audit.py"
+   ],
+   "evidence": "input 7e18ddf; reconciles exactly to report (104 trades, -150.13)",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "L2-book-logging",
+   "title": "Log top-3 order book at alert time and each delay (measurement only)",
+   "priority": "A4",
+   "status": "BLOCKED",
+   "depends_on": [
+    "L1-loss-audit"
+   ],
+   "files": [
+    "agent.py"
+   ],
+   "tests": [],
+   "evidence": "",
+   "blocker": "logging change to the frozen 5m bot; needs owner approval",
+   "owner_decision_needed": "Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?",
+   "last_sha": ""
+  },
+  {
+   "id": "L3-settle-ids",
+   "title": "Add market id to settlement-check pairs so disagreement links to trades (reporting only)",
+   "priority": "A5",
+   "status": "READY",
+   "depends_on": [
+    "L1-loss-audit"
+   ],
+   "files": [
+    "grade.py"
+   ],
+   "tests": [
+    "tests/test_loss_audit.py"
+   ],
+   "evidence": "",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "last_sha": ""
+  },
+  {
+   "id": "L4-right-among-available",
+   "title": "Show 'right among available' beside win rate at each delay in data/report.md (reporting only)",
+   "priority": "A6",
+   "status": "READY",
+   "depends_on": [
+    "L1-loss-audit"
+   ],
+   "files": [
+    "grade.py"
+   ],
+   "tests": [],
+   "evidence": "",
+   "blocker": "",
+   "owner_decision_needed": "",
    "last_sha": ""
   }
  ]
