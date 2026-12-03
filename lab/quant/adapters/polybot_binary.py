@@ -39,37 +39,58 @@ def _f(x):
     return v if v == v else None
 
 
+def _iso(x):
+    from datetime import datetime
+    try:
+        return int(datetime.fromisoformat(str(x).replace("Z", "+00:00")).timestamp())
+    except (TypeError, ValueError):
+        return None
+
+
 def calibration_rows(secs_left=None):
     """One row per (round, checkpoint) for the frozen 5m model: its P(Up), the live market bid/ask for Up,
-    and the official winner. Rows lacking any of these are counted, not silently dropped."""
+    the official winner, and the RECORDED time the row was logged (logged_utc) as timestamp evidence.
+    Every exclusion is counted per checkpoint (nothing is dropped silently)."""
     checks, cpath = _read("checkpoints")
     results, rpath = _read("results")
     winner = {r["slug"]: r.get("winner") for r in results if r.get("winner") in ("Up", "Down")}
-    out, skipped = [], {"not_frozen_model": 0, "bad_quote": 0, "no_winner": 0, "missing_value": 0, "duplicate": 0}
-    seen = set()
+    out, seen = [], set()
+    reasons = ("not_frozen_model", "bad_quote", "no_winner", "missing_value", "duplicate", "kept")
+    by_cp, unparsable = {}, 0
     for r in checks:
+        sl = _f(r.get("secs_left"))
+        if sl is None:
+            unparsable += 1
+            continue
+        sl = int(sl)
+        c = by_cp.setdefault(sl, {k: 0 for k in ("seen",) + reasons})
+        c["seen"] += 1
         if r.get("model_id") != FROZEN_MODEL:
-            skipped["not_frozen_model"] += 1
+            c["not_frozen_model"] += 1
             continue
         if r.get("quote_src") not in GOOD_QUOTES:
-            skipped["bad_quote"] += 1
+            c["bad_quote"] += 1
             continue
         if r.get("slug") not in winner:
-            skipped["no_winner"] += 1
+            c["no_winner"] += 1
             continue
-        p, b, a, sl, ts = _f(r.get("model_up")), _f(r.get("up_bid")), _f(r.get("up_ask")), _f(r.get("secs_left")), _f(r.get("t_start"))
-        if None in (p, b, a, sl, ts) or not (0 < b <= a < 1) or not (0 <= p <= 1):
-            skipped["missing_value"] += 1
+        p, b, a, ts = _f(r.get("model_up")), _f(r.get("up_bid")), _f(r.get("up_ask")), _f(r.get("t_start"))
+        if None in (p, b, a, ts) or not (0 < b <= a < 1) or not (0 <= p <= 1):
+            c["missing_value"] += 1
             continue
-        if secs_left is not None and int(sl) != secs_left:
-            continue
-        key = (r["slug"], int(sl))
+        key = (r["slug"], sl)
         if key in seen:
-            skipped["duplicate"] += 1
+            c["duplicate"] += 1
             continue
         seen.add(key)
-        out.append({"slug": r["slug"], "t_start": int(ts), "secs_left": int(sl), "model_up": p, "up_bid": b, "up_ask": a,
+        c["kept"] += 1
+        if secs_left is not None and sl != secs_left:
+            continue
+        out.append({"slug": r["slug"], "t_start": int(ts), "secs_left": sl, "model_up": p, "up_bid": b, "up_ask": a,
                     "mid": (a + b) / 2, "up_won": winner[r["slug"]] == "Up",
-                    "decision_ts": int(ts) + 300 - int(sl), "outcome_ts": int(ts) + 300})
+                    "decision_ts": int(ts) + 300 - sl, "outcome_ts": int(ts) + 300, "logged_ts": _iso(r.get("logged_utc"))})
     out.sort(key=lambda r: (r["t_start"], -r["secs_left"]))
-    return out, skipped, {"checkpoints": cpath, "results": rpath}
+    for c in by_cp.values():
+        c["excluded_share"] = round(1 - c["kept"] / c["seen"], 4) if c["seen"] else None
+    return out, {"by_checkpoint": dict(sorted(by_cp.items())), "unparsable_secs_left": unparsable}, \
+        {"checkpoints": cpath, "results": rpath}

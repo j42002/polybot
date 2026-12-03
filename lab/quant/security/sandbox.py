@@ -8,9 +8,18 @@ Inside `with sandbox(...)`:
 - opening a file for WRITING outside the allowed output folder raises WriteBlocked;
 - reading a dataset is allowed only for paths listed in APPROVED_DATASETS (checked by `approved_path`).
 
-It is a guard against accidents and against untrusted research code reaching the network or a broker,
-not a security boundary against a determined attacker in the same process. Production code never runs here.
+- secret-looking environment variables (*KEY*, *SECRET*, *TOKEN*, *PASSWORD*, *WEBHOOK*, *PRIVATE*, *CREDENTIAL*)
+  are removed for the duration, so research code runs credential-free;
+- entry is refused unless every .py file under lab/quant matches the reviewed hashes in TRUSTED_CODE.json.
+
+POLICY: this is an in-process GUARD, not OS-level isolation. It does not stop a determined attacker in the same
+process (ctypes, re-imported C modules, etc.). It therefore runs ONLY trusted, reviewed code (the hash manifest),
+with no credentials in the environment, on committed data. Upstream code that is not vendored is never run.
+Production code never runs here.
 """
+import hashlib
+import json
+import re
 import builtins
 import contextlib
 import importlib.abc
@@ -31,6 +40,7 @@ APPROVED_DATASETS = {
     "phase1_markets": "data/15m/markets.csv",
 }
 
+# BEGIN DENY-LIST (names below are BLOCKED, never used; tests/test_safety.py scans this file minus this block)
 BLOCKED_MODULE_ROOTS = {
     # brokers / exchanges / order SDKs
     "ccxt", "alpaca", "alpaca_trade_api", "ib_insync", "ibapi", "futu", "tigeropen", "longport", "longbridge",
@@ -41,6 +51,11 @@ BLOCKED_MODULE_ROOTS = {
     # network clients
     "requests", "httpx", "aiohttp", "urllib3", "websockets",
 }
+# END DENY-LIST
+
+SECRET_ENV = re.compile(r"KEY|SECRET|TOKEN|PASSW|WEBHOOK|PRIVATE|CREDENTIAL|COOKIE|SESSION", re.I)
+QUANT = os.path.join(ROOT, "lab", "quant")
+TRUSTED = os.path.join(QUANT, "security", "TRUSTED_CODE.json")
 
 
 class NetworkBlocked(PermissionError):
@@ -63,6 +78,32 @@ class DataNotApproved(PermissionError):
     pass
 
 
+class UntrustedCode(PermissionError):
+    pass
+
+
+def code_hashes():
+    out = {}
+    for d, dirs, fs in os.walk(QUANT):
+        dirs[:] = [x for x in dirs if x != "__pycache__"]
+        for f in fs:
+            if f.endswith(".py"):
+                p = os.path.join(d, f)
+                out[os.path.relpath(p, ROOT).replace(os.sep, "/")] = hashlib.sha256(open(p, "rb").read()).hexdigest()
+    return dict(sorted(out.items()))
+
+
+def assert_trusted():
+    try:
+        reviewed = json.load(open(TRUSTED, encoding="utf-8"))["files"]
+    except (OSError, ValueError, KeyError):
+        raise UntrustedCode("TRUSTED_CODE.json missing or unreadable")
+    now = code_hashes()
+    bad = sorted(k for k in set(now) | set(reviewed) if now.get(k) != reviewed.get(k))
+    if bad:
+        raise UntrustedCode(f"code differs from the reviewed manifest: {bad}")
+
+
 class _BlockFinder(importlib.abc.MetaPathFinder):
     def find_spec(self, name, path=None, target=None):
         if name.split(".")[0] in BLOCKED_MODULE_ROOTS:
@@ -83,8 +124,11 @@ def _deny(exc, msg):
 
 
 @contextlib.contextmanager
-def sandbox(out_dir=LAB_OUT):
+def sandbox(out_dir=LAB_OUT, trusted_only=True):
+    if trusted_only:
+        assert_trusted()
     out_dir = os.path.realpath(out_dir)
+    scrubbed = {k: os.environ.pop(k) for k in list(os.environ) if SECRET_ENV.search(k)}
     saved = {
         "connect": socket.socket.connect, "connect_ex": socket.socket.connect_ex,
         "create_connection": socket.create_connection, "getaddrinfo": socket.getaddrinfo,
@@ -116,6 +160,7 @@ def sandbox(out_dir=LAB_OUT):
         yield out_dir
     finally:
         builtins.open = saved["open"]
+        os.environ.update(scrubbed)
         os.system = saved["system"]
         subprocess.Popen, subprocess.run = saved["popen"], saved["run"]
         subprocess.call, subprocess.check_output = saved["call"], saved["check_output"]

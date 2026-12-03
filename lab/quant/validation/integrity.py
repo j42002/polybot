@@ -1,28 +1,42 @@
 """Integrity checks every Quant Lab result must pass before its verdict can rise above INCONCLUSIVE.
 
-Each check returns a list of failure codes (empty = pass). `validate` runs all of them on a result dict.
-A result dict carries what the checks need, e.g.:
-  {"n": 412, "costs_included": True, "fee_source": "...", "n_hypotheses": 2, "multiple_testing": "BH",
-   "chronological_holdout": True, "rows": [{"feature_ts": .., "decision_ts": .., "outcome_ts": ..}, ...],
-   "min_n": 100, "blocks": 9, "baseline": "market mid"}
+Rule: MISSING EVIDENCE IS A FAILURE. A check passes only on recorded evidence, never on a self-reported flag.
+A result dict carries the evidence, e.g.:
+  {"n": 1900, "min_n": 100,
+   "rows": [{"feature_ts": <recorded time the inputs were read>, "decision_ts": <nominal decision time>,
+             "outcome_ts": <time the outcome became known>}, ...],
+   "late_tolerance_s": 30,
+   "n_hypotheses": 2, "adjusted_p": [..2 values..], "multiple_testing": "BH",
+   "stability_blocks": [{"n": .., "mean_diff": ..}, ...],
+   "blocks": 9, "baseline": "market mid", "baseline_score": 0.2078,
+   "pnl_claimed": False, "fee_source": "...", "fee_coefficient": 0.11}
 """
 
 
-def lookahead(rows):
-    bad = [i for i, r in enumerate(rows) if r.get("feature_ts") is not None and r.get("decision_ts") is not None
-           and r["feature_ts"] > r["decision_ts"]]
-    return [f"LOOKAHEAD: {len(bad)} rows use data from after the decision time"] if bad else []
-
-
-def outcome_order(rows):
-    bad = [i for i, r in enumerate(rows) if r.get("outcome_ts") is not None and r.get("decision_ts") is not None
-           and r["outcome_ts"] <= r["decision_ts"]]
-    return [f"LEAKAGE: {len(bad)} outcomes known at or before the decision"] if bad else []
+def timestamps(rows, late_tolerance_s=30):
+    """Uses recorded timestamps only. Rows lacking one are UNVERIFIED (a failure), not passed."""
+    if not rows:
+        return ["UNVERIFIED_TIMESTAMPS: no per-row timestamp evidence"]
+    out = []
+    missing = sum(1 for r in rows if None in (r.get("feature_ts"), r.get("decision_ts"), r.get("outcome_ts")))
+    if missing:
+        out.append(f"UNVERIFIED_TIMESTAMPS: {missing} of {len(rows)} rows lack a recorded timestamp")
+    ok = [r for r in rows if None not in (r.get("feature_ts"), r.get("decision_ts"), r.get("outcome_ts"))]
+    leak = sum(1 for r in ok if r["feature_ts"] >= r["outcome_ts"])
+    if leak:
+        out.append(f"LOOKAHEAD: {leak} rows read inputs at or after the outcome was known")
+    late = sum(1 for r in ok if r["feature_ts"] - r["decision_ts"] > late_tolerance_s)
+    if late:
+        out.append(f"LATE_FEATURES: {late} rows read more than {late_tolerance_s}s after their nominal decision time")
+    order = sum(1 for r in ok if r["outcome_ts"] <= r["decision_ts"])
+    if order:
+        out.append(f"LEAKAGE: {order} outcomes known at or before the decision")
+    return out
 
 
 def costs(res):
-    if res.get("pnl_claimed") and not (res.get("costs_included") and res.get("fee_source")):
-        return ["NO_COSTS: profit reported without fees from a named source"]
+    if res.get("pnl_claimed") and not (res.get("fee_source") and res.get("fee_coefficient") is not None):
+        return ["NO_COSTS: profit reported without a named fee source and coefficient"]
     return []
 
 
@@ -35,27 +49,33 @@ def sample(res):
 
 
 def multiple_testing(res):
-    if res.get("n_hypotheses", 1) > 1 and res.get("multiple_testing") not in ("BH", "DSR", "BONFERRONI", "HOLM"):
-        return [f"MULTIPLE_TESTING: {res['n_hypotheses']} hypotheses with no correction"]
+    k = res.get("n_hypotheses", 1)
+    if k > 1:
+        adj = res.get("adjusted_p")
+        if res.get("multiple_testing") not in ("BH", "DSR", "BONFERRONI", "HOLM") or not adj or len(adj) != k:
+            return [f"MULTIPLE_TESTING: {k} hypotheses without recorded adjusted p-values"]
     return []
 
 
 def holdout(res):
-    return [] if res.get("chronological_holdout") else ["NO_HOLDOUT: no chronological out-of-sample check"]
+    b = res.get("stability_blocks") or res.get("holdout_results")
+    return [] if b else ["NO_HOLDOUT: no recorded chronological out-of-sample or stability results"]
 
 
 def dependence(res):
-    if res.get("blocks") is not None and res["blocks"] < 5:
+    if res.get("blocks") is None:
+        return ["UNVERIFIED_BLOCKS: number of independent time blocks not recorded"]
+    if res["blocks"] < 5:
         return [f"FEW_BLOCKS: {res['blocks']} independent time blocks (< 5); intervals not trustworthy"]
     return []
 
 
 def baseline(res):
-    return [] if res.get("baseline") else ["NO_BASELINE: not compared with the market price or another baseline"]
+    return [] if res.get("baseline") and res.get("baseline_score") is not None else \
+        ["NO_BASELINE: no recorded score for the market price or another baseline"]
 
 
 def too_good(res):
-    """Profitable-looking results that are implausible for their size are flagged for adversarial review."""
     wr, n = res.get("win_rate"), res.get("n") or 0
     if wr is not None and n and n < 300 and wr >= 0.9 and res.get("pnl_claimed"):
         return [f"IMPLAUSIBLE: win rate {wr:.0%} on n={n}; requires adversarial review before any verdict"]
@@ -66,8 +86,16 @@ CHECKS = (sample, costs, multiple_testing, holdout, dependence, baseline, too_go
 
 
 def validate(res):
-    rows = res.get("rows") or []
-    out = lookahead(rows) + outcome_order(rows)
+    out = timestamps(res.get("rows") or [], res.get("late_tolerance_s", 30))
     for c in CHECKS:
         out += c(res)
     return out
+
+
+# Backward-compatible names used by older tests.
+def lookahead(rows):
+    return [f for f in timestamps(rows) if f.startswith(("LOOKAHEAD", "UNVERIFIED"))] if rows else []
+
+
+def outcome_order(rows):
+    return [f for f in timestamps(rows) if f.startswith("LEAKAGE")] if rows else []

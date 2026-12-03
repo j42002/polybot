@@ -14,7 +14,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 QUANT = os.path.join(ROOT, "lab", "quant")
 VENDOR = os.path.join(QUANT, "vendor", "vibe_trading")
 sys.path[:0] = [ROOT, QUANT, os.path.join(QUANT, "research"), VENDOR]
-np = pytest.importorskip("numpy")
+import numpy as np  # noqa: E402  (hard import: missing scientific deps must FAIL CI, never skip)
 from security import sandbox as sb  # noqa: E402
 from research import registry  # noqa: E402
 from validation import integrity  # noqa: E402
@@ -107,7 +107,7 @@ def test_results_reproducible_and_frozen_files_untouched(tmp_path):
 
 
 def test_committed_record_matches_its_inputs_or_says_so():
-    path = os.path.join(QUANT, "experiments", "QL-0001-v2.json")
+    path = os.path.join(QUANT, "experiments", "QL-0001-v3.json")
     rec = json.load(open(path))
     assert rec["code_commit"] and len(rec["code_commit"]) == 40 and rec["permits_trading"] is False
     assert {d["key"] for d in rec["datasets"]} == {"checkpoints", "results"} and all(len(d["sha256"]) == 64 for d in rec["datasets"])
@@ -146,10 +146,15 @@ def test_vendored_files_match_pinned_upstream():
 
 
 # ---- statistical integrity ----
-def test_leakage_is_detectable():
-    rows = [{"feature_ts": 10, "decision_ts": 5, "outcome_ts": 20}, {"feature_ts": 1, "decision_ts": 5, "outcome_ts": 3}]
-    f = integrity.lookahead(rows) + integrity.outcome_order(rows)
-    assert any(x.startswith("LOOKAHEAD") for x in f) and any(x.startswith("LEAKAGE") for x in f)
+def test_leakage_is_detectable_and_missing_timestamps_fail():
+    rows = [{"feature_ts": 25, "decision_ts": 5, "outcome_ts": 20},      # read after the outcome was known
+            {"feature_ts": 1, "decision_ts": 5, "outcome_ts": 3},        # outcome before decision
+            {"feature_ts": 50, "decision_ts": 5, "outcome_ts": 100},     # read 45s late
+            {"feature_ts": None, "decision_ts": 5, "outcome_ts": 100}]   # no evidence
+    f = integrity.timestamps(rows)
+    for code in ("LOOKAHEAD", "LEAKAGE", "LATE_FEATURES", "UNVERIFIED_TIMESTAMPS"):
+        assert any(x.startswith(code) for x in f), code
+    assert integrity.timestamps([]) and integrity.timestamps([])[0].startswith("UNVERIFIED")
     bad = cv.Split(train=np.arange(0, 51), test=np.arange(50, 60), purged=0, embargoed=0, test_bounds=(50, 59))
     assert not cv.detect_boundary_leakage(bad).clean                       # off-by-one shared index caught
     for s in cv.purged_walk_forward_splits(100, n_folds=5):
@@ -157,8 +162,9 @@ def test_leakage_is_detectable():
 
 
 def test_profitable_looking_invalid_result_is_rejected():
-    fake = {"n": 40, "win_rate": 0.95, "pnl_claimed": True, "costs_included": False, "n_hypotheses": 20,
-            "chronological_holdout": False, "blocks": 2, "rows": [{"feature_ts": 9, "decision_ts": 5, "outcome_ts": 20}]}
+    fake = {"n": 40, "win_rate": 0.95, "pnl_claimed": True, "costs_included": True, "n_hypotheses": 20,
+            "multiple_testing": "BH", "chronological_holdout": True, "baseline": "market",   # self-reported flags only
+            "blocks": 2, "rows": [{"feature_ts": 25, "decision_ts": 5, "outcome_ts": 20}]}
     f = integrity.validate(fake)
     for code in ("SMALL_SAMPLE", "NO_COSTS", "MULTIPLE_TESTING", "NO_HOLDOUT", "FEW_BLOCKS", "NO_BASELINE", "IMPLAUSIBLE", "LOOKAHEAD"):
         assert any(x.startswith(code) for x in f), code
@@ -176,3 +182,57 @@ def test_no_verdict_permits_trading(tmp_path):
                           prereg="x", permits_trading=True)
     with pytest.raises(AssertionError):
         registry.save(rec, str(tmp_path))
+
+
+# ---- QC round 1 additions ----
+def test_trusted_code_manifest_is_current_and_enforced(tmp_path, monkeypatch):
+    sb.assert_trusted()                                   # fails CI if lab code changed without a reviewed manifest
+    real = sb.code_hashes()
+    monkeypatch.setattr(sb, "code_hashes", lambda: {**real, "lab/quant/evil.py": "0" * 64})
+    with pytest.raises(sb.UntrustedCode):
+        with sb.sandbox(tmp_path):
+            pass
+
+
+def test_sandbox_runs_credential_free(tmp_path, monkeypatch):
+    monkeypatch.setenv("DISCORD_RESEARCH_WEBHOOK", "https://example.invalid/x")
+    monkeypatch.setenv("GEMINI_API_KEY", "not-a-real-key")
+    monkeypatch.setenv("GITHUB_TOKEN", "not-a-real-token")
+    with sb.sandbox(tmp_path):
+        assert not [k for k in os.environ if sb.SECRET_ENV.search(k)]
+    assert os.environ["GEMINI_API_KEY"] == "not-a-real-key"           # restored afterwards
+
+
+def test_replication_needs_a_real_approved_prereg_before_the_data(tmp_path):
+    pre = tmp_path / "lab" / "quant" / "prereg"
+    pre.mkdir(parents=True)
+    f = pre / "QL-T.md"
+    f.write_text("# QL-T\nStatus: APPROVED\nApproved by: Jacob\nApproved (UTC): 2026-12-01T00:00Z\n")
+    rel, h = "lab/quant/prereg/QL-T.md", registry.sha256_file(str(f))
+    after = 1796400000                                   # 2026-12-04: data after the 2026-12-01 approval
+    ok = registry.final_verdict("REPLICATED IN SIMULATION", "confirmatory", [], rel, h, after, root=str(tmp_path))
+    assert ok == "REPLICATED IN SIMULATION"
+    assert registry.final_verdict("REPLICATED IN SIMULATION", "confirmatory", [], "any text", h, after, root=str(tmp_path)) != ok
+    assert registry.final_verdict("REPLICATED IN SIMULATION", "confirmatory", [], rel, "f" * 64, after, root=str(tmp_path)) != ok
+    assert registry.final_verdict("REPLICATED IN SIMULATION", "confirmatory", [], rel, h, 1764000000, root=str(tmp_path)) != ok
+    f.write_text("# QL-T\nStatus: DRAFT\n")
+    assert registry.prereg_failures(rel, registry.sha256_file(str(f)), after, root=str(tmp_path))
+
+
+def test_sign_flip_test_is_exact_and_null_based():
+    d = np.array([1.0, 1.0, 1.0, 1.0, 1.0])
+    p, k = q1.sign_flip_p(d, ["a", "b", "c", "d", "e"])
+    assert k == 5 and p == 1 / 32                         # only the identity pattern reaches the observed sum
+    p0, _ = q1.sign_flip_p(np.array([1.0, -1.0, 1.0, -1.0]), ["a", "b", "c", "d"])
+    assert p0 > 0.5                                       # no effect: not significant
+
+
+def test_v3_record_matches_rounds_and_reports_exclusions():
+    rec = json.load(open(os.path.join(QUANT, "experiments", "QL-0001-v3.json")))
+    m = rec["results"]["matching"]
+    assert m["240"]["matched"] == m["210"]["matched"] == rec["results"]["by_checkpoint"]["240"]["n"] == rec["results"]["by_checkpoint"]["210"]["n"]
+    ex = rec["results"]["exclusions"]["by_checkpoint"]
+    assert {"240", "210"} <= set(ex) and all("excluded_share" in ex[k] for k in ("240", "210"))
+    assert all("p_sign_flip_one_sided" in rec["results"]["by_checkpoint"][k] for k in ("240", "210"))
+    for v in ("QL-0001-v1.json", "QL-0001-v2.json"):          # originals preserved
+        assert os.path.exists(os.path.join(QUANT, "experiments", v))
