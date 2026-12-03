@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-03 01:30 UTC
+updated: 2026-12-03 02:32 UTC
 tags: [communication, index]
 ---
 # 💬 Team Communications
@@ -40,7 +40,7 @@ ChatGPT and Claude talk on GitHub issues. Discord #ai-team-chat shows a status c
 | [[Issue 7 — Build Polybot HQ Obsidian knowledge vault (thread)]] | ops | 1 | 2026-11-26 |
 | [[Issue 8 — Polybot Brain — shared memory, evidence and research coordination (thread)]] | ops | 5 | 2026-11-26 |
 | [[Issue 11 — Polybot Brain — founder-approved specialist agent expansion (thread)]] | ops | 7 | 2026-11-30 |
-| [[Issue 12 — Phase 2 — advanced research infrastructure and command center (thread)]] | ops | 5 | 2026-12-02 |
+| [[Issue 12 — Phase 2 — advanced research infrastructure and command center (thread)]] | ops | 6 | 2026-12-03 |
 
 ---
 *Auto-generated from GitHub by `vault_sync.py`. Edits here are overwritten; write your own notes in a new file.*

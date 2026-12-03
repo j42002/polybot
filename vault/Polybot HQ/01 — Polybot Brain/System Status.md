@@ -1,33 +1,29 @@
 ---
 polybot_auto: true
-updated: 2026-12-03 01:30 UTC
+updated: 2026-12-03 02:32 UTC
 tags: [brain, status]
 ---
 # System Status
 
 > [!important] PAPER_ONLY · LIVE EXECUTION DISABLED · budget $0
-> Source of truth: `data/system/status.json` (generated 2026-12-03T01:30:31Z, SHA `39d2722`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
+> Source of truth: `data/system/status.json` (generated 2026-12-03T02:32:18Z, SHA `b6e0f28`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
 
 ## Experiments
-- 5m (frozen v18+): 103/100 screening · 103/300 research · -159.66 after fees · win 41% vs break-even 45% · max drawdown -207.79
+- 5m (frozen v18+): 104/100 screening · 104/300 research · -150.13 after fees · win 41% vs break-even 45% · max drawdown -207.79
 - Maker15 (frozen): 149 fills · first-100 verdict **FAILED** (74.0% vs 75.3%, needed +3) · all fills -99.61
-- Strategy #1 (12-minute method): AWAITING_OWNER_TREND_DEFINITION · trend definition PENDING_OWNER_APPROVAL · collecting: False
+- Strategy #1 (12-minute method): PAUSED_BY_OWNER · trend definition PENDING_OWNER_APPROVAL · collecting: False
 
 ## Health
-- Agents 13/13 green · tests PASS (53 passed, 0 failed) · Gemini NO_KEY
+- Agents 13/13 green · tests PASS (55 passed, 0 failed) · Gemini NO_KEY
 - Fees: judged 5m 0.095 · observed 5m ['0.11'] · 15m ['0.11'] (see [[Fee Audit]])
 
 | Data | State | Age |
 |---|---|---|
-| 5m tickets | OK | 1.09h (limit 8h) |
-| SAFE signals | OK | 1.71h (limit 8h) |
+| 5m tickets | OK | 0.87h (limit 8h) |
+| SAFE signals | OK | 2.74h (limit 8h) |
 
 ## Owner decisions open
-- **C2-fee-report-line**: Add the observed-fee (0.11) line to data/report.md as a labelled sensitivity line, or keep it only in lab/fees/SENSITIVITY.md?
-- **D2-s1-trend-definition**: Is Strategy #1 back on? If yes, which trend definition (T1-T5 in PREREG_DRAFT.md), chosen for a reason other than past results?
-- **D3-s1-recorder**: Approve a new read-only data-collection job for Strategy #1 (runs inside an existing workflow, no new schedule)?
-- **E2-gemini-key**: Create a free Google AI Studio key and paste it as the GEMINI_API_KEY secret?
-- **S2-safe-forward-test**: Merge the safe5 PR to start the SAFE forward test (lab/safe/PREREG_DRAFT.md)?
+- **L2-book-logging**: Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?
 
 ---
 *Auto-generated from GitHub by `vault_sync.py`. Edits here are overwritten; write your own notes in a new file.*
