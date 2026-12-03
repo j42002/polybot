@@ -1,0 +1,233 @@
+{
+ "reconcile": {
+  "alerts": [
+   328,
+   328
+  ],
+  "delivered": [
+   322,
+   322
+  ],
+  "trades": [
+   104,
+   104
+  ],
+  "pnl": [
+   -150.13,
+   -150.13
+  ],
+  "avail_5s": [
+   162,
+   162
+  ],
+  "avail_10s": [
+   153,
+   153
+  ],
+  "avail_20s": [
+   137,
+   137
+  ],
+  "avail_30s": [
+   104,
+   104
+  ]
+ },
+ "signal": {
+  "delivered_known": 322,
+  "right": 192,
+  "right_rate": 0.5963,
+  "avg_breakeven_at_alert_price": 0.5079,
+  "hypothetical_pnl_all_at_alert_price": 630.94,
+  "note": "Hypothetical: every delivered alert filled at its alert price. Not executable; an upper bound."
+ },
+ "selection": {
+  "by_delay": {
+   "5": {
+    "watched": 322,
+    "available": 162,
+    "right_among_available": 0.5,
+    "avail_rate_if_right": 0.4219,
+    "avail_rate_if_wrong": 0.6231,
+    "avg_ask_available": 0.4754,
+    "pnl_available_cohort": 5.56,
+    "n_pnl": 162
+   },
+   "10": {
+    "watched": 322,
+    "available": 153,
+    "right_among_available": 0.4902,
+    "avail_rate_if_right": 0.3906,
+    "avail_rate_if_wrong": 0.6,
+    "avg_ask_available": 0.4769,
+    "pnl_available_cohort": -29.66,
+    "n_pnl": 153
+   },
+   "20": {
+    "watched": 322,
+    "available": 137,
+    "right_among_available": 0.4818,
+    "avail_rate_if_right": 0.3438,
+    "avail_rate_if_wrong": 0.5462,
+    "avg_ask_available": 0.4733,
+    "pnl_available_cohort": -55.39,
+    "n_pnl": 137
+   },
+   "30": {
+    "watched": 322,
+    "available": 104,
+    "right_among_available": 0.4135,
+    "avail_rate_if_right": 0.224,
+    "avail_rate_if_wrong": 0.4692,
+    "avg_ask_available": 0.4304,
+    "pnl_available_cohort": -150.13,
+    "n_pnl": 104
+   }
+  },
+  "common_cohort_n": 104,
+  "common_cohort_pnl": {
+   "5": -166.12,
+   "10": -168.21,
+   "20": -162.96,
+   "30": -150.13
+  },
+  "gone_5_to_30": 58,
+  "gone_right": 38,
+  "ask_move_5_to_30_right": 0.0571,
+  "ask_move_5_to_30_wrong": -0.0118
+ },
+ "pnl": {
+  "trades": 104,
+  "wins": 43,
+  "win_rate": 0.4135,
+  "avg_fill": 0.4304,
+  "avg_breakeven_at_fill": 0.4519,
+  "total": -150.13,
+  "per_trade": -1.44,
+  "ci95_per_trade": [
+   -3.65,
+   0.77
+  ],
+  "per_delivered_signal": -0.466,
+  "avg_win": 11.51,
+  "avg_loss": -10.58,
+  "fill_minus_alert_price": -0.0311,
+  "right_rate_trades_vs_all_delivered": [
+   0.4135,
+   0.5963
+  ]
+ },
+ "sensitivity": {
+  "official_0095": -150.13,
+  "observed_011": -159.03,
+  "zero_fee": -93.85,
+  "011_plus_1c": -179.57
+ },
+ "timing": {
+  "decide_to_sent_s_median": 1.563,
+  "decide_to_sent_s_max": 4.872,
+  "spot_lag_ms_median": 1005.0,
+  "expired_within_s_median": 5.0,
+  "expired_n": 248,
+  "status_counts": {
+   "EXPIRED": 218,
+   "FILLABLE": 104,
+   "UNDELIVERED": 6
+  },
+  "unresolved_delivered": 0,
+  "settlement_wrong": 75,
+  "settlement_valid": 2009,
+  "settlement_missing": 110,
+  "trade_rounds_with_settlement_disagreement": "not identifiable (settlement pairs carry no market id)",
+  "note": "Grading uses the official settlementPx; the Coinbase disagreement affects the live signal input, not the score."
+ },
+ "exploratory": {
+  "chronological_blocks": [
+   {
+    "block": 1,
+    "n": 26,
+    "from": "2026-11-25",
+    "to": "2026-11-28",
+    "pnl": -20.88,
+    "wins": 12,
+    "ci95_per_trade": [
+     -5.17,
+     3.56
+    ]
+   },
+   {
+    "block": 2,
+    "n": 26,
+    "from": "2026-11-28",
+    "to": "2026-11-29",
+    "pnl": 15.74,
+    "wins": 13,
+    "ci95_per_trade": [
+     -4.01,
+     5.22
+    ]
+   },
+   {
+    "block": 3,
+    "n": 26,
+    "from": "2026-11-29",
+    "to": "2026-11-30",
+    "pnl": -84.51,
+    "wins": 8,
+    "ci95_per_trade": [
+     -7.8,
+     1.3
+    ]
+   },
+   {
+    "block": 4,
+    "n": 26,
+    "from": "2026-11-30",
+    "to": "2026-12-03",
+    "pnl": -60.48,
+    "wins": 10,
+    "ci95_per_trade": [
+     -6.59,
+     1.94
+    ]
+   }
+  ],
+  "price_buckets": {
+   "45-55c": {
+    "n": 23,
+    "wins": 12,
+    "pnl": 4.33
+   },
+   "55-65c": {
+    "n": 13,
+    "wins": 7,
+    "pnl": -19.0
+   },
+   "<45c": {
+    "n": 60,
+    "wins": 18,
+    "pnl": -140.73
+   },
+   ">=65c": {
+    "n": 8,
+    "wins": 6,
+    "pnl": 5.27
+   }
+  },
+  "checkpoint_secs_left": {
+   "210": {
+    "n": 40,
+    "wins": 12,
+    "pnl": -163.79
+   },
+   "240": {
+    "n": 64,
+    "wins": 31,
+    "pnl": 13.66
+   }
+  },
+  "label": "EXPLORATORY: small cells, descriptive only, never a filter or threshold"
+ },
+ "input_commit": "7e18ddf",
+ "snapshot_utc": "2026-12-03T02:30:01Z"
+}

@@ -594,6 +594,17 @@ def research_lines(graded, res, all_rows=None):
         ci = f", 95% range per trade {mean - 1.96 * sd / math.sqrt(len(pn)):+.2f} to {mean + 1.96 * sd / math.sqrt(len(pn)):+.2f}" if len(pn) > 1 else ""
         out.append(f"3. **Simulated profit after fees:** {sum(pn):+.2f} on {len(pn)} trades of $10 · win rate {wins / len(pn):.0%} "
                    f"vs break-even {sum(be) / len(be):.0%}{ci}")
+        # Fee sensitivity: reporting only (owner-approved 2026-12-02). Scoring above stays at the frozen 0.095.
+        fills = [(float(r["fill_price"]), r["result"] == "WIN") for r in trades if r.get("fill_price")]
+        def _alt(coef):
+            tot = 0.0
+            for p, w in fills:
+                sh, fee = 10 / p, coef * p * (1 - p) * 10 / p
+                tot += round(sh * (1 - p) - fee, 2) if w else round(-(10 + fee), 2)
+            return tot
+        out.append(f"   - *Fee sensitivity (reporting only; the score above uses the frozen 0.095):* same {len(fills)} trades at the "
+                   f"live 0.11 coefficient {_alt(0.11):+.2f} · zero fee {_alt(0.0):+.2f}. 0.11 was first read live on 2026-11-28; "
+                   "the coefficient in force on earlier trade dates is unknown.")
         eq = peak = dd = 0.0
         for r in sorted(trades, key=lambda r: int(r["t_start"])):
             eq += float(r.get("pnl10") or 0); peak = max(peak, eq); dd = max(dd, peak - eq)
