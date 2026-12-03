@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-03 07:42 UTC
+updated: 2026-12-03 07:54 UTC
 tags: [history]
 ---
 # 🗓️ Project Timeline
@@ -34,6 +34,8 @@ Built from the git history (routine data commits left out). Newest first.
 - `5e492cd` Approve QL-0002 preregistration (owner commit); freeze 2026-12-04T00:00Z
 - `3c2928a` outbox: PR #17 merged, QL-0002 approved
 - `4491f19` vault sync 2026-12-03T07:42Z
+- `73a88a5` vault sync 2026-12-03T07:42Z
+- `eb60942` Maintenance mode: QL-0002 collecting; other backlog paused pending Jacob; locked analysis files listed
 
 ## 2026-12-02
 - `1ec62b9` vault sync 2026-12-02T00:06Z
