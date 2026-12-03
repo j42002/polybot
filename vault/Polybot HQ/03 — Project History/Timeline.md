@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-03 07:33 UTC
+updated: 2026-12-03 07:41 UTC
 tags: [history]
 ---
 # 🗓️ Project Timeline
@@ -12,15 +12,24 @@ Built from the git history (routine data commits left out). Newest first.
 - `a6abe6c` vault sync 2026-12-03T02:32Z
 - `c4fe07c` vault sync 2026-12-03T02:32Z
 - `9178ca2` vault sync 2026-12-03T03:06Z
+- `389d3e9` Quant Lab: vendored Vibe-Trading stats (pinned 7ee39fc, MIT), fail-closed sandbox, registry, integrity checks, binary adapter, QL-0001 study
+- `cfa459a` Quant Lab: security tests, QL-0001 v1 record, v2 fixes (analysed-row count, fold wording)
+- `82f8f83` Quant Lab docs: capability/security matrix, architecture, QL-0001 report + v2 record, README with rollback, ChatGPT QC packet
 - `d1338c7` outbox: Quant Lab draft PR #17 ready for ChatGPT QC
 - `7e652ce` vault sync 2026-12-03T06:08Z
+- `1804208` Quant Lab QC round 1 fixes: sign-flip test, matched rounds, per-checkpoint exclusions, recorded-timestamp evidence, stability-block labels, trusted-code manifest + credential scrub, evidence-based integrity, prereg validation, narrowed scanner exemption, no test skips
+- `4a9fec4` Quant Lab QC round 1: QL-0001 v3 record, QL-0002 prereg draft + power, guarded QL-0002 stub, pinned CI deps, conditional vendoring, revised QC packet
 - `9235287` outbox: PR #17 QC round 1 fixes ready for re-review
 - `f0b2777` vault sync 2026-12-03T06:49Z
+- `a4cd174` Quant Lab QC round 2: early-timestamp check + semantics, no sandbox bypass, credential-free launcher, exact deny-list exemption, owner-commit prereg approval + save-time verdict enforcement, complete QL-0002 runner with synthetic tests, prereg clarifications
 - `c27d788` outbox: PR #17 round-2 corrections ready for QC
 - `e0a1ee6` vault sync 2026-12-03T07:02Z
+- `cc89112` Quant Lab QC round 3 safeguards: no interim look, exclusion denominator frozen at STOP_TS, analysis code + deps pinned to the approval commit, launcher required for official records
 - `dca5b8a` outbox: PR #17 round-3 safeguards done
 - `55ba759` vault sync 2026-12-03T07:25Z
+- `6765a74` Quant Lab QC round 4: launcher handles progress-only result, no record on missing data during collection, registry.save enforces launcher, activation-proof approval test
 - `01e35ef` outbox: PR #17 round-4 corrections done
+- `b4cc8d1` vault sync 2026-12-03T07:34Z
 
 ## 2026-12-02
 - `1ec62b9` vault sync 2026-12-02T00:06Z
