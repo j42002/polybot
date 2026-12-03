@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-03 07:54 UTC
+updated: 2026-12-03 08:23 UTC
 tags: [history]
 ---
 # 🗓️ Project Timeline
@@ -36,6 +36,8 @@ Built from the git history (routine data commits left out). Newest first.
 - `4491f19` vault sync 2026-12-03T07:42Z
 - `73a88a5` vault sync 2026-12-03T07:42Z
 - `eb60942` Maintenance mode: QL-0002 collecting; other backlog paused pending Jacob; locked analysis files listed
+- `c96d5d1` vault sync 2026-12-03T07:54Z
+- `b608c62` Maintenance mode: document critical failures before touching frozen files
 
 ## 2026-12-02
 - `1ec62b9` vault sync 2026-12-02T00:06Z

@@ -1,19 +1,19 @@
 ---
 polybot_auto: true
-updated: 2026-12-03 07:54 UTC
+updated: 2026-12-03 08:23 UTC
 tags: [results, checks]
 ---
 # 🧮 Team Checks (latest)
 
-# Team checks · 2026-12-03 07:53 UTC
+# Team checks · 2026-12-03 08:22 UTC
 
 Deterministic Python checks, $0, read-only.
 
 ## 🟡 Data Auditor
 
-- ✅ 5m rounds observed in the last 24h: 275/288 (95%)
+- ✅ 5m rounds observed in the last 24h: 269/288 (93%)
 - ✅ duplicate checkpoint rows (v18+): 0
-- ✅ checks with no market quote (24h): 45/1332
+- ✅ checks with no market quote (24h): 45/1303
 - ✅ rows with unreadable timestamps: 0
 - ✅ close samples with gaps (>6s hole or <20 samples): 43/2185
 - ⚠️ alerts that failed delivery (v18+): 6/335
@@ -39,7 +39,7 @@ Deterministic Python checks, $0, read-only.
 - ✅ DISCORD_WEBHOOK → #polybot-moves (tickets only) (verified with Discord)
 - ✅ DISCORD_TEAM_WEBHOOK → #ai-team-chat (verified with Discord)
 - ✅ DISCORD_RESEARCH_WEBHOOK → #research-reports (verified with Discord)
-- ⚠️ workflow runs in 24h: 83, failed: 1 (maker15 (limit-order paper test, BTC 15m))
+- ⚠️ workflow runs in 24h: 84, failed: 1 (maker15 (limit-order paper test, BTC 15m))
 
 ---
 *Auto-generated from GitHub by `vault_sync.py`. Edits here are overwritten; write your own notes in a new file.*
