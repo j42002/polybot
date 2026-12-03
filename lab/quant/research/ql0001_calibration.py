@@ -6,7 +6,7 @@ Question   The loss audit found the bot's picks right 59.6% vs a 50.8% price bre
 Hypothesis Brier(model) < Brier(market mid), separately at each checkpoint (H1: 4:00 left, H2: 3:30 left).
 Rationale  If the model carries information the price lacks, its forecasts should score better than the price.
 Fails if   The block-bootstrap 95% interval of [Brier(market) - Brier(model)] includes or lies below zero,
-           or the advantage does not hold in most chronological folds.
+           or the advantage holds in fewer than 3 of the 4 walk-forward test folds.
 Baseline   The market mid = (bid + ask) / 2 for Up at the same checkpoint. Official settlement only.
 Status     Exploratory: run on data already seen by the team. Its best possible verdict is PROMISING — UNCONFIRMED.
 No P&L is claimed here: this is forecast accuracy, not tradability.
@@ -28,7 +28,7 @@ import crossvalidation as cv  # noqa: E402  (vendored, Vibe-Trading 7ee39fc)
 import multipletesting as mt  # noqa: E402  (vendored, Vibe-Trading 7ee39fc)
 import json  # noqa: E402
 
-EXP_ID, VERSION = "QL-0001", 1
+EXP_ID, VERSION = "QL-0001", 2   # v2: rows_used counts analysed rows; fold wording (v1 kept unchanged)
 CHECKPOINTS = (240, 210)
 SEED, B = 20261203, 5000
 
@@ -111,6 +111,7 @@ def run(out_dir=None, save=True):
     with sandbox(out_dir):
         try:
             rows, skipped, paths = calibration_rows()
+            rows = [r for r in rows if r["secs_left"] in CHECKPOINTS]      # analysed rows only
             res = analyse(rows)
             failures = []
         except DataUnavailable as e:
@@ -126,7 +127,7 @@ def run(out_dir=None, save=True):
             id=EXP_ID, version=VERSION, question=__doc__.split("Question")[1].split("Hypothesis")[0].strip(),
             hypothesis="Brier(frozen model P(Up)) < Brier(market mid), at 4:00 and at 3:30 left",
             rationale="a model with information beyond the price should forecast the official winner better than the price",
-            fails_if="bootstrap 95% CI of Brier(market)-Brier(model) includes or is below 0, or fewer than 3 of 5 chronological folds favour the model",
+            fails_if="bootstrap 95% CI of Brier(market)-Brier(model) includes or is below 0, or fewer than 3 of the 4 walk-forward test folds favour the model (5 blocks; the first only trains)",
             kind="exploratory",
             datasets=[{"key": k, "path": os.path.relpath(p, registry.ROOT), "sha256": registry.sha256_file(p),
                        "rows_used": len(rows), "filter": f"model_id={'rw-m1.4-c0.88-b15'}, quote_src in clob/us_bbo/us_book, official winner, one row per (round, checkpoint)"}
@@ -135,7 +136,7 @@ def run(out_dir=None, save=True):
             methodology=["Brier score of P(Up) vs the official winner, model vs market mid ((bid+ask)/2) at the same checkpoint",
                          f"95% interval by day-block bootstrap ({B} resamples, seed {SEED}); one-sided p from the same resamples",
                          "Benjamini-Hochberg at FDR 5% across the two checkpoints (vendored Vibe-Trading multipletesting)",
-                         "5 purged walk-forward folds (vendored Vibe-Trading crossvalidation), each audited for boundary leakage",
+                         "purged walk-forward split into 5 chronological blocks = 4 test folds (vendored Vibe-Trading crossvalidation), each audited for boundary leakage",
                          "10-bin calibration tables for model and market"],
             limitations=["exploratory: the team has already seen these data; a confirmatory test needs new rounds and a preregistration",
                          "forecast accuracy only: says nothing about whether a quote was executable or profitable after fees",
