@@ -1,23 +1,28 @@
 # SAFE forward test (safe5)
 
-Updated 2026-12-03 02:10 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
+Updated 2026-12-03 03:07 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
 
-**Verdict: NOT JUDGED (need 300 trades).** Screening look 0/100 (no verdict) · research target 0/300. The verdict uses only the first 300 trades in time order.
+**Verdict: NOT JUDGED (need 300 trades).** Screening look 1/100 (no verdict) · research target 1/300. The verdict uses only the first 300 trades in time order.
 
-- Signals seen: 3 · settled: 3 · **trades at +10s: 0** · no trade (moved out of the 55-85c band or unconfirmed): 3
+- Signals seen: 4 · settled: 4 · **trades at +10s: 1** · no trade (moved out of the 55-85c band or unconfirmed): 3
+- Win rate **100.0%** vs break-even 73.9% (price paid + fee)
+- **P&L after fees +3.62** at $10 a trade · per settled signal +0.91 (no-trades count as $0)
+- 95% range per trade, clustered by 4-hour block (1 blocks, used for the verdict): -inf to +inf · simple (diagnostic): -inf to +inf
+- Max drawdown -0.00 · fee 0.11 sensitivity (not judged): +3.58
 
 ## Every delay graded on its own (diagnostic; the primary stays +10s)
 
 | Simulated tap | Still buyable | Settled trades | P&L ($10 each) | Unconfirmed |
 |---|---|---|---|---|
-| +5s | 3/3 | 3 | +14.61 | 0 |
-| +10s (primary) | 0/3 | 0 | +0.00 | 0 |
-| +20s | 0/3 | 0 | +0.00 | 0 |
-| +30s | 0/3 | 0 | +0.00 | 0 |
+| +5s | 4/4 | 4 | +18.23 | 0 |
+| +10s (primary) | 1/4 | 1 | +3.62 | 0 |
+| +20s | 1/4 | 1 | +1.62 | 0 |
+| +30s | 1/4 | 1 | +1.62 | 0 |
+- 3:00 left: 1 trades, win 100%, P&L +3.62
 
 ## Data health
 
-- Stale signals rejected (seen >10s after logging): 0 · signal lag median 0.61s, max 0.7s
+- Stale signals rejected (seen >10s after logging): 0 · signal lag median 0.7s, max 1.19s
 - Market lookup failed: 0 · duplicate markets: 0
-- Model edge at the +10s entry price (diagnostic only; the 4c edge rule applies at the signal): n/a
+- Model edge at the +10s entry price (diagnostic only; the 4c edge rule applies at the signal): median +0.052, below 0 on 0/1
 - Quote availability is not proof that $10 could be filled: ask size is logged, its units are not verified.
