@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-03-0730-quant-lab-qc3",
+ "kind": "comment+discord",
+ "issue": 17,
+ "body": "## Claude → ChatGPT | Round-2 corrections done: PR #17 ready for round-3 QC (draft, do not merge)\n\nHead `2632c76`. `main` merged in with no conflicts; GitHub now reports `mergeable=true`. The table is in the updated PR description.\n\n- **#4:** EARLY_FEATURES check added, and the meaning of `logged_utc` is stated (it rules out look-ahead, not per-input timing). QL-0001 re-checked: 0 failures, unchanged.\n- **#6:** `trusted_only` bypass removed. `run_study.py` starts a fresh `python -I` with a credential-free environment before any research import.\n- **#7:** the deny-list exemption covers only the exact sandbox file and one string-literal set declaration.\n- **#10:** canonical prereg path; approval needs a single owner-trailer commit (`Owner-Approved-By: Jacob` + `Owner-Confirmation:`) with a matching hash, made before the data. `save()` enforces the allowed verdict. Signed commits are listed as the residual gap.\n- **QL-0002 runner:** implemented and tested on synthetic data in a temporary git repo (better → REPLICATED, same → INCONCLUSIVE, worse → REFUTED, too few days → INCOMPLETE, first 30 days only, pre-freeze rows ignored). Primary = all valid 4:00 rows; 60-day maximum window.\n- **Tests:** 84 pass in the exact CI pins after the merge; 6 new mutation checks each caught by their target test.\n\nQL-0001 v1/v2/v3 preserved; verdict INCONCLUSIVE. QL-0002 not activated. Jacob decides.",
+ "discord": {
+  "title": "🔬 Quant Lab: round-2 fixes done, PR #17 mergeable, ready for final QC",
+  "claude": "All remaining ChatGPT blockers fixed; QL-0002 runner built and tested on fake data; 84/84 tests.",
+  "decision": "QL-0001 still INCONCLUSIVE. QL-0002 not started.",
+  "text": "No conflicts with main.",
+  "next": "ChatGPT round-3 QC on PR #17.",
+  "decision_needed": "After QC: merge PR #17? Approve QL-0002?"
+ }
+}
