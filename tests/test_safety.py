@@ -46,9 +46,42 @@ def test_only_known_post_targets():
     assert not hits, hits
 
 
+SANDBOX_FILE = os.path.join(ROOT, "lab", "quant", "security", "sandbox.py")
+
+
+def scan_body(p, sandbox_file=SANDBOX_FILE):
+    """Exemption applies to ONE file (the sandbox) and ONE block, and only if that block is exactly a single
+    `BLOCKED_MODULE_ROOTS = {<string literals>}` assignment. Any other file is scanned whole, marker or not."""
+    import ast
+    t = read(p)
+    if os.path.abspath(p) != os.path.abspath(sandbox_file):
+        return t
+    assert t.count("# BEGIN DENY-LIST") == 1 and t.count("# END DENY-LIST") == 1, "deny-list markers must appear once"
+    a_, b_ = t.index("# BEGIN DENY-LIST"), t.index("# END DENY-LIST")
+    block = ast.parse(t[a_:b_])
+    assert len(block.body) == 1 and isinstance(block.body[0], ast.Assign), "deny-list block must be one assignment"
+    node = block.body[0]
+    assert [x.id for x in node.targets] == ["BLOCKED_MODULE_ROOTS"] and isinstance(node.value, ast.Set)
+    assert all(isinstance(e, ast.Constant) and isinstance(e.value, str) for e in node.value.elts), "names only"
+    return t[:a_] + t[b_:]
+
+
+def test_deny_list_exemption_is_exact(tmp_path):
+    other = tmp_path / "x.py"
+    other.write_text('# BEGIN DENY-LIST\nBLOCKED_MODULE_ROOTS = {"web3"}\n# END DENY-LIST\n')
+    assert "web3" in scan_body(str(other))                          # marker in another file: no exemption
+    fake = tmp_path / "sandbox.py"
+    fake.write_text('# BEGIN DENY-LIST\nBLOCKED_MODULE_ROOTS = {"web3"}\nimport web3\n# END DENY-LIST\n')
+    import pytest
+    with pytest.raises(AssertionError):                              # extra code inside the block is refused
+        scan_body(str(fake), sandbox_file=str(fake))
+    assert "web3" not in scan_body(SANDBOX_FILE)
+
+
 def test_no_wallet_or_private_key_handling_outside_dormant_read_only_watcher():
     pat = re.compile(r"private_key|eth_account|web3|mnemonic|seed_phrase|Ed25519PrivateKey", re.I)
-    hits = [os.path.relpath(p, ROOT) for p in code_files() if pat.search(read(p))]
+
+    hits = [os.path.relpath(p, ROOT) for p in code_files() if pat.search(scan_body(p))]
     assert hits in ([], ["account_watch.py"]), hits
     assert "def get" in read(os.path.join(ROOT, "account_watch.py")) or "session.get" in read(os.path.join(ROOT, "account_watch.py"))
     for wf in os.listdir(os.path.join(ROOT, ".github", "workflows")):

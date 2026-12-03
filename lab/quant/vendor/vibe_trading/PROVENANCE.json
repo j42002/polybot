@@ -1,0 +1,23 @@
+{
+ "upstream": "https://github.com/HKUDS/Vibe-Trading",
+ "commit": "7ee39fc034287a390dc6e5da4b6095f779660f2b",
+ "release": "v0.1.20 (2026-12-02)",
+ "license": "MIT (LICENSE copied verbatim)",
+ "files": {
+  "multipletesting.py": {
+   "upstream_path": "agent/src/quantlib/multipletesting.py",
+   "sha256": "49967ce6f9666e9bfe5c9485677b6cdc43165bffa4fc24bcd7121cf61ebe5a24"
+  },
+  "crossvalidation.py": {
+   "upstream_path": "agent/src/quantlib/crossvalidation.py",
+   "sha256": "5634f04eb0bbbcc00a4574e078078a9d802e1c314bd47f44e9cb703baff28149"
+  }
+ },
+ "modified": false,
+ "review": "static review 2026-12-03: imports numpy/pandas/scipy only; no I/O, network, subprocess, eval/exec or pickle",
+ "runtime_deps_pinned": {
+  "numpy": "2.4.6",
+  "pandas": "2.3.3",
+  "scipy": "1.17.1"
+ }
+}

@@ -1,0 +1,452 @@
+{
+ "code_commit": "180420818c3347b80e61c5f66237761d45c2d98c",
+ "created_utc": "2026-12-03T06:45:38Z",
+ "datasets": [
+  {
+   "filter": "model_id=rw-m1.4-c0.88-b15, quote_src in clob/us_bbo/us_book, official winner, one row per (round, checkpoint)",
+   "key": "checkpoints",
+   "path": "data/checkpoints.csv",
+   "rows_used": 3850,
+   "sha256": "56214dff626fd24cfbab8694ce62089ac450e62452a1529032769584ae20ff82"
+  },
+  {
+   "filter": "model_id=rw-m1.4-c0.88-b15, quote_src in clob/us_bbo/us_book, official winner, one row per (round, checkpoint)",
+   "key": "results",
+   "path": "data/results.csv",
+   "rows_used": 3850,
+   "sha256": "d295358fd97539fc0f7592d8e0acf2479890b51288f58a71fcbe015434ce6598"
+  }
+ ],
+ "fails_if": "at either checkpoint: block-bootstrap 95% CI of Brier(market)-Brier(model) includes or is below 0, or BH-adjusted sign-flip p >= 0.05, or fewer than 3 of 4 chronological stability blocks favour the model",
+ "first_data_ts": 1795622400,
+ "hypothesis": "Brier(frozen model P(Up)) < Brier(market mid), at 4:00 and at 3:30 left",
+ "id": "QL-0001",
+ "integrity": {
+  "checks": [
+   "sample",
+   "costs",
+   "multiple_testing",
+   "holdout",
+   "dependence",
+   "baseline",
+   "too_good",
+   "lookahead",
+   "outcome_order"
+  ],
+  "failures": []
+ },
+ "kind": "exploratory",
+ "limitations": [
+  "exploratory: the team has already seen these data; a confirmatory test needs new rounds and a preregistration",
+  "forecast accuracy only: says nothing about whether a quote was executable or profitable after fees",
+  "market mid includes the bid-ask spread's noise; the model saw the same moment's spot",
+  "two checkpoints of one round share an outcome; each checkpoint is analysed separately"
+ ],
+ "methodology": [
+  "rounds MATCHED: only rounds with valid rows at both checkpoints",
+  "Brier score of P(Up) vs the official winner, model vs market mid ((bid+ask)/2) at the same checkpoint",
+  "primary significance: exact one-sided day-level sign-flip randomization test (null-based)",
+  "interval: day-block percentile bootstrap (5000 resamples, seed 20261203); secondary p from a null-centred bootstrap",
+  "Benjamini-Hochberg at FDR 5% across the two checkpoints on the sign-flip p-values (vendored Vibe-Trading multipletesting)",
+  "chronological stability blocks: 5 blocks via purged_walk_forward_splits, 4 scored, each split audited for boundary leakage; the model is frozen so nothing is trained",
+  "timestamp evidence: each row's recorded logged_utc must precede the round end and be within 30s of the nominal checkpoint",
+  "10-bin calibration tables for model and market"
+ ],
+ "permits_trading": false,
+ "prereg": "",
+ "prereg_sha256": "",
+ "question": "The loss audit found the bot's picks right 59.6% vs a 50.8% price break-even, yet the trades lose.\n           Before blaming execution alone: across ALL rounds (not only alerts, so no selection), does the\n           frozen model's probability beat the market mid as a forecast of the official winner?",
+ "rationale": "a model with information beyond the price should forecast the official winner better than the price",
+ "results": {
+  "by_checkpoint": {
+   "210": {
+    "avg_spread": 0.0119,
+    "bh_rejects_null": false,
+    "brier_market_mid": 0.1853,
+    "brier_model": 0.18419,
+    "calibration_market": [
+     {
+      "bin": "0.0-0.1",
+      "freq_up": 0.04,
+      "mean_p": 0.0598,
+      "n": 100
+     },
+     {
+      "bin": "0.1-0.2",
+      "freq_up": 0.1531,
+      "mean_p": 0.1526,
+      "n": 196
+     },
+     {
+      "bin": "0.2-0.3",
+      "freq_up": 0.2478,
+      "mean_p": 0.2504,
+      "n": 226
+     },
+     {
+      "bin": "0.3-0.4",
+      "freq_up": 0.3864,
+      "mean_p": 0.3486,
+      "n": 220
+     },
+     {
+      "bin": "0.4-0.5",
+      "freq_up": 0.4516,
+      "mean_p": 0.4496,
+      "n": 248
+     },
+     {
+      "bin": "0.5-0.6",
+      "freq_up": 0.5801,
+      "mean_p": 0.5485,
+      "n": 231
+     },
+     {
+      "bin": "0.6-0.7",
+      "freq_up": 0.6316,
+      "mean_p": 0.6481,
+      "n": 228
+     },
+     {
+      "bin": "0.7-0.8",
+      "freq_up": 0.7409,
+      "mean_p": 0.7536,
+      "n": 193
+     },
+     {
+      "bin": "0.8-0.9",
+      "freq_up": 0.8587,
+      "mean_p": 0.8453,
+      "n": 184
+     },
+     {
+      "bin": "0.9-1.0",
+      "freq_up": 0.9697,
+      "mean_p": 0.9391,
+      "n": 99
+     }
+    ],
+    "calibration_model": [
+     {
+      "bin": "0.1-0.2",
+      "freq_up": 0.0813,
+      "mean_p": 0.1431,
+      "n": 246
+     },
+     {
+      "bin": "0.2-0.3",
+      "freq_up": 0.2436,
+      "mean_p": 0.2527,
+      "n": 234
+     },
+     {
+      "bin": "0.3-0.4",
+      "freq_up": 0.3368,
+      "mean_p": 0.3506,
+      "n": 291
+     },
+     {
+      "bin": "0.4-0.5",
+      "freq_up": 0.4897,
+      "mean_p": 0.4506,
+      "n": 292
+     },
+     {
+      "bin": "0.5-0.6",
+      "freq_up": 0.6187,
+      "mean_p": 0.5509,
+      "n": 299
+     },
+     {
+      "bin": "0.6-0.7",
+      "freq_up": 0.715,
+      "mean_p": 0.6489,
+      "n": 214
+     },
+     {
+      "bin": "0.7-0.8",
+      "freq_up": 0.8075,
+      "mean_p": 0.743,
+      "n": 187
+     },
+     {
+      "bin": "0.8-0.9",
+      "freq_up": 0.9568,
+      "mean_p": 0.8566,
+      "n": 162
+     }
+    ],
+    "ci95_diff_block_bootstrap": [
+     -0.00299,
+     0.00536
+    ],
+    "days": 9,
+    "mean_diff": 0.00111,
+    "n": 1925,
+    "p_bh": 0.31836,
+    "p_centered_bootstrap": 0.30594,
+    "p_sign_flip_one_sided": 0.31836,
+    "stability_blocks": [
+     {
+      "first_t_start": 1795752300,
+      "mean_diff": -0.00435,
+      "n": 385,
+      "split_clean": true
+     },
+     {
+      "first_t_start": 1795878000,
+      "mean_diff": -0.00174,
+      "n": 385,
+      "split_clean": true
+     },
+     {
+      "first_t_start": 1796006700,
+      "mean_diff": 0.00184,
+      "n": 385,
+      "split_clean": true
+     },
+     {
+      "first_t_start": 1796139600,
+      "mean_diff": 0.00384,
+      "n": 385,
+      "split_clean": true
+     }
+    ],
+    "stability_blocks_positive": 2,
+    "stability_note": "chronological stability blocks of a FROZEN model (nothing trained); not walk-forward model validation",
+    "up_rate": 0.4997
+   },
+   "240": {
+    "avg_spread": 0.012,
+    "bh_rejects_null": true,
+    "brier_market_mid": 0.20807,
+    "brier_model": 0.20286,
+    "calibration_market": [
+     {
+      "bin": "0.0-0.1",
+      "freq_up": 0.05,
+      "mean_p": 0.0681,
+      "n": 40
+     },
+     {
+      "bin": "0.1-0.2",
+      "freq_up": 0.1333,
+      "mean_p": 0.1546,
+      "n": 120
+     },
+     {
+      "bin": "0.2-0.3",
+      "freq_up": 0.2766,
+      "mean_p": 0.2551,
+      "n": 235
+     },
+     {
+      "bin": "0.3-0.4",
+      "freq_up": 0.4014,
+      "mean_p": 0.3522,
+      "n": 284
+     },
+     {
+      "bin": "0.4-0.5",
+      "freq_up": 0.4754,
+      "mean_p": 0.4488,
+      "n": 305
+     },
+     {
+      "bin": "0.5-0.6",
+      "freq_up": 0.5158,
+      "mean_p": 0.553,
+      "n": 316
+     },
+     {
+      "bin": "0.6-0.7",
+      "freq_up": 0.6065,
+      "mean_p": 0.647,
+      "n": 277
+     },
+     {
+      "bin": "0.7-0.8",
+      "freq_up": 0.7938,
+      "mean_p": 0.7447,
+      "n": 194
+     },
+     {
+      "bin": "0.8-0.9",
+      "freq_up": 0.8455,
+      "mean_p": 0.8436,
+      "n": 123
+     },
+     {
+      "bin": "0.9-1.0",
+      "freq_up": 1.0,
+      "mean_p": 0.9287,
+      "n": 31
+     }
+    ],
+    "calibration_model": [
+     {
+      "bin": "0.1-0.2",
+      "freq_up": 0.1258,
+      "mean_p": 0.1481,
+      "n": 159
+     },
+     {
+      "bin": "0.2-0.3",
+      "freq_up": 0.226,
+      "mean_p": 0.2539,
+      "n": 208
+     },
+     {
+      "bin": "0.3-0.4",
+      "freq_up": 0.3611,
+      "mean_p": 0.3511,
+      "n": 360
+     },
+     {
+      "bin": "0.4-0.5",
+      "freq_up": 0.4916,
+      "mean_p": 0.4495,
+      "n": 358
+     },
+     {
+      "bin": "0.5-0.6",
+      "freq_up": 0.5814,
+      "mean_p": 0.5485,
+      "n": 344
+     },
+     {
+      "bin": "0.6-0.7",
+      "freq_up": 0.692,
+      "mean_p": 0.6458,
+      "n": 250
+     },
+     {
+      "bin": "0.7-0.8",
+      "freq_up": 0.8333,
+      "mean_p": 0.7466,
+      "n": 150
+     },
+     {
+      "bin": "0.8-0.9",
+      "freq_up": 0.9479,
+      "mean_p": 0.8491,
+      "n": 96
+     }
+    ],
+    "ci95_diff_block_bootstrap": [
+     0.00296,
+     0.00809
+    ],
+    "days": 9,
+    "mean_diff": 0.00521,
+    "n": 1925,
+    "p_bh": 0.00391,
+    "p_centered_bootstrap": 0.0004,
+    "p_sign_flip_one_sided": 0.00195,
+    "stability_blocks": [
+     {
+      "first_t_start": 1795752300,
+      "mean_diff": 0.00129,
+      "n": 385,
+      "split_clean": true
+     },
+     {
+      "first_t_start": 1795878000,
+      "mean_diff": 0.00849,
+      "n": 385,
+      "split_clean": true
+     },
+     {
+      "first_t_start": 1796006700,
+      "mean_diff": 0.00236,
+      "n": 385,
+      "split_clean": true
+     },
+     {
+      "first_t_start": 1796139600,
+      "mean_diff": 0.00317,
+      "n": 385,
+      "split_clean": true
+     }
+    ],
+    "stability_blocks_positive": 4,
+    "stability_note": "chronological stability blocks of a FROZEN model (nothing trained); not walk-forward model validation",
+    "up_rate": 0.4997
+   }
+  },
+  "exclusions": {
+   "by_checkpoint": {
+    "60": {
+     "bad_quote": 7,
+     "duplicate": 0,
+     "excluded_share": 0.414,
+     "kept": 1203,
+     "missing_value": 790,
+     "no_winner": 0,
+     "not_frozen_model": 53,
+     "seen": 2053
+    },
+    "120": {
+     "bad_quote": 15,
+     "duplicate": 0,
+     "excluded_share": 0.1212,
+     "kept": 1841,
+     "missing_value": 186,
+     "no_winner": 0,
+     "not_frozen_model": 53,
+     "seen": 2095
+    },
+    "180": {
+     "bad_quote": 46,
+     "duplicate": 0,
+     "excluded_share": 0.0558,
+     "kept": 2014,
+     "missing_value": 16,
+     "no_winner": 0,
+     "not_frozen_model": 57,
+     "seen": 2133
+    },
+    "210": {
+     "bad_quote": 54,
+     "duplicate": 0,
+     "excluded_share": 0.0523,
+     "kept": 2028,
+     "missing_value": 3,
+     "no_winner": 0,
+     "not_frozen_model": 55,
+     "seen": 2140
+    },
+    "240": {
+     "bad_quote": 136,
+     "duplicate": 0,
+     "excluded_share": 0.0893,
+     "kept": 1948,
+     "missing_value": 0,
+     "no_winner": 1,
+     "not_frozen_model": 54,
+     "seen": 2139
+    }
+   },
+   "unparsable_secs_left": 0
+  },
+  "matching": {
+   "210": {
+    "available": 2028,
+    "matched": 1925
+   },
+   "240": {
+    "available": 1948,
+    "matched": 1925
+   }
+  }
+ },
+ "vendor": {
+  "commit": "7ee39fc034287a390dc6e5da4b6095f779660f2b",
+  "files": {
+   "crossvalidation.py": "5634f04eb0bbbcc00a4574e078078a9d802e1c314bd47f44e9cb703baff28149",
+   "multipletesting.py": "49967ce6f9666e9bfe5c9485677b6cdc43165bffa4fc24bcd7121cf61ebe5a24"
+  }
+ },
+ "verdict": "INCONCLUSIVE",
+ "version": 3
+}

@@ -1,0 +1,385 @@
+{
+ "code_commit": "cfa459a476c1bd4719355c0a3f9754c89fb16e79",
+ "created_utc": "2026-12-03T06:05:20Z",
+ "datasets": [
+  {
+   "filter": "model_id=rw-m1.4-c0.88-b15, quote_src in clob/us_bbo/us_book, official winner, one row per (round, checkpoint)",
+   "key": "checkpoints",
+   "path": "data/checkpoints.csv",
+   "rows_used": 3976,
+   "sha256": "56214dff626fd24cfbab8694ce62089ac450e62452a1529032769584ae20ff82"
+  },
+  {
+   "filter": "model_id=rw-m1.4-c0.88-b15, quote_src in clob/us_bbo/us_book, official winner, one row per (round, checkpoint)",
+   "key": "results",
+   "path": "data/results.csv",
+   "rows_used": 3976,
+   "sha256": "d295358fd97539fc0f7592d8e0acf2479890b51288f58a71fcbe015434ce6598"
+  }
+ ],
+ "fails_if": "bootstrap 95% CI of Brier(market)-Brier(model) includes or is below 0, or fewer than 3 of the 4 walk-forward test folds favour the model (5 blocks; the first only trains)",
+ "hypothesis": "Brier(frozen model P(Up)) < Brier(market mid), at 4:00 and at 3:30 left",
+ "id": "QL-0001",
+ "integrity": {
+  "checks": [
+   "sample",
+   "costs",
+   "multiple_testing",
+   "holdout",
+   "dependence",
+   "baseline",
+   "too_good",
+   "lookahead",
+   "outcome_order"
+  ],
+  "failures": []
+ },
+ "kind": "exploratory",
+ "limitations": [
+  "exploratory: the team has already seen these data; a confirmatory test needs new rounds and a preregistration",
+  "forecast accuracy only: says nothing about whether a quote was executable or profitable after fees",
+  "market mid includes the bid-ask spread's noise; the model saw the same moment's spot",
+  "two checkpoints of one round share an outcome; each checkpoint is analysed separately"
+ ],
+ "methodology": [
+  "Brier score of P(Up) vs the official winner, model vs market mid ((bid+ask)/2) at the same checkpoint",
+  "95% interval by day-block bootstrap (5000 resamples, seed 20261203); one-sided p from the same resamples",
+  "Benjamini-Hochberg at FDR 5% across the two checkpoints (vendored Vibe-Trading multipletesting)",
+  "purged walk-forward split into 5 chronological blocks = 4 test folds (vendored Vibe-Trading crossvalidation), each audited for boundary leakage",
+  "10-bin calibration tables for model and market"
+ ],
+ "permits_trading": false,
+ "prereg": "",
+ "question": "The loss audit found the bot's picks right 59.6% vs a 50.8% price break-even, yet the trades lose.\n           Before blaming execution alone: across ALL rounds (not only alerts, so no selection), does the\n           frozen model's probability beat the market mid as a forecast of the official winner?",
+ "rationale": "a model with information beyond the price should forecast the official winner better than the price",
+ "results": {
+  "by_checkpoint": {
+   "210": {
+    "avg_spread": 0.0119,
+    "bh_rejects_null": false,
+    "brier_market_mid": 0.18492,
+    "brier_model": 0.18376,
+    "calibration_market": [
+     {
+      "bin": "0.0-0.1",
+      "freq_up": 0.0381,
+      "mean_p": 0.0593,
+      "n": 105
+     },
+     {
+      "bin": "0.1-0.2",
+      "freq_up": 0.152,
+      "mean_p": 0.1528,
+      "n": 204
+     },
+     {
+      "bin": "0.2-0.3",
+      "freq_up": 0.2397,
+      "mean_p": 0.2506,
+      "n": 242
+     },
+     {
+      "bin": "0.3-0.4",
+      "freq_up": 0.381,
+      "mean_p": 0.3489,
+      "n": 231
+     },
+     {
+      "bin": "0.4-0.5",
+      "freq_up": 0.4577,
+      "mean_p": 0.4493,
+      "n": 260
+     },
+     {
+      "bin": "0.5-0.6",
+      "freq_up": 0.5802,
+      "mean_p": 0.549,
+      "n": 243
+     },
+     {
+      "bin": "0.6-0.7",
+      "freq_up": 0.626,
+      "mean_p": 0.6493,
+      "n": 246
+     },
+     {
+      "bin": "0.7-0.8",
+      "freq_up": 0.74,
+      "mean_p": 0.7543,
+      "n": 200
+     },
+     {
+      "bin": "0.8-0.9",
+      "freq_up": 0.8615,
+      "mean_p": 0.8455,
+      "n": 195
+     },
+     {
+      "bin": "0.9-1.0",
+      "freq_up": 0.9706,
+      "mean_p": 0.9397,
+      "n": 102
+     }
+    ],
+    "calibration_model": [
+     {
+      "bin": "0.1-0.2",
+      "freq_up": 0.0808,
+      "mean_p": 0.1436,
+      "n": 260
+     },
+     {
+      "bin": "0.2-0.3",
+      "freq_up": 0.2429,
+      "mean_p": 0.2524,
+      "n": 247
+     },
+     {
+      "bin": "0.3-0.4",
+      "freq_up": 0.3279,
+      "mean_p": 0.3504,
+      "n": 305
+     },
+     {
+      "bin": "0.4-0.5",
+      "freq_up": 0.4884,
+      "mean_p": 0.4506,
+      "n": 303
+     },
+     {
+      "bin": "0.5-0.6",
+      "freq_up": 0.6146,
+      "mean_p": 0.5504,
+      "n": 314
+     },
+     {
+      "bin": "0.6-0.7",
+      "freq_up": 0.7198,
+      "mean_p": 0.6485,
+      "n": 232
+     },
+     {
+      "bin": "0.7-0.8",
+      "freq_up": 0.803,
+      "mean_p": 0.7433,
+      "n": 198
+     },
+     {
+      "bin": "0.8-0.9",
+      "freq_up": 0.9586,
+      "mean_p": 0.8561,
+      "n": 169
+     }
+    ],
+    "ci95_diff": [
+     -0.00215,
+     0.00488
+    ],
+    "days": 9,
+    "folds": [
+     {
+      "clean": true,
+      "mean_diff": -0.004,
+      "n": 406,
+      "test_first": 1795755300
+     },
+     {
+      "clean": true,
+      "mean_diff": -0.00243,
+      "n": 405,
+      "test_first": 1795884900
+     },
+     {
+      "clean": true,
+      "mean_diff": 0.00401,
+      "n": 406,
+      "test_first": 1796016600
+     },
+     {
+      "clean": true,
+      "mean_diff": 0.00158,
+      "n": 406,
+      "test_first": 1796143800
+     }
+    ],
+    "folds_positive": 2,
+    "mean_diff": 0.00116,
+    "n": 2028,
+    "p_bh": 0.25615,
+    "p_one_sided": 0.25615,
+    "up_rate": 0.498
+   },
+   "240": {
+    "avg_spread": 0.012,
+    "bh_rejects_null": true,
+    "brier_market_mid": 0.20785,
+    "brier_model": 0.20246,
+    "calibration_market": [
+     {
+      "bin": "0.0-0.1",
+      "freq_up": 0.0476,
+      "mean_p": 0.0658,
+      "n": 42
+     },
+     {
+      "bin": "0.1-0.2",
+      "freq_up": 0.1311,
+      "mean_p": 0.1539,
+      "n": 122
+     },
+     {
+      "bin": "0.2-0.3",
+      "freq_up": 0.2773,
+      "mean_p": 0.2552,
+      "n": 238
+     },
+     {
+      "bin": "0.3-0.4",
+      "freq_up": 0.4042,
+      "mean_p": 0.3525,
+      "n": 287
+     },
+     {
+      "bin": "0.4-0.5",
+      "freq_up": 0.4774,
+      "mean_p": 0.4488,
+      "n": 310
+     },
+     {
+      "bin": "0.5-0.6",
+      "freq_up": 0.5142,
+      "mean_p": 0.5529,
+      "n": 317
+     },
+     {
+      "bin": "0.6-0.7",
+      "freq_up": 0.605,
+      "mean_p": 0.6472,
+      "n": 281
+     },
+     {
+      "bin": "0.7-0.8",
+      "freq_up": 0.7949,
+      "mean_p": 0.7446,
+      "n": 195
+     },
+     {
+      "bin": "0.8-0.9",
+      "freq_up": 0.8468,
+      "mean_p": 0.8435,
+      "n": 124
+     },
+     {
+      "bin": "0.9-1.0",
+      "freq_up": 1.0,
+      "mean_p": 0.9302,
+      "n": 32
+     }
+    ],
+    "calibration_model": [
+     {
+      "bin": "0.1-0.2",
+      "freq_up": 0.1227,
+      "mean_p": 0.1477,
+      "n": 163
+     },
+     {
+      "bin": "0.2-0.3",
+      "freq_up": 0.2297,
+      "mean_p": 0.254,
+      "n": 209
+     },
+     {
+      "bin": "0.3-0.4",
+      "freq_up": 0.3599,
+      "mean_p": 0.351,
+      "n": 364
+     },
+     {
+      "bin": "0.4-0.5",
+      "freq_up": 0.4904,
+      "mean_p": 0.4496,
+      "n": 363
+     },
+     {
+      "bin": "0.5-0.6",
+      "freq_up": 0.5817,
+      "mean_p": 0.5487,
+      "n": 349
+     },
+     {
+      "bin": "0.6-0.7",
+      "freq_up": 0.6932,
+      "mean_p": 0.6458,
+      "n": 251
+     },
+     {
+      "bin": "0.7-0.8",
+      "freq_up": 0.8344,
+      "mean_p": 0.7465,
+      "n": 151
+     },
+     {
+      "bin": "0.8-0.9",
+      "freq_up": 0.949,
+      "mean_p": 0.849,
+      "n": 98
+     }
+    ],
+    "ci95_diff": [
+     0.00317,
+     0.00815
+    ],
+    "days": 9,
+    "folds": [
+     {
+      "clean": true,
+      "mean_diff": 0.00162,
+      "n": 390,
+      "test_first": 1795752300
+     },
+     {
+      "clean": true,
+      "mean_diff": 0.0087,
+      "n": 389,
+      "test_first": 1795878300
+     },
+     {
+      "clean": true,
+      "mean_diff": 0.00221,
+      "n": 390,
+      "test_first": 1796006400
+     },
+     {
+      "clean": true,
+      "mean_diff": 0.00307,
+      "n": 390,
+      "test_first": 1796139000
+     }
+    ],
+    "folds_positive": 4,
+    "mean_diff": 0.0054,
+    "n": 1948,
+    "p_bh": 0.0004,
+    "p_one_sided": 0.0002,
+    "up_rate": 0.4995
+   }
+  },
+  "skipped": {
+   "bad_quote": 258,
+   "duplicate": 0,
+   "missing_value": 995,
+   "no_winner": 1,
+   "not_frozen_model": 272
+  }
+ },
+ "vendor": {
+  "commit": "7ee39fc034287a390dc6e5da4b6095f779660f2b",
+  "files": {
+   "crossvalidation.py": "5634f04eb0bbbcc00a4574e078078a9d802e1c314bd47f44e9cb703baff28149",
+   "multipletesting.py": "49967ce6f9666e9bfe5c9485677b6cdc43165bffa4fc24bcd7121cf61ebe5a24"
+  }
+ },
+ "verdict": "INCONCLUSIVE",
+ "version": 2
+}
