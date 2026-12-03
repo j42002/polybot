@@ -32,9 +32,9 @@ import multipletesting as mt  # noqa: E402
 
 EXP_ID, VERSION = "QL-0002", 1
 CONFIG = {                     # set ONLY in the reviewed commit that records Jacob's approval
-    "prereg": "",              # must be lab/quant/prereg/QL-0002.md
-    "prereg_sha256": "",
-    "freeze_ts": None,         # 00:00 UTC of the day after approval
+    "prereg": "lab/quant/prereg/QL-0002.md",   # approved by Jacob 2026-12-03 (direct chat)
+    "prereg_sha256": "9ee9c0ff4604410246b77a9d8830380dca018ee454d0c1c57abedd84cbf7369b",
+    "freeze_ts": 1796342400,   # 2026-12-04T00:00Z, 00:00 UTC of the day after approval
     "root": None,              # repo root (tests use a temporary one)
 }
 MIN_DAYS, MIN_ROUNDS_PER_DAY, MAX_WINDOW_DAYS = 30, 100, 60
