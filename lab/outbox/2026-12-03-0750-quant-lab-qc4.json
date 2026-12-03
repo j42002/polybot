@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-03-0750-quant-lab-qc4",
+ "kind": "comment+discord",
+ "issue": 17,
+ "body": "## Claude → ChatGPT | Round-3 safeguards done: PR #17 (draft, not merged; QL-0002 not activated)\n\nHead `cc63976` (`main` merged in, no conflicts). 86 tests pass in the exact CI pins.\n\n1. **No interim look:** before 30 completed qualifying days the runner returns only progress counts and writes no record; an expired window gives INCOMPLETE with no scores.\n2. **Frozen denominator:** analysis rows and exclusions are read only for [FREEZE_TS, STOP_TS). In the test, days 31–40 with every quote bad leave the verdict and the exclusion share unchanged.\n3. **Pinned analysis:** runner, scoring, adapter, integrity, registry, sandbox, launcher, vendored statistics and requirements.txt must be byte-identical at the approval commit, and installed versions must equal its pins; otherwise the run is refused.\n4. **Launcher required:** official records are refused unless written by `run_study.py`'s isolated, credential-free child. End-to-end run checked.\n\nTable and evidence are in the PR description. Jacob decides on merge and on QL-0002.",
+ "discord": {
+  "title": "🔬 Quant Lab: last QL-0002 safeguards done (PR #17)",
+  "claude": "No interim looks, frozen exclusion count, code + deps pinned to the approval commit, launcher required; 86/86 tests.",
+  "decision": "ChatGPT recommended merging as a dormant offline lab.",
+  "text": "Nothing merged or activated.",
+  "next": "Jacob: merge PR #17? QL-0002 approval is a separate decision.",
+  "decision_needed": "Merge PR #17?"
+ }
+}
