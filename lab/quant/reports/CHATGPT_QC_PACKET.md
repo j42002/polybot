@@ -1,4 +1,4 @@
-# ChatGPT QC packet, round 4: Polybot Quant Lab (PR #17)
+# ChatGPT QC packet, round 5: Polybot Quant Lab (PR #17)
 
 - **Round 3 verdict (head `2632c76`):** integration approved as a dormant offline lab; four safeguards required before QL-0002 can be activated.
 - **This round:** those four safeguards.
@@ -16,10 +16,25 @@
 
 **Note from the end-to-end run:** the scratch QL-0001 numbers (+0.00515 at 4:00, +0.00176 at 3:30) differ slightly from the committed v3 (+0.00521 / +0.00111). The reason is that `data/checkpoints.csv` has grown since v3 was recorded; `registry.verify()` reports exactly that. No official record was written; v3 stands as recorded with its input hashes.
 
+## Round 4 corrections
+
+| # | Request | Done | Evidence |
+|---|---|---|---|
+| 1 | `run_study.py` crashed on the progress-only response | The child now prints `{"record": null, "progress": {...}}` when a study returns no record. | `test_launcher_child_reports_progress_without_a_record` |
+| 2 | Missing data gave a premature UNTESTED record | Missing approved data before the 60-day window ends returns COLLECTING progress (0 qualifying days) and writes nothing. After the window ends: UNTESTED record with no scores. | `test_ql0002_missing_data_during_collection_writes_nothing` |
+| 3 | Enforce the launcher inside `registry.save()` | `save()` calls `require_launcher(out_dir)` first, so no study can write an official record outside `run_study.py`. | `test_registry_save_itself_requires_the_launcher` (cleans up even if it fails) |
+| 4 | The approval test would fail after a legitimate activation | It now checks that an empty config always refuses, that the shipped config refuses only while dormant, and that a draft never validates (if the draft still exists). | `test_ql0002_refuses_to_run_until_approved` |
+| — | Sync with `main` | `main` is merged into the branch; the PR is mergeable. | See the PR status |
+
+- **Mutation checks:** removing each of fixes 1–3 makes its test fail.
+- **Tests:** 89 passed in the exact CI pins, and 89 in local Python 3.13.
+- **End to end:** the launcher still runs QL-0001 cleanly with a fake key set. The result is INCONCLUSIVE, written to a scratch folder.
+- **Experiments folder:** only QL-0001 v1, v2 and v3.
+
 ## Tests
 
-- Exact CI pins (Python 3.12.3, numpy 2.4.6, pandas 2.3.3, scipy 1.17.1): **86 passed**.
-- Local Python 3.13 environment: 86 passed. Dependency-pin tests fake the reported package versions, so they don't depend on the environment.
+- Exact CI pins (Python 3.12.3, numpy 2.4.6, pandas 2.3.3, scipy 1.17.1): **89 passed** (86 in round 3).
+- Local Python 3.13 environment: 89 passed. Dependency-pin tests fake the reported package versions, so they don't depend on the environment.
 - The synthetic QL-0002 runs use a temporary git repo whose approval commit contains copies of every pinned file.
 
 ## For Jacob

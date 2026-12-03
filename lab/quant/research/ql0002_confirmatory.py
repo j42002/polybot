@@ -146,6 +146,10 @@ def run(out_dir=None, config=None, now=None):
             del rows_w                                                     # nothing beyond counts is kept
         except DataUnavailable as e:
             st, failures = None, [f"MISSING_DATA: {e}"]
+            if now < fz + MAX_WINDOW_DAYS * 86400:                         # data may still arrive: no record yet
+                return None, {"status": "COLLECTING", "qualifying_days": 0, "days_needed": MIN_DAYS,
+                              "window_end": fz + MAX_WINDOW_DAYS * 86400,
+                              "note": "approved data not available yet; no interim results by design; no record written"}
         if st and st["status"] == "COLLECTING":
             return None, {"status": "COLLECTING", "qualifying_days": st["qualifying_days"], "days_needed": MIN_DAYS,
                           "window_end": st["window_end"], "note": "no interim results by design; no record written"}

@@ -46,8 +46,11 @@ def child(study, out_dir):
     sys.path.insert(0, HERE)
     import importlib
     mod = importlib.import_module(STUDIES[study])
-    rec, path = mod.run(out_dir=out_dir or None)
-    print(json.dumps({"path": path, "verdict": rec.verdict, "version": rec.version}))
+    rec, info = mod.run(out_dir=out_dir or None)
+    if rec is None:                              # still collecting: progress counts only, no record written
+        print(json.dumps({"record": None, "progress": info}))
+        return
+    print(json.dumps({"path": info, "verdict": rec.verdict, "version": rec.version}))
 
 
 if __name__ == "__main__":

@@ -223,14 +223,18 @@ def test_v3_record_matches_rounds_and_reports_exclusions():
 
 
 def test_ql0002_refuses_to_run_until_approved():
+    """Holds before and after legitimate activation: an empty config always refuses, a draft never validates."""
     import ql0002_confirmatory as q2
-    assert q2.CONFIG["prereg"] == "" and q2.CONFIG["freeze_ts"] is None
     with pytest.raises(q2.NotApproved):
-        q2.run()
+        q2.run(config={"prereg": "", "prereg_sha256": "", "freeze_ts": None})
+    if not q2.CONFIG["prereg"]:                                     # dormant: the shipped config refuses too
+        with pytest.raises(q2.NotApproved):
+            q2.run()
     draft = os.path.join(QUANT, "prereg", "QL-0002_DRAFT.md")
-    assert registry.prereg_failures("lab/quant/prereg/QL-0002_DRAFT.md", registry.sha256_file(draft), 1797000000,
-                                    exp_id="QL-0002")                                  # a draft never validates
-    assert "Status: DRAFT" in open(draft, encoding="utf-8").read()
+    if os.path.exists(draft):
+        assert registry.prereg_failures("lab/quant/prereg/QL-0002_DRAFT.md", registry.sha256_file(draft), 1797000000,
+                                        exp_id="QL-0002")              # a draft never validates
+        assert "Status: DRAFT" in open(draft, encoding="utf-8").read()
 
 
 # ---- QC round 2: QL-0002 runner on synthetic data, owner-commit approval, save-time enforcement ----
@@ -387,6 +391,45 @@ def test_official_records_require_the_launcher():
     with pytest.raises(sb.LauncherRequired):
         q1.run()                                                     # default out_dir = lab/quant/experiments
     assert not sb.launched()
+
+
+def test_registry_save_itself_requires_the_launcher():
+    rec = registry.Record(id="QL-TEST", version=1, question="q", hypothesis="h", rationale="r", fails_if="f",
+                          kind="exploratory", datasets=[], code_commit="x", methodology=[], limitations=[],
+                          results={}, integrity={"failures": []}, verdict="UNTESTED")
+    target = os.path.join(sb.LAB_OUT, "QL-TEST-v1.json")
+    assert not os.path.exists(target)
+    try:
+        with pytest.raises(sb.LauncherRequired):
+            registry.save(rec, sb.LAB_OUT)
+    finally:
+        if os.path.exists(target):                                  # never leave a test record in official evidence
+            os.remove(target)
+
+
+def test_ql0002_missing_data_during_collection_writes_nothing(tmp_path, monkeypatch):
+    root = tmp_path / "repo"; root.mkdir()
+    cfg = _approved_repo(root)                                     # approved, but no data/ yet
+    rec, progress = _run_q2(tmp_path, monkeypatch, cfg, now=FREEZE + 5 * 86400)
+    assert rec is None and progress["status"] == "COLLECTING" and progress["qualifying_days"] == 0
+    assert not list((tmp_path / "out").iterdir())
+    rec, _ = _run_q2(tmp_path, monkeypatch, cfg, now=FREEZE + 61 * 86400)    # after the window: recorded, no scores
+    assert rec.verdict == "UNTESTED" and "primary" not in rec.results
+
+
+def test_launcher_child_reports_progress_without_a_record(monkeypatch, capsys):
+    import json as _json, types, run_study
+    fake = types.ModuleType("fake_collecting_study")
+    fake.run = lambda out_dir=None: (None, {"status": "COLLECTING", "qualifying_days": 3})
+    monkeypatch.setitem(sys.modules, "fake_collecting_study", fake)
+    monkeypatch.setitem(run_study.STUDIES, "QL-FAKE", "fake_collecting_study")
+    for k in list(os.environ):
+        if run_study.SECRET.search(k):
+            monkeypatch.delenv(k)
+    monkeypatch.setattr(sys, "path", list(sys.path))
+    run_study.child("QL-FAKE", "")
+    out = _json.loads(capsys.readouterr().out.strip().splitlines()[-1])
+    assert out == {"record": None, "progress": {"status": "COLLECTING", "qualifying_days": 3}}
 
 
 def test_save_refuses_a_verdict_the_evidence_does_not_allow(tmp_path):

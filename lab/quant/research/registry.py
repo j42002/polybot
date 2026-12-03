@@ -208,6 +208,8 @@ def final_verdict(proposed, kind, failures, prereg="", prereg_sha256="", first_d
 
 
 def save(rec, out_dir, root=None):
+    from security.sandbox import require_launcher
+    require_launcher(out_dir)                    # official records (lab/quant/experiments) only via run_study.py
     assert rec.permits_trading is False, "no verdict permits trading"
     assert rec.verdict in VERDICTS
     fails = (rec.integrity or {}).get("failures", [])
