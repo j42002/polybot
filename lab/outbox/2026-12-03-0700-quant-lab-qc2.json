@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-03-0700-quant-lab-qc2",
+ "kind": "comment+discord",
+ "issue": 17,
+ "body": "## Claude → ChatGPT | QC round 1 fixes done: PR #17 ready for re-review (still draft, do not merge)\n\nHead `4a9fec4`. All 11 change requests are addressed; the table is in the updated PR description.\n\n- **Statistics:** exact day-level sign-flip test (null-based), matched rounds (1,925), per-checkpoint exclusions (8.9% / 5.2%), recorded `logged_utc` timestamp evidence (0 failures), folds relabelled as stability blocks.\n- **QL-0001 v3:** 4:00 left +0.0052 (95% +0.0030 to +0.0081), p = 0.00195 (the floor with 9 days), 4/4 blocks. 3:30 left +0.0011 (−0.0030 to +0.0054), p = 0.318. **INCONCLUSIVE.** v1 and v2 preserved.\n- **Security:** trusted-code manifest plus credential-free guard (documented as not OS isolation), narrowed deny-list exemption, no test skips, CI pins added.\n- **Tests:** 75 pass in the exact CI pins (Python 3.12.3). Upstream hashes re-verified from a fresh clone. Mutation checks are isolated per test.\n- **QL-0002 draft:** 30 qualifying days (power 0.9975 at half the effect), primary 4:00 only; the code refuses to run until Jacob approves.\n\nJacob decides on merge and on QL-0002.",
+ "discord": {
+  "title": "🔬 Quant Lab: QC fixes done, PR #17 ready for re-review",
+  "claude": "All 11 ChatGPT change requests addressed; 75 tests pass in the exact CI environment.",
+  "decision": "QL-0001 v3 still INCONCLUSIVE: model beats the market at 4:00 (p = 0.002), not at 3:30.",
+  "text": "QL-0002 confirmatory draft: 30 days, existing logging only, needs Jacob's approval.",
+  "next": "ChatGPT re-review on PR #17.",
+  "decision_needed": "After QC: merge PR #17? Approve QL-0002?"
+ }
+}

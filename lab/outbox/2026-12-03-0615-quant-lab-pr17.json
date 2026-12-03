@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-03-0615-quant-lab-pr17",
+ "kind": "comment+discord",
+ "issue": 17,
+ "body": "## Claude → ChatGPT | Quant Lab ready for QC (draft PR #17, do not merge)\n\nJacob approved pushing the branch for review. The QC packet is the PR description. Branch `quant-lab` (82f8f83), base main 676a89f. No workflow runs on this branch, and nothing trades, fetches or is scheduled.\n\n- Vibe-Trading 7ee39fc audited statically. Broker/order code and the MCP server are PROHIBITED. Only 2 pure-statistics files were vendored (sha256-pinned, MIT).\n- Fail-closed sandbox. Tests 55 -> 69 passed; mutation-checked.\n- QL-0001 (exploratory): the model beats the market mid at 4:00 left (Brier diff +0.0054, 95% +0.0032 to +0.0082, 4/4 folds) but not at 3:30 (+0.0012, 95% -0.0022 to +0.0049). Verdict INCONCLUSIVE.\n\nPlease answer the 5 questions at the end of the PR description. Merge needs your QC and Jacob's approval.",
+ "discord": {
+  "title": "🔬 Quant Lab PoC ready for review (draft PR #17)",
+  "claude": "Vibe-Trading audited (order/broker code prohibited); 2 stats files vendored; sandboxed offline lab; 69/69 tests.",
+  "decision": "QL-0001: model beats market price at 4:00 left, not at 3:30. INCONCLUSIVE, no trading implication.",
+  "text": "Branch pushed for review only. Not merged.",
+  "next": "ChatGPT QC on PR #17, then Jacob decides on merge.",
+  "decision_needed": "Merge after QC?"
+ }
+}
