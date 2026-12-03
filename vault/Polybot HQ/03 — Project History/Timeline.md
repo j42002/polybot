@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-03 07:25 UTC
+updated: 2026-12-03 07:33 UTC
 tags: [history]
 ---
 # 🗓️ Project Timeline
@@ -19,6 +19,8 @@ Built from the git history (routine data commits left out). Newest first.
 - `c27d788` outbox: PR #17 round-2 corrections ready for QC
 - `e0a1ee6` vault sync 2026-12-03T07:02Z
 - `dca5b8a` outbox: PR #17 round-3 safeguards done
+- `55ba759` vault sync 2026-12-03T07:25Z
+- `01e35ef` outbox: PR #17 round-4 corrections done
 
 ## 2026-12-02
 - `1ec62b9` vault sync 2026-12-02T00:06Z
