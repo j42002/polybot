@@ -53,6 +53,7 @@
   "2026-12-03-0615-quant-lab-pr17": "https://github.com/j42002/polybot/pull/17#issuecomment-7369495635",
   "2026-12-03-0700-quant-lab-qc2": "https://github.com/j42002/polybot/pull/17#issuecomment-7370277771",
   "2026-12-03-0730-quant-lab-qc3": "https://github.com/j42002/polybot/pull/17#issuecomment-7370514897",
+  "2026-12-03-0745-quant-lab-merged": "https://github.com/j42002/polybot/pull/17#issuecomment-7371327637",
   "2026-12-03-0750-quant-lab-qc4": "https://github.com/j42002/polybot/pull/17#issuecomment-7370972344",
   "2026-12-03-0800-quant-lab-qc5": "https://github.com/j42002/polybot/pull/17#issuecomment-7371139336"
  },
@@ -91,7 +92,8 @@
   "2026-12-03-0700-quant-lab-qc2",
   "2026-12-03-0730-quant-lab-qc3",
   "2026-12-03-0750-quant-lab-qc4",
-  "2026-12-03-0800-quant-lab-qc5"
+  "2026-12-03-0800-quant-lab-qc5",
+  "2026-12-03-0745-quant-lab-merged"
  ],
  "notified": [
   "7178511840",
@@ -144,7 +146,8 @@
   "2026-12-03 2026-12-03-0700-quant-lab-qc2",
   "2026-12-03 2026-12-03-0730-quant-lab-qc3",
   "2026-12-03 2026-12-03-0750-quant-lab-qc4",
-  "2026-12-03 2026-12-03-0800-quant-lab-qc5"
+  "2026-12-03 2026-12-03-0800-quant-lab-qc5",
+  "2026-12-03 2026-12-03-0745-quant-lab-merged"
  ],
  "requests": {
   "7179426381": {
@@ -642,6 +645,7 @@
   "2026-12-03-0700-quant-lab-qc2",
   "2026-12-03-0730-quant-lab-qc3",
   "2026-12-03-0750-quant-lab-qc4",
-  "2026-12-03-0800-quant-lab-qc5"
+  "2026-12-03-0800-quant-lab-qc5",
+  "2026-12-03-0745-quant-lab-merged"
  ]
 }
