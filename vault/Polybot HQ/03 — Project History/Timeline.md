@@ -32,6 +32,8 @@ Built from the git history (routine data commits left out). Newest first.
 - `b4cc8d1` vault sync 2026-12-03T07:34Z
 - `6511370` vault sync 2026-12-03T07:41Z
 - `5e492cd` Approve QL-0002 preregistration (owner commit); freeze 2026-12-04T00:00Z
+- `3c2928a` outbox: PR #17 merged, QL-0002 approved
+- `4491f19` vault sync 2026-12-03T07:42Z
 
 ## 2026-12-02
 - `1ec62b9` vault sync 2026-12-02T00:06Z
