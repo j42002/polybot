@@ -236,3 +236,14 @@ def test_v3_record_matches_rounds_and_reports_exclusions():
     assert all("p_sign_flip_one_sided" in rec["results"]["by_checkpoint"][k] for k in ("240", "210"))
     for v in ("QL-0001-v1.json", "QL-0001-v2.json"):          # originals preserved
         assert os.path.exists(os.path.join(QUANT, "experiments", v))
+
+
+def test_ql0002_refuses_to_run_until_approved():
+    import ql0002_confirmatory as q2
+    assert q2.PREREG == "" and q2.FREEZE_TS is None
+    with pytest.raises(q2.NotApproved):
+        q2.run()
+    draft = open(os.path.join(QUANT, "prereg", "QL-0002_DRAFT.md"), encoding="utf-8").read()
+    assert registry.prereg_failures("lab/quant/prereg/QL-0002_DRAFT.md", registry.sha256_file(
+        os.path.join(QUANT, "prereg", "QL-0002_DRAFT.md")), 1797000000)          # a draft never validates
+    assert "Status: DRAFT" in draft

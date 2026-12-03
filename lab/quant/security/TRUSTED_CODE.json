@@ -1,12 +1,13 @@
 {
  "note": "sha256 of every reviewed .py under lab/quant. Regenerate ONLY after a human/QC review of the change (python -c 'from security import sandbox' ... see README). The sandbox refuses to run if any file differs.",
- "reviewed_at_commit": "pending (QC round 1 fixes)",
+ "reviewed_at_commit": "QC round 1 fixes (this commit)",
  "files": {
   "lab/quant/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "lab/quant/adapters/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "lab/quant/adapters/polybot_binary.py": "4b9f9287b521d8d917bf1f5d810e2ce35f567f7f10af205d00ac9876a7eb6358",
   "lab/quant/research/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "lab/quant/research/ql0001_calibration.py": "22791ec09c9f66de1fbe7fcf4a10536e5514124390e9db4d725fc39adbbeb0ea",
+  "lab/quant/research/ql0002_confirmatory.py": "7ff132a23c3c9de3c70db035128ff98cde2107ff3796d0e426b4573ff186fd3d",
   "lab/quant/research/registry.py": "510dbb2d36620e4188a1a6b12e7b70ff2f7ff02b4cf14c8737f3efb958f34b62",
   "lab/quant/security/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
   "lab/quant/security/sandbox.py": "d67de6bc8a72a92df1116e759adc062246504134742da8755e72816acccecbc5",

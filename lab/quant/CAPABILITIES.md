@@ -60,8 +60,8 @@ Upstream documents security floors for several CVEs. **No dependency audit tool 
 
 | Component (upstream path) | Classification | Why |
 |---|---|---|
-| `agent/src/quantlib/multipletesting.py` (deflated/probabilistic Sharpe, Benjamini-Hochberg, PBO/CSCV) | **APPROVED FOR OFFLINE EVALUATION**: vendored unmodified | Pure numpy/pandas/scipy; no I/O, network, subprocess, eval/exec or pickle; MIT |
-| `agent/src/quantlib/crossvalidation.py` (purged/embargoed K-fold, purged walk-forward, CPCV, boundary-leakage audit) | **APPROVED FOR OFFLINE EVALUATION**: vendored unmodified | Same as above |
+| `agent/src/quantlib/multipletesting.py` (deflated/probabilistic Sharpe, Benjamini-Hochberg, PBO/CSCV) | **APPROVED FOR OFFLINE EVALUATION, conditionally**: trusted offline execution only, inside the guard, hash-pinned | Pure numpy/pandas/scipy; no I/O, network, subprocess, eval/exec or pickle; MIT |
+| `agent/src/quantlib/crossvalidation.py` (purged/embargoed K-fold, purged walk-forward, CPCV, boundary-leakage audit) | **APPROVED FOR OFFLINE EVALUATION, conditionally**: same conditions | Same as above |
 | Other `quantlib` modules (performance, risk, var_backtest, microstructure, impact, timeseries) | **REQUIRES MODIFICATION** | Import upstream `src.entities` and other internals; would need extraction and review one file at a time |
 | `backtest/` metrics, validation, signal_timing, run_card | **REQUIRES MODIFICATION** | Built for portfolio and price-bar returns; useful ideas, coupled to upstream models |
 | `src/hypotheses`, `src/research_artifacts`, `src/research_lab`, `src/governance/ledger.py` | **REQUIRES MODIFICATION** | Overlaps Polybot's registry and backlog; design reference only (do not run a second status system) |
@@ -88,4 +88,11 @@ Upstream documents security floors for several CVEs. **No dependency audit tool 
 | Vendored code is exactly upstream | sha256 pinned in `PROVENANCE.json` | `test_vendored_files_match_pinned_upstream` |
 | Frozen experiments untouched | sha256 of frozen files before and after a study run; plus the existing fee freeze test | `test_results_reproducible_and_frozen_files_untouched`, `tests/test_fees.py` |
 
-The sandbox guards against accidents and untrusted research code in the same process. It is **not** an operating-system security boundary. Upstream code that is not vendored is never run at all.
+**Execution policy (after QC round 1):**
+- `security/sandbox.py` is an in-process guard, **not** OS-level isolation.
+- It therefore runs only trusted, reviewed code: every `.py` under `lab/quant` must match `security/TRUSTED_CODE.json`, or entry is refused.
+- Secret-looking environment variables are removed for the duration, so research runs credential-free. Inputs are committed data only.
+- Upstream code that is not vendored is never run.
+- Real isolation (a separate container with no network and no credentials) is the next step if the lab ever runs code that has not been reviewed. Until then, it doesn't run such code.
+
+**Upstream hashes re-verified:** the two vendored files equal `git show 7ee39fc:agent/src/quantlib/{multipletesting,crossvalidation}.py` in a fresh clone. See the QC packet.

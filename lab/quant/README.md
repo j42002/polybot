@@ -19,12 +19,16 @@ An offline research layer beside Polybot. It reads committed records, runs studi
 | `research/ql0001_calibration.py` | QL-0001 study |
 | `validation/integrity.py` | look-ahead, leakage, costs, sample, multiple testing, holdout, blocks, baseline, too-good checks |
 | `vendor/vibe_trading/` | two upstream files, unmodified, sha256-pinned (`PROVENANCE.json`), MIT `LICENSE` |
-| `experiments/` | `QL-0001-v1.json`, `QL-0001-v2.json` |
+| `experiments/` | `QL-0001-v1.json`, `QL-0001-v2.json`, `QL-0001-v3.json` (current); records are never overwritten |
+| `prereg/` | `QL-0002_DRAFT.md` (not approved) |
+| `research/ql0002_confirmatory.py` | refuses to run until an approved, hash-matched prereg and freeze date exist |
 | `memory/`, `fixtures/` | reserved |
 
 ## Run (offline)
 
-Needs numpy, pandas and scipy. Pinned for CI as numpy 2.4.6, pandas 2.3.3, scipy 1.17.1; tested locally on 2.5.3 / 3.0.5 / 1.18.1.
+Needs `lab/quant/requirements.txt`: numpy 2.4.6, pandas 2.3.3, scipy 1.17.1, installed by the team-checks run. The full test suite was run in exactly that environment (Python 3.12, the CI pins, no other scientific packages); see the QC packet.
+
+Code changes: the sandbox refuses to run if any `.py` under `lab/quant` differs from `security/TRUSTED_CODE.json`. After a change is reviewed, regenerate the manifest with `python -c "import sys,json; sys.path.insert(0,'lab/quant'); from security import sandbox as s; d=json.load(open(s.TRUSTED)); d['files']=s.code_hashes(); json.dump(d,open(s.TRUSTED,'w'),indent=1)"` in the same reviewed commit.
 
 - `python lab/quant/research/ql0001_calibration.py` writes the next record into `lab/quant/experiments/`. It refuses to overwrite an existing version; bump `VERSION` for a new run.
 - `python -m pytest -q tests` runs every Polybot test, including the 14 Quant Lab gates in `tests/test_quant_lab.py`.
