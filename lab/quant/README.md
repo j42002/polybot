@@ -1,0 +1,37 @@
+# Polybot Quant Lab (proof of concept)
+
+An offline research layer beside Polybot. It reads committed records, runs studies inside a fail-closed sandbox, and writes immutable experiment records.
+- It never trades, never fetches, never schedules, and never changes a frozen experiment.
+- No verdict it produces permits real money (`permits_trading` is always false).
+
+- **Why and what:** `ARCHITECTURE.md`
+- **Vibe-Trading audit:** `CAPABILITIES.md`
+- **First study:** `reports/QL-0001.md`
+- **ChatGPT QC packet:** `reports/CHATGPT_QC_PACKET.md`
+
+## Layout
+
+| Path | Contents |
+|---|---|
+| `security/sandbox.py` | no network, no broker/LLM/HTTP imports, no subprocess, writes only to `experiments/`; dataset allowlist |
+| `adapters/polybot_binary.py` | committed Polybot CSVs → typed binary-contract rows; official settlement only; `DataUnavailable` fails closed |
+| `research/registry.py` | immutable records, verdict caps, `verify()` re-hashes inputs |
+| `research/ql0001_calibration.py` | QL-0001 study |
+| `validation/integrity.py` | look-ahead, leakage, costs, sample, multiple testing, holdout, blocks, baseline, too-good checks |
+| `vendor/vibe_trading/` | two upstream files, unmodified, sha256-pinned (`PROVENANCE.json`), MIT `LICENSE` |
+| `experiments/` | `QL-0001-v1.json`, `QL-0001-v2.json` |
+| `memory/`, `fixtures/` | reserved |
+
+## Run (offline)
+
+Needs numpy, pandas and scipy. Pinned for CI as numpy 2.4.6, pandas 2.3.3, scipy 1.17.1; tested locally on 2.5.3 / 3.0.5 / 1.18.1.
+
+- `python lab/quant/research/ql0001_calibration.py` writes the next record into `lab/quant/experiments/`. It refuses to overwrite an existing version; bump `VERSION` for a new run.
+- `python -m pytest -q tests` runs every Polybot test, including the 14 Quant Lab gates in `tests/test_quant_lab.py`.
+
+## Rollback
+
+- **Before merge:** the work lives on local branch `quant-lab` (not pushed). To discard it: `git checkout main && git branch -D quant-lab`.
+- **After a merge:** `git revert <merge-commit>`. That removes `lab/quant/` and `tests/test_quant_lab.py`, and undoes the one-line exclusion added to `tests/test_safety.py`.
+- **Nothing else depends on the lab.** No workflow, schedule, secret, data file or frozen file was changed, so a revert has no side effects.
+- If CI later installs numpy/pandas/scipy for these tests, the revert also removes that line from `team-checks.yml`.
