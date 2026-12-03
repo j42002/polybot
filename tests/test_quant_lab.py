@@ -203,22 +203,6 @@ def test_sandbox_runs_credential_free(tmp_path, monkeypatch):
     assert os.environ["GEMINI_API_KEY"] == "not-a-real-key"           # restored afterwards
 
 
-def test_replication_needs_a_real_approved_prereg_before_the_data(tmp_path):
-    pre = tmp_path / "lab" / "quant" / "prereg"
-    pre.mkdir(parents=True)
-    f = pre / "QL-T.md"
-    f.write_text("# QL-T\nStatus: APPROVED\nApproved by: Jacob\nApproved (UTC): 2026-12-01T00:00Z\n")
-    rel, h = "lab/quant/prereg/QL-T.md", registry.sha256_file(str(f))
-    after = 1796400000                                   # 2026-12-04: data after the 2026-12-01 approval
-    ok = registry.final_verdict("REPLICATED IN SIMULATION", "confirmatory", [], rel, h, after, root=str(tmp_path))
-    assert ok == "REPLICATED IN SIMULATION"
-    assert registry.final_verdict("REPLICATED IN SIMULATION", "confirmatory", [], "any text", h, after, root=str(tmp_path)) != ok
-    assert registry.final_verdict("REPLICATED IN SIMULATION", "confirmatory", [], rel, "f" * 64, after, root=str(tmp_path)) != ok
-    assert registry.final_verdict("REPLICATED IN SIMULATION", "confirmatory", [], rel, h, 1764000000, root=str(tmp_path)) != ok
-    f.write_text("# QL-T\nStatus: DRAFT\n")
-    assert registry.prereg_failures(rel, registry.sha256_file(str(f)), after, root=str(tmp_path))
-
-
 def test_sign_flip_test_is_exact_and_null_based():
     d = np.array([1.0, 1.0, 1.0, 1.0, 1.0])
     p, k = q1.sign_flip_p(d, ["a", "b", "c", "d", "e"])
@@ -240,10 +224,150 @@ def test_v3_record_matches_rounds_and_reports_exclusions():
 
 def test_ql0002_refuses_to_run_until_approved():
     import ql0002_confirmatory as q2
-    assert q2.PREREG == "" and q2.FREEZE_TS is None
+    assert q2.CONFIG["prereg"] == "" and q2.CONFIG["freeze_ts"] is None
     with pytest.raises(q2.NotApproved):
         q2.run()
-    draft = open(os.path.join(QUANT, "prereg", "QL-0002_DRAFT.md"), encoding="utf-8").read()
-    assert registry.prereg_failures("lab/quant/prereg/QL-0002_DRAFT.md", registry.sha256_file(
-        os.path.join(QUANT, "prereg", "QL-0002_DRAFT.md")), 1797000000)          # a draft never validates
-    assert "Status: DRAFT" in draft
+    draft = os.path.join(QUANT, "prereg", "QL-0002_DRAFT.md")
+    assert registry.prereg_failures("lab/quant/prereg/QL-0002_DRAFT.md", registry.sha256_file(draft), 1797000000,
+                                    exp_id="QL-0002")                                  # a draft never validates
+    assert "Status: DRAFT" in open(draft, encoding="utf-8").read()
+
+
+# ---- QC round 2: QL-0002 runner on synthetic data, owner-commit approval, save-time enforcement ----
+import csv as _csv  # noqa: E402
+from datetime import datetime as _dt, timezone as _tz  # noqa: E402
+
+FREEZE = 1798761600          # 2027-01-01T00:00Z (synthetic)
+
+
+def _git(root, *args, date=None):
+    env = dict(os.environ, GIT_AUTHOR_DATE=date or "", GIT_COMMITTER_DATE=date or "")
+    if not date:
+        env.pop("GIT_AUTHOR_DATE"); env.pop("GIT_COMMITTER_DATE")
+    subprocess.run(["git", "-C", str(root), "-c", "user.name=t", "-c", "user.email=t@t", *args],
+                   check=True, capture_output=True, env=env)
+
+
+def _approved_repo(root, trailer=True, approve_ts=FREEZE - 3600):
+    pre = root / "lab" / "quant" / "prereg"
+    pre.mkdir(parents=True)
+    iso = _dt.fromtimestamp(approve_ts, _tz.utc).strftime("%Y-%m-%dT%H:%MZ")
+    f = pre / "QL-0002.md"
+    f.write_text(f"# QL-0002\nStatus: APPROVED\nApproved by: Jacob\nApproved (UTC): {iso}\n")
+    _git(root, "init", "-q")
+    _git(root, "add", "lab/quant/prereg/QL-0002.md")
+    msg = "approve QL-0002" + ("\n\nOwner-Approved-By: Jacob\nOwner-Confirmation: direct chat 2026-12-31" if trailer else "")
+    _git(root, "commit", "-q", "-m", msg, date=_dt.fromtimestamp(approve_ts, _tz.utc).isoformat())
+    return {"prereg": "lab/quant/prereg/QL-0002.md", "prereg_sha256": registry.sha256_file(str(f)),
+            "freeze_ts": FREEZE, "root": str(root)}
+
+
+def _synthetic(root, days=30, per_day=100, mode="better", seed=7, start=FREEZE, pre_freeze_days=2):
+    rng = np.random.default_rng(seed)
+    (root / "data").mkdir(exist_ok=True)
+    cps, res = [], []
+    for d in range(-pre_freeze_days, days):
+        for i in range(per_day):
+            t = start + d * 86400 + i * 300
+            p = rng.uniform(0.1, 0.9)
+            won = rng.random() < p
+            slug = f"btc-updown-5m-{t}"
+            res.append({"slug": slug, "winner": "Up" if won else "Down"})
+            for sl in (240, 210):
+                good = np.clip(p + rng.normal(0, 0.02), 0.02, 0.98)
+                bad = np.clip(p + rng.normal(0, 0.25), 0.02, 0.98)
+                if d < 0:                                   # before the freeze: absurdly good model (must be ignored)
+                    model, mid = float(won) * 0.98 + 0.01, bad
+                else:
+                    model, mid = {"better": (good, bad), "same": (bad, bad), "worse": (bad, good)}[mode]
+                cps.append({"logged_utc": _dt.fromtimestamp(t + 300 - sl + 1, _tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                            "slug": slug, "t_start": t, "secs_left": sl, "model_up": round(float(model), 6),
+                            "up_bid": round(float(mid) - 0.005, 6), "up_ask": round(float(mid) + 0.005, 6),
+                            "quote_src": "us_bbo", "model_id": "rw-m1.4-c0.88-b15"})
+    for name, rows in (("checkpoints.csv", cps), ("results.csv", res)):
+        with open(root / "data" / name, "w", newline="") as f:
+            w = _csv.DictWriter(f, fieldnames=list(rows[0]))
+            w.writeheader(); w.writerows(rows)
+
+
+def _run_q2(tmp_path, monkeypatch, cfg):
+    import ql0002_confirmatory as q2
+    monkeypatch.setattr(sb, "ROOT", cfg["root"])                     # adapter reads the synthetic data/
+    out = tmp_path / "out"; out.mkdir()
+    return q2.run(out_dir=str(out), config=cfg)
+
+
+@pytest.mark.parametrize("mode,expected", [("better", "REPLICATED IN SIMULATION"), ("same", "INCONCLUSIVE"), ("worse", "REFUTED")])
+def test_ql0002_runner_on_synthetic_data(tmp_path, monkeypatch, mode, expected):
+    root = tmp_path / "repo"; root.mkdir()
+    cfg = _approved_repo(root)
+    _synthetic(root, mode=mode)
+    rec, path = _run_q2(tmp_path, monkeypatch, cfg)
+    assert rec.verdict == expected, (rec.verdict, rec.integrity, rec.results.get("primary"))
+    assert rec.results["primary"]["days"] == 30 and len(rec.results["sample_days"]) == 30
+    assert rec.first_data_ts >= FREEZE                                # pre-freeze rows never used
+    assert rec.prereg_approval["trailers_ok"] and os.path.exists(path)
+
+
+def test_ql0002_too_few_days_is_incomplete(tmp_path, monkeypatch):
+    root = tmp_path / "repo"; root.mkdir()
+    cfg = _approved_repo(root)
+    _synthetic(root, days=12, mode="better")
+    rec, _ = _run_q2(tmp_path, monkeypatch, cfg)
+    assert rec.verdict == "INCONCLUSIVE" and any(f.startswith("INCOMPLETE") for f in rec.integrity["failures"])
+
+
+def test_ql0002_only_first_30_days_and_window_respected(tmp_path, monkeypatch):
+    root = tmp_path / "repo"; root.mkdir()
+    cfg = _approved_repo(root)
+    _synthetic(root, days=40, mode="better")
+    rec, _ = _run_q2(tmp_path, monkeypatch, cfg)
+    assert len(rec.results["sample_days"]) == 30 and rec.results["qualifying_days_in_window"] == 40
+    assert rec.results["sample_days"][0] == "2027-01-01"
+
+
+def test_ql0002_refuses_unconfirmed_or_edited_prereg(tmp_path, monkeypatch):
+    import ql0002_confirmatory as q2
+    root = tmp_path / "a"; root.mkdir()
+    cfg = _approved_repo(root, trailer=False)                        # no owner trailer
+    with pytest.raises(q2.NotApproved):
+        q2.run(out_dir=str(tmp_path), config=cfg)
+    root2 = tmp_path / "b"; root2.mkdir()
+    cfg2 = _approved_repo(root2)
+    with open(root2 / cfg2["prereg"], "a") as f:                      # edited after approval
+        f.write("tweak\n")
+    with pytest.raises(q2.NotApproved):
+        q2.run(out_dir=str(tmp_path), config=cfg2)
+    root3 = tmp_path / "c"; root3.mkdir()
+    cfg3 = _approved_repo(root3, approve_ts=FREEZE + 3600)            # approved after the data started
+    with pytest.raises(q2.NotApproved):
+        q2.run(out_dir=str(tmp_path), config=cfg3)
+
+
+def test_save_refuses_a_verdict_the_evidence_does_not_allow(tmp_path):
+    rec = registry.Record("Z", 1, "q", "h", "r", "f", "exploratory", [], "c", [], [], {},
+                          {"failures": ["NO_BASELINE: x"]}, "PROMISING — UNCONFIRMED")
+    with pytest.raises(registry.VerdictNotAllowed):
+        registry.save(rec, str(tmp_path))
+    rec.verdict = "REFUTED"
+    with pytest.raises(registry.VerdictNotAllowed):
+        registry.save(rec, str(tmp_path))
+
+
+def test_early_and_late_timestamps_are_flagged():
+    f = integrity.timestamps([{"feature_ts": 0, "decision_ts": 100, "outcome_ts": 200},
+                              {"feature_ts": 140, "decision_ts": 100, "outcome_ts": 200}])
+    assert any(x.startswith("EARLY_FEATURES") for x in f) and any(x.startswith("LATE_FEATURES") for x in f)
+
+
+def test_launcher_child_starts_without_credentials(monkeypatch):
+    sys.path.insert(0, QUANT)
+    import run_study
+    monkeypatch.setenv("GEMINI_API_KEY", "not-a-real-key")
+    monkeypatch.setenv("DISCORD_WEBHOOK", "https://example.invalid/x")
+    r = run_study.launch("", probe=True)
+    assert r.returncode == 0, r.stderr
+    keys = json.loads(r.stdout)
+    assert not [k for k in keys if run_study.SECRET.search(k)] and "GEMINI_API_KEY" not in keys
+    import inspect
+    assert "trusted_only" not in inspect.signature(sb.sandbox).parameters     # no bypass option

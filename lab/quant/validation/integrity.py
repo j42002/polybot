@@ -13,8 +13,17 @@ A result dict carries the evidence, e.g.:
 """
 
 
-def timestamps(rows, late_tolerance_s=30):
-    """Uses recorded timestamps only. Rows lacking one are UNVERIFIED (a failure), not passed."""
+TIMESTAMP_SEMANTICS = (
+    "feature_ts is the time the row was RECORDED (e.g. checkpoints.csv logged_utc), not a proven acquisition time. "
+    "Inputs are read before the row is written, so acquisition <= recording: recording before the outcome rules out "
+    "look-ahead. Recording within the tolerance window on BOTH sides of the nominal decision time bounds staleness "
+    "only as far as the bot reads and logs in one pass; per-input acquisition times are not logged (limitation).")
+
+
+def timestamps(rows, late_tolerance_s=30, early_tolerance_s=30):
+    """Uses recorded timestamps only. Rows lacking one are UNVERIFIED (a failure), not passed.
+    Flags rows recorded after the outcome (LOOKAHEAD), too late (LATE_FEATURES) or too early (EARLY_FEATURES:
+    the row cannot describe the market at its nominal decision time)."""
     if not rows:
         return ["UNVERIFIED_TIMESTAMPS: no per-row timestamp evidence"]
     out = []
@@ -28,6 +37,9 @@ def timestamps(rows, late_tolerance_s=30):
     late = sum(1 for r in ok if r["feature_ts"] - r["decision_ts"] > late_tolerance_s)
     if late:
         out.append(f"LATE_FEATURES: {late} rows read more than {late_tolerance_s}s after their nominal decision time")
+    early = sum(1 for r in ok if r["decision_ts"] - r["feature_ts"] > early_tolerance_s)
+    if early:
+        out.append(f"EARLY_FEATURES: {early} rows recorded more than {early_tolerance_s}s before their nominal decision time")
     order = sum(1 for r in ok if r["outcome_ts"] <= r["decision_ts"])
     if order:
         out.append(f"LEAKAGE: {order} outcomes known at or before the decision")
@@ -86,7 +98,7 @@ CHECKS = (sample, costs, multiple_testing, holdout, dependence, baseline, too_go
 
 
 def validate(res):
-    out = timestamps(res.get("rows") or [], res.get("late_tolerance_s", 30))
+    out = timestamps(res.get("rows") or [], res.get("late_tolerance_s", 30), res.get("early_tolerance_s", 30))
     for c in CHECKS:
         out += c(res)
     return out

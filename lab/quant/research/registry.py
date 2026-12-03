@@ -20,6 +20,10 @@ class EvidenceExists(FileExistsError):
     pass
 
 
+class VerdictNotAllowed(ValueError):
+    pass
+
+
 def sha256_file(path):
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -54,6 +58,7 @@ class Record:
     prereg: str = ""                  # repo-relative path to an APPROVED prereg file (lab/quant/prereg/*.md)
     prereg_sha256: str = ""           # hash of that file as approved
     first_data_ts: int = 0            # earliest round start used (UTC seconds); prereg approval must precede it
+    prereg_approval: dict = field(default_factory=dict)   # evidence from verify_approval_commit(), gathered before the sandbox
     vendor: dict = field(default_factory=dict)
     created_utc: str = ""
     permits_trading: bool = False     # always False; asserted on save
@@ -62,16 +67,54 @@ class Record:
         return json.dumps(asdict(self), indent=1, sort_keys=True, ensure_ascii=False, default=str)
 
 
-def prereg_failures(path, sha, first_data_ts, root=None):
-    """A prereg counts only if: the file exists under lab/quant/prereg/, its bytes match the recorded sha256,
-    it states 'Status: APPROVED', 'Approved by: Jacob' and 'Approved (UTC): <ISO time>', and that approval
-    time is before the first data used."""
+OWNER_TRAILER = "Owner-Approved-By: Jacob"
+CONFIRM_TRAILER = "Owner-Confirmation:"
+
+
+def verify_approval_commit(path, root=None):
+    """Evidence that the prereg file was approved in ONE owner-confirmed commit and never edited afterwards.
+    Uses git (call it BEFORE entering the sandbox). Returns a dict; raises nothing (missing evidence -> fields empty).
+
+    Rule: exactly one commit ever touched the canonical prereg path; its message carries the trailers
+    'Owner-Approved-By: Jacob' and 'Owner-Confirmation: <where/when Jacob confirmed directly>'.
+    Residual gap (documented): this attests identity, it does not prove it cryptographically; signed commits
+    would close that and are an owner decision."""
+    root = root or ROOT
+    ev = {"path": path, "commit": "", "committed_ts": 0, "blob_sha256": "", "trailers_ok": False, "touches": 0}
+    try:
+        log = subprocess.check_output(["git", "-C", root, "log", "--format=%H%x1f%ct%x1f%B%x1e", "--", path],
+                                      text=True, stderr=subprocess.DEVNULL)
+        commits = [c.strip("\n") for c in log.split("\x1e") if c.strip()]
+        ev["touches"] = len(commits)
+        if len(commits) != 1:
+            return ev
+        h, ct, msg = commits[0].split("\x1f", 2)
+        blob = subprocess.check_output(["git", "-C", root, "show", f"{h}:{path}"], stderr=subprocess.DEVNULL)
+        ev.update(commit=h, committed_ts=int(ct), blob_sha256=hashlib.sha256(blob).hexdigest(),
+                  trailers_ok=OWNER_TRAILER in msg and CONFIRM_TRAILER in msg)
+    except Exception:
+        pass
+    return ev
+
+
+def prereg_failures(path, sha, first_data_ts, root=None, exp_id=None, approval=None):
+    """A prereg counts only if ALL hold:
+    - canonical path lab/quant/prereg/<EXP_ID>.md (not a draft, not elsewhere);
+    - the file exists and matches the recorded sha256;
+    - it states 'Status: APPROVED', 'Approved by: Jacob' and 'Approved (UTC): <ISO time>';
+    - approval evidence: exactly one commit touched it, with the owner trailers, and that commit's copy has the
+      same sha256 (never edited after approval);
+    - the approval time and the commit time are both before the first data used."""
     import re as _re
     root = root or ROOT
     if not path:
         return ["PREREG_MISSING: no preregistration path"]
-    if not path.replace("\\", "/").startswith("lab/quant/prereg/"):
-        return [f"PREREG_LOCATION: {path} is not under lab/quant/prereg/"]
+    norm = path.replace("\\", "/")
+    canonical = f"lab/quant/prereg/{exp_id}.md" if exp_id else None
+    if canonical and norm != canonical:
+        return [f"PREREG_LOCATION: {path} is not the canonical {canonical}"]
+    if not norm.startswith("lab/quant/prereg/") or "DRAFT" in os.path.basename(norm).upper():
+        return [f"PREREG_LOCATION: {path} is not an approved prereg path"]
     full = os.path.join(root, path)
     if not os.path.isfile(full):
         return [f"PREREG_MISSING: {path} does not exist"]
@@ -90,29 +133,43 @@ def prereg_failures(path, sha, first_data_ts, root=None):
         t = datetime.fromisoformat(m.group(1).replace("Z", "+00:00")).timestamp()
         if not first_data_ts or t >= first_data_ts:
             out.append("PREREG_AFTER_DATA: approval is not before the first data used")
+    ap = approval or {}
+    if not ap.get("commit"):
+        out.append("PREREG_NO_APPROVAL_COMMIT: no single owner-confirmed commit for this file")
+    else:
+        if not ap.get("trailers_ok"):
+            out.append("PREREG_NO_OWNER_TRAILER: approval commit lacks Owner-Approved-By/Owner-Confirmation")
+        if ap.get("blob_sha256") != sha:
+            out.append("PREREG_CHANGED_SINCE_APPROVAL: committed copy differs from the recorded sha256")
+        if not first_data_ts or ap.get("committed_ts", 0) >= first_data_ts:
+            out.append("PREREG_COMMIT_AFTER_DATA: approval commit is not before the first data used")
     return out
 
 
-def final_verdict(proposed, kind, failures, prereg="", prereg_sha256="", first_data_ts=0, root=None):
-    """Caps a proposed verdict by what the evidence and design allow."""
+def final_verdict(proposed, kind, failures, prereg="", prereg_sha256="", first_data_ts=0, root=None,
+                  exp_id=None, approval=None):
+    """Caps a proposed verdict by what the evidence and design allow.
+    Any integrity failure caps every directional verdict (PROMISING, REPLICATED, REFUTED) at INCONCLUSIVE."""
     if proposed not in VERDICTS:
         raise ValueError(f"unknown verdict {proposed}")
     if any(f.startswith("MISSING_DATA") for f in failures):
         return "UNTESTED"
-    if failures and proposed in ("PROMISING — UNCONFIRMED", "REPLICATED IN SIMULATION"):
+    if failures and proposed in ("PROMISING — UNCONFIRMED", "REPLICATED IN SIMULATION", "REFUTED"):
         return "INCONCLUSIVE"
     if proposed == "REPLICATED IN SIMULATION" and (
-            kind != "confirmatory" or prereg_failures(prereg, prereg_sha256, first_data_ts, root)):
+            kind != "confirmatory" or prereg_failures(prereg, prereg_sha256, first_data_ts, root, exp_id, approval)):
         return "PROMISING — UNCONFIRMED"
     return proposed
 
 
-def save(rec, out_dir):
+def save(rec, out_dir, root=None):
     assert rec.permits_trading is False, "no verdict permits trading"
     assert rec.verdict in VERDICTS
-    if rec.verdict == "REPLICATED IN SIMULATION":
-        assert rec.kind == "confirmatory" and not prereg_failures(rec.prereg, rec.prereg_sha256, rec.first_data_ts), \
-            "REPLICATED IN SIMULATION needs a valid approved preregistration"
+    fails = (rec.integrity or {}).get("failures", [])
+    allowed = final_verdict(rec.verdict, rec.kind, fails, rec.prereg, rec.prereg_sha256, rec.first_data_ts,
+                            root=root, exp_id=rec.id, approval=rec.prereg_approval)
+    if allowed != rec.verdict:
+        raise VerdictNotAllowed(f"verdict {rec.verdict!r} is not allowed by the evidence (max {allowed!r}); failures: {fails}")
     if not rec.created_utc:
         rec.created_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     path = os.path.join(out_dir, f"{rec.id}-v{rec.version}.json")

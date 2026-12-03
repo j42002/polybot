@@ -47,10 +47,11 @@ def _iso(x):
         return None
 
 
-def calibration_rows(secs_left=None):
+def calibration_rows(secs_left=None, t_min=None, t_max=None):
     """One row per (round, checkpoint) for the frozen 5m model: its P(Up), the live market bid/ask for Up,
     the official winner, and the RECORDED time the row was logged (logged_utc) as timestamp evidence.
-    Every exclusion is counted per checkpoint (nothing is dropped silently)."""
+    Every exclusion is counted per checkpoint (nothing is dropped silently). With t_min/t_max, only rounds with
+    t_min <= t_start < t_max are seen and counted (a confirmatory window)."""
     checks, cpath = _read("checkpoints")
     results, rpath = _read("results")
     winner = {r["slug"]: r.get("winner") for r in results if r.get("winner") in ("Up", "Down")}
@@ -63,6 +64,10 @@ def calibration_rows(secs_left=None):
             unparsable += 1
             continue
         sl = int(sl)
+        t0 = _f(r.get("t_start"))
+        if (t_min is not None or t_max is not None) and (t0 is None or (t_min is not None and t0 < t_min)
+                                                         or (t_max is not None and t0 >= t_max)):
+            continue
         c = by_cp.setdefault(sl, {k: 0 for k in ("seen",) + reasons})
         c["seen"] += 1
         if r.get("model_id") != FROZEN_MODEL:

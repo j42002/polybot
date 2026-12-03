@@ -2,7 +2,14 @@
 
 **Status: DRAFT, awaiting ChatGPT QC and Jacob's approval.**
 
-When approved, this file is copied to `QL-0002.md` with three added lines: the approval status, who approved it, and the UTC approval time. Their exact wording is what `registry.prereg_failures` checks. Its sha256 is recorded in the experiment record. Any later edit invalidates it.
+**Approval procedure (checked by `registry.prereg_failures` and `verify_approval_commit`):**
+1. Jacob confirms directly, in chat or in person; a GitHub comment alone does not count.
+2. Claude copies this text to the canonical path `lab/quant/prereg/QL-0002.md`. The copy adds three lines: an approval status line, an approver line naming Jacob, and the UTC approval time.
+3. That file is committed in **one** commit whose message carries the trailers `Owner-Approved-By: Jacob` and `Owner-Confirmation: <where/when Jacob confirmed>`.
+4. The same reviewed commit sets `CONFIG` in `ql0002_confirmatory.py`: path, sha256, and freeze date = 00:00 UTC of the next day.
+5. Any later commit touching the file, any edit, or an approval time after the first data invalidates it.
+
+**Residual gap:** the trailer attests Jacob's approval but does not prove it cryptographically. Signed commits would close that gap; that is an owner decision.
 
 ## 1. Question
 
@@ -19,23 +26,27 @@ The team has seen those data. Only new rounds can confirm the 4:00 finding.
 ## 3. Data (existing logging only: no new collection, no schedule, no code change to the bot)
 
 - **Source:** `data/checkpoints.csv` (written by the frozen 5m bot) and `data/results.csv` (official `settlementPx` winner).
-- **Window:** rounds whose `t_start` is at or after **00:00 UTC of the day after approval** (`FREEZE_TS`), until the stopping rule.
+- **Window:** rounds with `FREEZE_TS ≤ t_start < FREEZE_TS + 60 days`. `FREEZE_TS` = 00:00 UTC of the day after approval. **The maximum observation window is 60 calendar days.**
 - **Rows:** frozen model `rw-m1.4-c0.88-b15` only; `quote_src` in clob, us_bbo or us_book; valid model_up, up_bid and up_ask; official winner present; one row per (round, checkpoint).
-  - Primary uses the 4:00 row. Secondary uses the 3:30 row, on rounds with valid rows at **both** checkpoints.
+  - **Primary sample: ALL valid 4:00 rows** in the window, not only rounds matched with 3:30.
+  - Secondary (reported only): the 3:30 row on rounds that also have a valid 4:00 row, within the sample days.
   - If the frozen model is replaced, its rows are excluded, and the run stops if fewer than 30 days qualify.
-- **Exclusions:** counted per checkpoint and per day (`excluded_share`). If more than 20% of rows are excluded over the whole window, the run is flagged INCOMPLETE and cannot conclude.
-- **Timestamps:** each row's recorded `logged_utc` must be before the round end and within 30s of the nominal checkpoint. Any failure is listed, and the integrity check fails.
+- **Exclusions:** counted per checkpoint within the window (`excluded_share`). If more than 20% of 4:00 rows are excluded over the window, the run is flagged INCOMPLETE and cannot conclude.
+- **Timestamps:** each row's recorded `logged_utc` must be before the round end and within 30s of the nominal checkpoint **on either side** (LOOKAHEAD, LATE_FEATURES and EARLY_FEATURES are all failures).
+  - `logged_utc` is the time the row was recorded, which is an upper bound on when its inputs were read. It rules out look-ahead.
+  - It does not prove when each input was read. That is a limitation; the bot doesn't log per-input times.
 
 ## 4. Stopping rule and sample size
 
-- **Unit of independence:** one UTC day. A day **qualifies** with at least 100 matched rounds.
-- **Stop:** when 30 qualifying days are collected. No looks before then, and no early stop for a good or bad result.
+- **Unit of independence:** one UTC day. A day **qualifies** with at least 100 valid 4:00 rows.
+- **Stop:** the sample is the first 30 qualifying days in time order; later days are never used. No looks before then, and no early stop for a good or bad result.
+- If 30 qualifying days are not reached within the 60-day window, the result is INCOMPLETE and the verdict is INCONCLUSIVE.
 - **Power (lab/quant/reports/QL-0002_POWER.md):** resampling QL-0001's 9 days (null-centred, plus an effect), the one-sided sign-flip test at α = 0.05 has:
   - at the QL-0001 effect (+0.0052): ≈100% power at 10, 20 and 30 days;
   - at **half** that effect (+0.0026, allowing for exploratory over-estimation): 63% at 10 days, 95% at 20, **99.75% at 30**.
   - 30 days is chosen. Caveat: 9 days may understate day-to-day variation (regime change). The 30-day minimum is the protection against that.
 
-## 5. Method (frozen; code `lab/quant/research/ql0002_confirmatory.py`, hash recorded at approval)
+## 5. Method (frozen; code `lab/quant/research/ql0002_confirmatory.py`, implemented and tested on synthetic data, hash pinned in `security/TRUSTED_CODE.json` at approval)
 
 - **Score:** Brier(P(Up), winner) for model and market mid. d = Brier(market) − Brier(model) per round (d > 0 favours the model).
 - **Primary test (one hypothesis, no multiplicity):** H1 is mean d > 0 at 4:00. One-sided day-level sign-flip randomization test (200,000 Monte Carlo sign patterns, seed 20261203), α = 0.05.

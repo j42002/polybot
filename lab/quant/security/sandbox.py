@@ -10,7 +10,9 @@ Inside `with sandbox(...)`:
 
 - secret-looking environment variables (*KEY*, *SECRET*, *TOKEN*, *PASSWORD*, *WEBHOOK*, *PRIVATE*, *CREDENTIAL*)
   are removed for the duration, so research code runs credential-free;
-- entry is refused unless every .py file under lab/quant matches the reviewed hashes in TRUSTED_CODE.json.
+- entry is refused unless every .py file under lab/quant matches the reviewed hashes in TRUSTED_CODE.json (no bypass).
+Studies are started through lab/quant/run_study.py, which launches a fresh interpreter with a credential-free
+environment BEFORE any research module is imported; the in-sandbox scrub is a second layer.
 
 POLICY: this is an in-process GUARD, not OS-level isolation. It does not stop a determined attacker in the same
 process (ctypes, re-imported C modules, etc.). It therefore runs ONLY trusted, reviewed code (the hash manifest),
@@ -29,6 +31,7 @@ import subprocess
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
+CODE_ROOT = ROOT          # fixed at import: the code manifest never follows a redirected data ROOT
 LAB_OUT = os.path.join(ROOT, "lab", "quant", "experiments")
 
 # Datasets the lab may read: existing committed Polybot records only (read-only). Anything else fails closed.
@@ -54,7 +57,7 @@ BLOCKED_MODULE_ROOTS = {
 # END DENY-LIST
 
 SECRET_ENV = re.compile(r"KEY|SECRET|TOKEN|PASSW|WEBHOOK|PRIVATE|CREDENTIAL|COOKIE|SESSION", re.I)
-QUANT = os.path.join(ROOT, "lab", "quant")
+QUANT = os.path.join(CODE_ROOT, "lab", "quant")
 TRUSTED = os.path.join(QUANT, "security", "TRUSTED_CODE.json")
 
 
@@ -89,7 +92,7 @@ def code_hashes():
         for f in fs:
             if f.endswith(".py"):
                 p = os.path.join(d, f)
-                out[os.path.relpath(p, ROOT).replace(os.sep, "/")] = hashlib.sha256(open(p, "rb").read()).hexdigest()
+                out[os.path.relpath(p, CODE_ROOT).replace(os.sep, "/")] = hashlib.sha256(open(p, "rb").read()).hexdigest()
     return dict(sorted(out.items()))
 
 
@@ -124,9 +127,8 @@ def _deny(exc, msg):
 
 
 @contextlib.contextmanager
-def sandbox(out_dir=LAB_OUT, trusted_only=True):
-    if trusted_only:
-        assert_trusted()
+def sandbox(out_dir=LAB_OUT):
+    assert_trusted()                     # no bypass: research code must match the reviewed manifest
     out_dir = os.path.realpath(out_dir)
     scrubbed = {k: os.environ.pop(k) for k in list(os.environ) if SECRET_ENV.search(k)}
     saved = {
