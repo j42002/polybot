@@ -1,13 +1,13 @@
-# Claude context packet (generated 2026-12-03T02:32:10Z, SHA 0c23589)
+# Claude context packet (generated 2026-12-03T07:40:41Z, SHA a780fe4)
 
 Read this, `PROJECT_INSTRUCTIONS.md` and `lab/claude/BACKLOG.json`. Do not re-read the repo to learn state.
 
 - Mode: PAPER_ONLY · live execution DISABLED · budget $0
 - 5m (frozen v18+): 104/100 screening, 104/300 research · -150.13 after fees · win 41% vs break-even 45%
 - Maker15 (STOPPED 2026-12-02, archived): 149 fills · first-100 verdict FAILED · all fills -99.61
-- SAFE forward test (safe5-v1): COLLECTING · 0/300 trades
+- SAFE forward test (safe5-v1): COLLECTING · 1/300 trades
 - Strategy #1: PAUSED_BY_OWNER (trend definition PENDING_OWNER_APPROVAL)
-- Agents: 13/13 green · tests: {'state': 'PASS', 'passed': 55, 'failed': 0}
+- Agents: 13/13 green · tests: {'state': 'PASS', 'passed': 89, 'failed': 0}
 - Gemini: NO_KEY (GEMINI_API_KEY secret is empty in the 5m run (run 46506067106); no requests made)
 - Fees: judged 5m 0.095 · observed 5m ['0.11'] · 15m ['0.11']
 - Freshness: 5m tickets OK, SAFE signals OK
