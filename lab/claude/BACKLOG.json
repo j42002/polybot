@@ -24,7 +24,7 @@
    "evidence": "approval commit 5e492cd; freeze 2026-12-04T00:00Z; window ends 2027-02-02T00:00Z; launcher check 2026-12-03: COLLECTING 0/30",
    "blocker": "",
    "owner_decision_needed": "",
-   "notes": "Maintenance mode. LOCKED until QL-0002 finishes: every file in registry.ANALYSIS_FILES (ql0002/ql0001 runners, registry, adapter, integrity, sandbox, run_study, vendored stats, lab/quant/requirements.txt) and lab/quant/prereg/QL-0002.md; editing any of them invalidates the study. Progress check: python lab/quant/run_study.py QL-0002 (counts only). At COMPLETE/EXPIRED: write the record via the launcher and send the evidence packet to ChatGPT for independent QC. No new experiments, schedules, credentials or live execution without Jacob.",
+   "notes": "Maintenance mode. LOCKED until QL-0002 finishes: every file in registry.ANALYSIS_FILES (ql0002/ql0001 runners, registry, adapter, integrity, sandbox, run_study, vendored stats, lab/quant/requirements.txt) and lab/quant/prereg/QL-0002.md; editing any of them invalidates the study. Progress check: python lab/quant/run_study.py QL-0002 (counts only). At COMPLETE/EXPIRED: write the record via the launcher and send the evidence packet to ChatGPT for independent QC. No new experiments, schedules, credentials or live execution without Jacob. Critical failure rule (ChatGPT, approved 2026-12-03): if a critical system failure occurs, document it first (what broke, when, evidence) in lab/audit/ and tell Jacob BEFORE changing any frozen file; a frozen-file change invalidates QL-0002 and needs Jacob's approval.",
    "last_sha": "5e492cd"
   },
   {

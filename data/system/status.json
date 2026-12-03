@@ -121,12 +121,12 @@
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 1.73,
+   "latest_age_h": 2.2,
    "limit_h": 8,
    "state": "OK"
   },
   "SAFE signals": {
-   "latest_age_h": 0.37,
+   "latest_age_h": 0.83,
    "limit_h": 8,
    "state": "OK"
   }
@@ -136,7 +136,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-12-03T07:54:03Z",
+ "generated_utc": "2026-12-03T08:21:55Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": null,
@@ -146,7 +146,7 @@
    "question": "Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?"
   }
  ],
- "repo_sha": "eb609426fc2a12f2c673ec6b83b03a2fd7cc201d",
+ "repo_sha": "c96d5d1d14ec4f299d5574bbaa7908228986f205",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",
