@@ -9,6 +9,25 @@
  ],
  "tasks": [
   {
+   "id": "Q2-ql0002-collect",
+   "title": "QL-0002: let it collect; monitor data availability and progress counts only (no interim performance)",
+   "priority": "A0",
+   "status": "IN_PROGRESS",
+   "depends_on": [],
+   "files": [
+    "lab/quant/prereg/QL-0002.md",
+    "lab/quant/research/ql0002_confirmatory.py"
+   ],
+   "tests": [
+    "tests/test_quant_lab.py"
+   ],
+   "evidence": "approval commit 5e492cd; freeze 2026-12-04T00:00Z; window ends 2027-02-02T00:00Z; launcher check 2026-12-03: COLLECTING 0/30",
+   "blocker": "",
+   "owner_decision_needed": "",
+   "notes": "Maintenance mode. LOCKED until QL-0002 finishes: every file in registry.ANALYSIS_FILES (ql0002/ql0001 runners, registry, adapter, integrity, sandbox, run_study, vendored stats, lab/quant/requirements.txt) and lab/quant/prereg/QL-0002.md; editing any of them invalidates the study. Progress check: python lab/quant/run_study.py QL-0002 (counts only). At COMPLETE/EXPIRED: write the record via the launcher and send the evidence packet to ChatGPT for independent QC. No new experiments, schedules, credentials or live execution without Jacob.",
+   "last_sha": "5e492cd"
+  },
+  {
    "id": "A1-repo-audit",
    "title": "Repository audit with file/line refs",
    "priority": "A1",
@@ -199,7 +218,7 @@
    "id": "F2-category-live-scan",
    "title": "One-off read of live Polymarket US category listings to fill the matrix",
    "priority": "F2",
-   "status": "READY",
+   "status": "BLOCKED",
    "depends_on": [
     "F1-category-matrix"
    ],
@@ -210,7 +229,7 @@
     "tests/test_categories.py"
    ],
    "evidence": "",
-   "blocker": "",
+   "blocker": "Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.",
    "owner_decision_needed": "",
    "last_sha": ""
   },
@@ -237,14 +256,14 @@
    "id": "G2-mirror-depth",
    "title": "Mirror: also record displayed depth at the decision time (read-only, existing job)",
    "priority": "G2",
-   "status": "TODO",
+   "status": "BLOCKED",
    "depends_on": [],
    "files": [
     "mirror15.py"
    ],
    "tests": [],
    "evidence": "",
-   "blocker": "",
+   "blocker": "Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.",
    "owner_decision_needed": "",
    "last_sha": ""
   },
@@ -268,7 +287,7 @@
    "id": "H1-debate-room",
    "title": "Advisory claims log (claim/evidence/counterargument/status/source/timestamp) for AI debate",
    "priority": "G3",
-   "status": "TODO",
+   "status": "BLOCKED",
    "depends_on": [
     "B1-claude-packet"
    ],
@@ -277,7 +296,7 @@
    ],
    "tests": [],
    "evidence": "",
-   "blocker": "",
+   "blocker": "Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.",
    "owner_decision_needed": "",
    "last_sha": ""
   },
@@ -358,7 +377,7 @@
    "id": "L3-settle-ids",
    "title": "Add market id to settlement-check pairs so disagreement links to trades (reporting only)",
    "priority": "A5",
-   "status": "READY",
+   "status": "BLOCKED",
    "depends_on": [
     "L1-loss-audit"
    ],
@@ -369,7 +388,7 @@
     "tests/test_loss_audit.py"
    ],
    "evidence": "",
-   "blocker": "",
+   "blocker": "Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.",
    "owner_decision_needed": "",
    "last_sha": ""
   },
@@ -377,7 +396,7 @@
    "id": "L4-right-among-available",
    "title": "Show 'right among available' beside win rate at each delay in data/report.md (reporting only)",
    "priority": "A6",
-   "status": "READY",
+   "status": "BLOCKED",
    "depends_on": [
     "L1-loss-audit"
    ],
@@ -386,7 +405,7 @@
    ],
    "tests": [],
    "evidence": "",
-   "blocker": "",
+   "blocker": "Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.",
    "owner_decision_needed": "",
    "last_sha": ""
   }

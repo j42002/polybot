@@ -1,4 +1,4 @@
-# Claude context packet (generated 2026-12-03T07:41:57Z, SHA 5e492cd)
+# Claude context packet (generated 2026-12-03T07:53:11Z, SHA 7fcb19a)
 
 Read this, `PROJECT_INSTRUCTIONS.md` and `lab/claude/BACKLOG.json`. Do not re-read the repo to learn state.
 
@@ -19,9 +19,14 @@ Read this, `PROJECT_INSTRUCTIONS.md` and `lab/claude/BACKLOG.json`. Do not re-re
 - D2-s1-trend-definition: PAUSED by owner 2026-12-02 (T4 launch superseded) while SAFE and v18+ run
 - D3-s1-recorder: paused with Strategy #1 (owner 2026-12-02)
 - E2-gemini-key: DEFERRED by owner 2026-12-02
+- F2-category-live-scan: Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.
+- G2-mirror-depth: Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.
+- H1-debate-room: Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.
 - L2-book-logging: logging change to the frozen 5m bot; needs owner approval
+- L3-settle-ids: Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.
+- L4-right-among-available: Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.
 
-## Next task: L3-settle-ids
+## Next task: None
 
 ## Hard rules
 - Paper only, $0, no credentials, no order code, no new schedule or data collection without Jacob.

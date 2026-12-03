@@ -33,8 +33,28 @@
    "id": "E2-gemini-key"
   },
   {
+   "blocker": "Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.",
+   "id": "F2-category-live-scan"
+  },
+  {
+   "blocker": "Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.",
+   "id": "G2-mirror-depth"
+  },
+  {
+   "blocker": "Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.",
+   "id": "H1-debate-room"
+  },
+  {
    "blocker": "logging change to the frozen 5m bot; needs owner approval",
    "id": "L2-book-logging"
+  },
+  {
+   "blocker": "Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.",
+   "id": "L3-settle-ids"
+  },
+  {
+   "blocker": "Maintenance mode from 2026-12-03 (ChatGPT post-integration QC; Jacob approved PR #17 and QL-0002). Resume only with Jacob's approval.",
+   "id": "L4-right-among-available"
   }
  ],
  "budget": "$0",
@@ -101,12 +121,12 @@
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 1.53,
+   "latest_age_h": 1.72,
    "limit_h": 8,
    "state": "OK"
   },
   "SAFE signals": {
-   "latest_age_h": 4.75,
+   "latest_age_h": 0.35,
    "limit_h": 8,
    "state": "OK"
   }
@@ -116,17 +136,17 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-12-03T07:41:57Z",
+ "generated_utc": "2026-12-03T07:53:11Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
- "next_task": "L3-settle-ids",
+ "next_task": null,
  "owner_decisions": [
   {
    "id": "L2-book-logging",
    "question": "Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?"
   }
  ],
- "repo_sha": "5e492cdc88ed84725fcc8152740db9f579ef4327",
+ "repo_sha": "7fcb19a884ff3e088f2f4658eb5f93361a41c19d",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",
