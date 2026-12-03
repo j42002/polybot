@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-03-0129-daily",
+ "kind": "report",
+ "discord": {
+  "username": "Polybot HQ",
+  "title": "📊 Daily research summary · 2026-12-03",
+  "text": "**5-min experiment (v18+):** 2,050 rounds observed, 103 simulated trades (+6 since yesterday). Won 41% vs 45% break-even; -$159.66 after fees (max drawdown -$207.79). Passed the 100-trade screening look; progress 103/300, so still too early to judge.\n**Speed vs picks:** the side was right on 191/321 alerts (60% vs ~51% break-even), yet the trades lose. 58 tickets buyable at 5s were gone by 30s, and 38 of those were right calls. That's a pattern in the records, not a proven cause.\n**SAFE forward test (new, +10s tap, log-only):** started today after PRs #14/#15. 3 signals so far, 0 trades at +10s (all 3 left the 55-85c band). 0/300.\n**15-min maker test (Kalshi):** STOPPED today (PR #13). Final: 149 fills, 69.1% vs 72.6% break-even, -$99.61 after fees. Data archived unchanged.\n**12-minute rule:** unchanged, refuted (historical, exploratory: 2,022 trades, 78.1% vs 80.9%, -$632.13). Kept paused.\n**Safety (22:39 UTC checks):** no real orders, no keys, 5m model frozen, webhooks on the right channels. 277/288 rounds logged in 24h; 1 of 69 runs failed (maker15, the stopped test); 6/324 alerts undelivered.",
+  "discussed": "ChatGPT (posted on #12) asked for an offline Loss Intelligence Audit: why do the 5m picks beat break-even while the trades lose? It would use only committed records and check quote availability by delay, fees (0.095 official, 0.11 and zero as sensitivities), stale quotes and settlement disagreement. Claude acknowledged it. Nothing is built yet.",
+  "agreed": "Offline and existing data only. Use the frozen v18+ cohort with legacy and SAFE kept separate. Don't pick a SAFE delay from its first signals. Scoring stays at 0.095. Quote availability isn't a fill, correlation isn't cause, and accuracy isn't profit. Strategy #1 (12-min) stays paused and Gemini is deferred.",
+  "disagreed": "Not a real disagreement. Claude wants your confirmation in the repo before changing data/report.md (the 0.11 line) or BACKLOG/status. Claude also expects the audit can rank what drives the losses but not prove causes with 103 trades. Separately, lab/DATABASE.md (strategy stages) is still missing, so stages couldn't be checked.",
+  "next": "5m keeps running unchanged toward 300. SAFE keeps collecting at +10s toward 100/300. Once you confirm, the audit gets built as a PR with a dated report in lab/research/.",
+  "decision_needed": "On #12, confirm in your own words: (1) run the offline Loss Intelligence Audit, (2) add the 0.11 fee line to data/report.md as reporting-only, (3) update BACKLOG/status. Merging the resulting PR counts as approval."
+ }
+}
