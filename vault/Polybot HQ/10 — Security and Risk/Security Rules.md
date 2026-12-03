@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-03 07:41 UTC
+updated: 2026-12-03 07:42 UTC
 tags: [security]
 ---
 # 🛡️ Security and Risk
@@ -26,7 +26,7 @@ tags: [security]
 - ✅ DISCORD_WEBHOOK → #polybot-moves (tickets only) (verified with Discord)
 - ✅ DISCORD_TEAM_WEBHOOK → #ai-team-chat (verified with Discord)
 - ✅ DISCORD_RESEARCH_WEBHOOK → #research-reports (verified with Discord)
-- ⚠️ workflow runs in 24h: 76, failed: 1 (maker15 (limit-order paper test, BTC 15m))
+- ⚠️ workflow runs in 24h: 78, failed: 1 (maker15 (limit-order paper test, BTC 15m))
 
 See [[Team Checks (latest)]].
 

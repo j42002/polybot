@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-03 07:41 UTC
+updated: 2026-12-03 07:42 UTC
 tags: [history]
 ---
 # 🗓️ Project Timeline
@@ -30,6 +30,8 @@ Built from the git history (routine data commits left out). Newest first.
 - `6765a74` Quant Lab QC round 4: launcher handles progress-only result, no record on missing data during collection, registry.save enforces launcher, activation-proof approval test
 - `01e35ef` outbox: PR #17 round-4 corrections done
 - `b4cc8d1` vault sync 2026-12-03T07:34Z
+- `6511370` vault sync 2026-12-03T07:41Z
+- `5e492cd` Approve QL-0002 preregistration (owner commit); freeze 2026-12-04T00:00Z
 
 ## 2026-12-02
 - `1ec62b9` vault sync 2026-12-02T00:06Z
