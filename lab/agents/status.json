@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 07:41 UTC",
+ "generated": "2026-12-03 07:53 UTC",
  "agents": [
   {
    "key": "velocity",
@@ -44,9 +44,9 @@
    "flags": 8,
    "note": "",
    "summary": [
-    "5m checks with no market quote: 259/10342 (2.5%)",
-    "Up+Down asks outside 0.95-1.15 (broken or stale book): 1/9079",
-    "Coinbase proxy disagrees with the official settlement: 74/2060 rounds (proxy only; official winner is used for scoring)"
+    "5m checks with no market quote: 260/10392 (2.5%)",
+    "Up+Down asks outside 0.95-1.15 (broken or stale book): 1/9124",
+    "Coinbase proxy disagrees with the official settlement: 75/2069 rounds (proxy only; official winner is used for scoring)"
    ]
   },
   {
@@ -125,7 +125,7 @@
    "note": "",
    "summary": [
     "Maker windows logged 589 of ~589 in its span · coverage gaps over 22 min: 0",
-    "5m settled rounds recorded 2181 · gaps over 7.5 min: 73 (longest 1.2 h)",
+    "5m settled rounds recorded 2191 · gaps over 7.5 min: 74 (longest 1.2 h)",
     "5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 224}"
    ]
   },
@@ -157,8 +157,8 @@
    "note": "",
    "summary": [
     "**Flags:** maker15 (limit-order paper test, BTC 15m): 1 failed in 24h",
-    "Workflows active in the last 24h: 8 · runs 78 · failed 1",
-    "5m tickets data: last update 0.8 h ago (limit 6 h)"
+    "Workflows active in the last 24h: 8 · runs 83 · failed 1",
+    "5m tickets data: last update 1.0 h ago (limit 6 h)"
    ]
   },
   {

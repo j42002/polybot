@@ -15,7 +15,7 @@
    "Titan": "\ud83d\udfe2",
    "Velocity": "\ud83d\udfe2"
   },
-  "generated": "2026-12-03 07:41 UTC",
+  "generated": "2026-12-03 07:53 UTC",
   "green": 13,
   "total": 13
  },
@@ -117,16 +117,16 @@
   "observed_5m": [
    "0.11"
   ],
-  "snapshot_utc": "2026-12-03T07:41:57Z"
+  "snapshot_utc": "2026-12-03T07:54:03Z"
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 1.72,
+   "latest_age_h": 1.73,
    "limit_h": 8,
    "state": "OK"
   },
   "SAFE signals": {
-   "latest_age_h": 0.35,
+   "latest_age_h": 0.37,
    "limit_h": 8,
    "state": "OK"
   }
@@ -136,7 +136,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-12-03T07:53:11Z",
+ "generated_utc": "2026-12-03T07:54:03Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": null,
@@ -146,7 +146,7 @@
    "question": "Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?"
   }
  ],
- "repo_sha": "7fcb19a884ff3e088f2f4658eb5f93361a41c19d",
+ "repo_sha": "eb609426fc2a12f2c673ec6b83b03a2fd7cc201d",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",

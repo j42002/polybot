@@ -1,6 +1,6 @@
 # Polybot HQ specialist agents
 
-Generated 2026-12-03 07:41 UTC. Deterministic Python checks, read-only, $0. Status 🟢 = self-test with planted failures passed AND the check ran on real data in this run. Nothing here changes a strategy or experiment.
+Generated 2026-12-03 07:53 UTC. Deterministic Python checks, read-only, $0. Status 🟢 = self-test with planted failures passed AND the check ran on real data in this run. Nothing here changes a strategy or experiment.
 
 | | Agent | Folded in | Job | Self-test | Flags |
 |---|---|---|---|---|---|
@@ -38,10 +38,10 @@ Maker quote freshness (from the read-only audit): recorded ask >5c from same-sec
 
 ## Ghost (+ Market Stability Monitor (data))
 
-5m checks with no market quote: 259/10342 (2.5%)
-Up+Down asks outside 0.95-1.15 (broken or stale book): 1/9079
-Coinbase proxy disagrees with the official settlement: 74/2060 rounds (proxy only; official winner is used for scoring)
-Runs whose longest BTC price gap exceeded 10s: 7/198
+5m checks with no market quote: 260/10392 (2.5%)
+Up+Down asks outside 0.95-1.15 (broken or stale book): 1/9124
+Coinbase proxy disagrees with the official settlement: 75/2069 rounds (proxy only; official winner is used for scoring)
+Runs whose longest BTC price gap exceeded 10s: 7/199
 Maker: stale recorded quotes 93/226 (see Titan)
 
 ## Hawk (+ Market Stability Monitor (regimes))
@@ -68,8 +68,8 @@ Profit Validator: SIMULATED. Fills are a trade-through proxy (conservative on vo
 **5-minute**: 104 simulated trades from 329 alerts · screening 104/100 · research 104/300
 P&L -150.13 · per alert -0.456 · win 43/104 (32%-51%) vs break-even 45%
 Profit Validator: SIMULATED quote availability at 30s; ask size units unverified. Not executable-verified.
-Confidence Auditor (model estimate vs outcome, 1 check per round): 50-60%: won 419/770 (51%-58%) · 60-70%: won 442/672 (62%-69%) · 70-80%: won 316/396 (76%-83%) · 80-90%: won 259/286 (87%-93%)
-Brier: model 0.2017 vs market 0.2069 on 1987 rounds (lower = sharper; sharper is not profit)
+Confidence Auditor (model estimate vs outcome, 1 check per round): 50-60%: won 423/777 (51%-58%) · 60-70%: won 444/674 (62%-69%) · 70-80%: won 317/397 (76%-84%) · 80-90%: won 259/286 (87%-93%)
+Brier: model 0.2018 vs market 0.2071 on 1996 rounds (lower = sharper; sharper is not profit)
 
 ## Nemesis (+ Loss Intelligence)
 
@@ -203,7 +203,7 @@ Assumes the observed fill rates (when right / when wrong) and price mix stay the
 ## Chronos
 
 Maker windows logged 589 of ~589 in its span · coverage gaps over 22 min: 0
-5m settled rounds recorded 2181 · gaps over 7.5 min: 73 (longest 1.2 h)
+5m settled rounds recorded 2191 · gaps over 7.5 min: 74 (longest 1.2 h)
 5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 224}
 Provenance: 5m prices = Polymarket US gateway (/bbo, /book fallback) · 5m winners = Polymarket US settlementPx · BTC = Coinbase · maker quotes = Kalshi /markets list · maker fills = Kalshi public trades · 15m history = Kalshi candles (Phase 1).
 
@@ -225,9 +225,9 @@ Polymarket US feeCoefficient seen live: 15m [0.11] · 5m [0.11] (the 5m bot scor
 ## Overwatch (+ Mechanic)
 
 **Flags:** maker15 (limit-order paper test, BTC 15m): 1 failed in 24h
-Workflows active in the last 24h: 8 · runs 78 · failed 1
-5m tickets data: last update 0.8 h ago (limit 6 h)
-vault: last update 0.0 h ago (limit 6 h)
+Workflows active in the last 24h: 8 · runs 83 · failed 1
+5m tickets data: last update 1.0 h ago (limit 6 h)
+vault: last update 0.2 h ago (limit 6 h)
 Relay: 17 requests tracked, 0 cards waiting for Discord
 
 ## Genesis
