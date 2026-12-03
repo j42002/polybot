@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03 07:53 UTC",
+ "generated": "2026-12-03 08:22 UTC",
  "agents": [
   {
    "key": "velocity",
@@ -157,8 +157,8 @@
    "note": "",
    "summary": [
     "**Flags:** maker15 (limit-order paper test, BTC 15m): 1 failed in 24h",
-    "Workflows active in the last 24h: 8 · runs 83 · failed 1",
-    "5m tickets data: last update 1.0 h ago (limit 6 h)"
+    "Workflows active in the last 24h: 8 · runs 84 · failed 1",
+    "5m tickets data: last update 1.5 h ago (limit 6 h)"
    ]
   },
   {
