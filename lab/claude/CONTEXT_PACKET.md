@@ -1,4 +1,4 @@
-# Claude context packet (generated 2026-12-03T07:40:41Z, SHA a780fe4)
+# Claude context packet (generated 2026-12-03T07:41:57Z, SHA 5e492cd)
 
 Read this, `PROJECT_INSTRUCTIONS.md` and `lab/claude/BACKLOG.json`. Do not re-read the repo to learn state.
 

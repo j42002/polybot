@@ -1,9 +1,9 @@
 {
  "agents_green": 13,
- "generated_utc": "2026-12-03T07:40:41Z",
+ "generated_utc": "2026-12-03T07:41:57Z",
  "live_execution": "DISABLED",
  "next_task": "L3-settle-ids",
- "sha": "a780fe4b14921f604e0e3c9ecfd3cbba306b5103",
+ "sha": "5e492cdc88ed84725fcc8152740db9f579ef4327",
  "tests": {
   "failed": 0,
   "passed": 89,

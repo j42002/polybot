@@ -1,4 +1,4 @@
-# Team checks · 2026-12-03 07:40 UTC
+# Team checks · 2026-12-03 07:41 UTC
 
 Deterministic Python checks, $0, read-only.
 
@@ -6,7 +6,7 @@ Deterministic Python checks, $0, read-only.
 
 - ✅ 5m rounds observed in the last 24h: 267/288 (93%)
 - ✅ duplicate checkpoint rows (v18+): 0
-- ✅ checks with no market quote (24h): 44/1296
+- ✅ checks with no market quote (24h): 44/1294
 - ✅ rows with unreadable timestamps: 0
 - ✅ close samples with gaps (>6s hole or <20 samples): 43/2174
 - ⚠️ alerts that failed delivery (v18+): 6/335
@@ -32,4 +32,4 @@ Deterministic Python checks, $0, read-only.
 - ✅ DISCORD_WEBHOOK → #polybot-moves (tickets only) (verified with Discord)
 - ✅ DISCORD_TEAM_WEBHOOK → #ai-team-chat (verified with Discord)
 - ✅ DISCORD_RESEARCH_WEBHOOK → #research-reports (verified with Discord)
-- ⚠️ workflow runs in 24h: 76, failed: 1 (maker15 (limit-order paper test, BTC 15m))
+- ⚠️ workflow runs in 24h: 78, failed: 1 (maker15 (limit-order paper test, BTC 15m))
