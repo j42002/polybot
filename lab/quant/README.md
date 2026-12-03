@@ -22,7 +22,7 @@ An offline research layer beside Polybot. It reads committed records, runs studi
 | `experiments/` | `QL-0001-v1.json`, `QL-0001-v2.json`, `QL-0001-v3.json` (current); records are never overwritten |
 | `prereg/` | `QL-0002_DRAFT.md` (not approved) |
 | `research/ql0002_confirmatory.py` | complete runner, tested on synthetic data; refuses to run until an owner-committed, hash-matched prereg and freeze date exist |
-| `run_study.py` | launches a study in a fresh `python -I` with a credential-free environment, before any research import |
+| `run_study.py` | **required** entry point: launches a study in a fresh `python -I` with a credential-free environment, before any research import |
 | `memory/`, `fixtures/` | reserved |
 
 ## Run (offline)
@@ -31,7 +31,7 @@ Needs `lab/quant/requirements.txt`: numpy 2.4.6, pandas 2.3.3, scipy 1.17.1, ins
 
 Code changes: the sandbox refuses to run if any `.py` under `lab/quant` differs from `security/TRUSTED_CODE.json`. After a change is reviewed, regenerate the manifest with `python -c "import sys,json; sys.path.insert(0,'lab/quant'); from security import sandbox as s; d=json.load(open(s.TRUSTED)); d['files']=s.code_hashes(); json.dump(d,open(s.TRUSTED,'w'),indent=1)"` in the same reviewed commit.
 
-- `python lab/quant/run_study.py QL-0001` (preferred: a fresh, credential-free interpreter) or `python lab/quant/research/ql0001_calibration.py` writes the next record into `lab/quant/experiments/`. It refuses to overwrite an existing version; bump `VERSION` for a new run.
+- **Required:** `python lab/quant/run_study.py QL-0001`. Official records in `lab/quant/experiments/` can only be written from the launcher's fresh, credential-free, isolated interpreter (`sandbox.require_launcher`). Calling a study directly is refused for official records. Tests write only to temporary folders. The launcher writes the next record into `lab/quant/experiments/`. It refuses to overwrite an existing version; bump `VERSION` for a new run.
 - `python -m pytest -q tests` runs every Polybot test, including the 14 Quant Lab gates in `tests/test_quant_lab.py`.
 
 ## Rollback

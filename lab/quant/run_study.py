@@ -3,6 +3,7 @@
 The parent builds an allowlisted environment (no keys, tokens, webhooks or secrets of any name) and starts
 `python -I` with it; only then does the child import research code. Inside, the study still runs under
 security.sandbox (no network, no broker imports, no subprocess, writes only to experiments/).
+REQUIRED for official records: sandbox.require_launcher() refuses lab/quant/experiments writes from anything else.
 
   python lab/quant/run_study.py QL-0001 [out_dir]
 """
@@ -24,7 +25,7 @@ class CredentialsPresent(PermissionError):
 
 def clean_env():
     env = {k: os.environ[k] for k in KEEP if k in os.environ and not SECRET.search(k)}
-    env.update(PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1")
+    env.update(PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1", QUANT_LAB_LAUNCHER="1")
     return env
 
 

@@ -67,11 +67,19 @@ class Record:
         return json.dumps(asdict(self), indent=1, sort_keys=True, ensure_ascii=False, default=str)
 
 
+# Code and dependency files whose content at the approval commit must equal the code actually running.
+ANALYSIS_FILES = (
+    "lab/quant/research/ql0002_confirmatory.py", "lab/quant/research/ql0001_calibration.py",
+    "lab/quant/research/registry.py", "lab/quant/adapters/polybot_binary.py", "lab/quant/validation/integrity.py",
+    "lab/quant/security/sandbox.py", "lab/quant/run_study.py",
+    "lab/quant/vendor/vibe_trading/crossvalidation.py", "lab/quant/vendor/vibe_trading/multipletesting.py",
+    "lab/quant/requirements.txt",
+)
 OWNER_TRAILER = "Owner-Approved-By: Jacob"
 CONFIRM_TRAILER = "Owner-Confirmation:"
 
 
-def verify_approval_commit(path, root=None):
+def verify_approval_commit(path, root=None, code_root=None, pinned=None):
     """Evidence that the prereg file was approved in ONE owner-confirmed commit and never edited afterwards.
     Uses git (call it BEFORE entering the sandbox). Returns a dict; raises nothing (missing evidence -> fields empty).
 
@@ -80,7 +88,10 @@ def verify_approval_commit(path, root=None):
     Residual gap (documented): this attests identity, it does not prove it cryptographically; signed commits
     would close that and are an owner decision."""
     root = root or ROOT
-    ev = {"path": path, "commit": "", "committed_ts": 0, "blob_sha256": "", "trailers_ok": False, "touches": 0}
+    code_root = code_root or ROOT
+    pinned = ANALYSIS_FILES if pinned is None else pinned
+    ev = {"path": path, "commit": "", "committed_ts": 0, "blob_sha256": "", "trailers_ok": False, "touches": 0,
+          "pins_checked": False, "code_mismatch": [], "deps_mismatch": []}
     try:
         log = subprocess.check_output(["git", "-C", root, "log", "--format=%H%x1f%ct%x1f%B%x1e", "--", path],
                                       text=True, stderr=subprocess.DEVNULL)
@@ -92,6 +103,32 @@ def verify_approval_commit(path, root=None):
         blob = subprocess.check_output(["git", "-C", root, "show", f"{h}:{path}"], stderr=subprocess.DEVNULL)
         ev.update(commit=h, committed_ts=int(ct), blob_sha256=hashlib.sha256(blob).hexdigest(),
                   trailers_ok=OWNER_TRAILER in msg and CONFIRM_TRAILER in msg)
+        # Pin: every analysis/dependency file at the approval commit must equal the file that will run now.
+        reqs = b""
+        for f in pinned:
+            try:
+                committed = subprocess.check_output(["git", "-C", root, "show", f"{h}:{f}"], stderr=subprocess.DEVNULL)
+            except subprocess.CalledProcessError:
+                ev["code_mismatch"].append(f"{f} (absent at approval commit)")
+                continue
+            here = os.path.join(code_root, f)
+            if not os.path.isfile(here) or open(here, "rb").read() != committed:
+                ev["code_mismatch"].append(f)
+            if f.endswith("requirements.txt"):
+                reqs = committed
+        from importlib import metadata
+        for line in reqs.decode("utf-8", "replace").splitlines():
+            if "==" in line and not line.strip().startswith("#"):
+                name, want = [x.strip() for x in line.split("==", 1)]
+                try:
+                    have = metadata.version(name)
+                except metadata.PackageNotFoundError:
+                    have = None
+                if have != want:
+                    ev["deps_mismatch"].append(f"{name}: pinned {want}, installed {have}")
+        if not reqs:
+            ev["deps_mismatch"].append("no requirements.txt at the approval commit")
+        ev["pins_checked"] = True
     except Exception:
         pass
     return ev
@@ -104,7 +141,9 @@ def prereg_failures(path, sha, first_data_ts, root=None, exp_id=None, approval=N
     - it states 'Status: APPROVED', 'Approved by: Jacob' and 'Approved (UTC): <ISO time>';
     - approval evidence: exactly one commit touched it, with the owner trailers, and that commit's copy has the
       same sha256 (never edited after approval);
-    - the approval time and the commit time are both before the first data used."""
+    - the approval time and the commit time are both before the first data used;
+    - the approval commit pins the analysis: every ANALYSIS_FILES entry there equals the running code, and the
+      installed packages equal its requirements.txt pins."""
     import re as _re
     root = root or ROOT
     if not path:
@@ -143,6 +182,12 @@ def prereg_failures(path, sha, first_data_ts, root=None, exp_id=None, approval=N
             out.append("PREREG_CHANGED_SINCE_APPROVAL: committed copy differs from the recorded sha256")
         if not first_data_ts or ap.get("committed_ts", 0) >= first_data_ts:
             out.append("PREREG_COMMIT_AFTER_DATA: approval commit is not before the first data used")
+        if not ap.get("pins_checked"):
+            out.append("PREREG_CODE_NOT_PINNED: analysis code was not compared with the approval commit")
+        if ap.get("code_mismatch"):
+            out.append(f"PREREG_CODE_CHANGED: analysis code differs from the approval commit: {ap['code_mismatch']}")
+        if ap.get("deps_mismatch"):
+            out.append(f"PREREG_DEPS_MISMATCH: {ap['deps_mismatch']}")
     return out
 
 

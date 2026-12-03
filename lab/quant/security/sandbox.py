@@ -114,6 +114,21 @@ class _BlockFinder(importlib.abc.MetaPathFinder):
         return None
 
 
+class LauncherRequired(PermissionError):
+    pass
+
+
+def launched():
+    """True only inside lab/quant/run_study.py's child: isolated interpreter + launcher marker."""
+    return os.environ.get("QUANT_LAB_LAUNCHER") == "1" and bool(sys.flags.isolated)
+
+
+def require_launcher(out_dir):
+    """Official records (lab/quant/experiments) may only be written by a study started via run_study.py."""
+    if os.path.realpath(out_dir) == os.path.realpath(LAB_OUT) and not launched():
+        raise LauncherRequired("official studies must be started with: python lab/quant/run_study.py <STUDY>")
+
+
 def approved_path(key):
     if key not in APPROVED_DATASETS:
         raise DataNotApproved(f"dataset '{key}' is not on the Quant Lab allowlist")

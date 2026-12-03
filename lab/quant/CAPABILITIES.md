@@ -91,7 +91,8 @@ Upstream documents security floors for several CVEs. **No dependency audit tool 
 **Execution policy (after QC round 1):**
 - `security/sandbox.py` is an in-process guard, **not** OS-level isolation.
 - It therefore runs only trusted, reviewed code: every `.py` under `lab/quant` must match `security/TRUSTED_CODE.json`, or entry is refused. There is no bypass option.
-- Studies start through `run_study.py`, which launches a fresh interpreter with an allowlisted, credential-free environment **before** importing research code. The in-sandbox scrub is a second layer.
+- Studies **must** start through `run_study.py`: official records are refused otherwise. It launches a fresh isolated interpreter with an allowlisted, credential-free environment **before** importing research code. The in-sandbox scrub is a second layer.
+- This remains an accident-prevention guard, **not a security boundary for untrusted software**.
 - Secret-looking environment variables are removed for the duration, so research runs credential-free. Inputs are committed data only.
 - Upstream code that is not vendored is never run.
 - Real isolation (a separate container with no network and no credentials) is the next step if the lab ever runs code that has not been reviewed. Until then, it doesn't run such code.

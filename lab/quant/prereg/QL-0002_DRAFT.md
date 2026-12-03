@@ -7,7 +7,9 @@
 2. Claude copies this text to the canonical path `lab/quant/prereg/QL-0002.md`. The copy adds three lines: an approval status line, an approver line naming Jacob, and the UTC approval time.
 3. That file is committed in **one** commit whose message carries the trailers `Owner-Approved-By: Jacob` and `Owner-Confirmation: <where/when Jacob confirmed>`.
 4. The same reviewed commit sets `CONFIG` in `ql0002_confirmatory.py`: path, sha256, and freeze date = 00:00 UTC of the next day.
-5. Any later commit touching the file, any edit, or an approval time after the first data invalidates it.
+5. The approval commit also **pins the analysis**: every file in `registry.ANALYSIS_FILES` (runner, scoring, adapter, integrity, registry, sandbox, launcher, vendored statistics, `requirements.txt`) at that commit must equal the code that runs, and the installed numpy/pandas/scipy must equal its pins.
+6. The study must be started with `python lab/quant/run_study.py QL-0002`.
+7. Any later commit touching the prereg file, any edit, any change to a pinned file, a version mismatch, or an approval time after the first data invalidates it.
 
 **Residual gap:** the trailer attests Jacob's approval but does not prove it cryptographically. Signed commits would close that gap; that is an owner decision.
 
@@ -41,6 +43,8 @@ The team has seen those data. Only new rounds can confirm the 4:00 finding.
 - **Unit of independence:** one UTC day. A day **qualifies** with at least 100 valid 4:00 rows.
 - **Stop:** the sample is the first 30 qualifying days in time order; later days are never used. No looks before then, and no early stop for a good or bad result.
 - If 30 qualifying days are not reached within the 60-day window, the result is INCOMPLETE and the verdict is INCONCLUSIVE.
+- **No interim look:** a day counts only after it has ended. Before the 30th qualifying day, the runner reports only collection progress (qualifying-day counts) and writes no record; no outcome or score is computed. An expired window gives an INCOMPLETE record with no performance figures.
+- **Frozen denominator:** STOP_TS is the end of the 30th qualifying day. The analysis rows and the exclusion share are read only from [FREEZE_TS, STOP_TS); later rounds can never affect the verdict.
 - **Power (lab/quant/reports/QL-0002_POWER.md):** resampling QL-0001's 9 days (null-centred, plus an effect), the one-sided sign-flip test at α = 0.05 has:
   - at the QL-0001 effect (+0.0052): ≈100% power at 10, 20 and 30 days;
   - at **half** that effect (+0.0026, allowing for exploratory over-estimation): 63% at 10 days, 95% at 20, **99.75% at 30**.

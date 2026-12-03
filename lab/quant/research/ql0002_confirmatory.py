@@ -5,9 +5,12 @@ Refuses to run until CONFIG carries an approved, owner-committed, hash-matched p
 The analysis itself (`analyse`) is pure and tested on synthetic data (tests/test_quant_lab.py).
 
 Primary sample: ALL valid 4:00 rows (frozen model, book quote, official winner) in the window — not only rounds
-matched with 3:30. A day QUALIFIES with >= 100 such rows. The first 30 qualifying days after FREEZE_TS are the
-sample; days after the 30th are never used. Maximum observation window: 60 calendar days from FREEZE_TS; with
-fewer than 30 qualifying days by then, the run is INCOMPLETE (verdict INCONCLUSIVE).
+matched with 3:30. A day QUALIFIES with >= 100 such rows once the day has ENDED. The first 30 qualifying days
+after FREEZE_TS are the sample; STOP_TS = end of the 30th qualifying day; nothing at or after STOP_TS is ever
+read for the analysis or the exclusion denominator. Maximum observation window: 60 calendar days from FREEZE_TS.
+No interim look: before STOP_TS (or window expiry) the runner returns collection progress only (counts of
+qualifying days; no outcomes, no scores) and writes no record. Expired with < 30 days: INCOMPLETE record with
+no performance figures (verdict INCONCLUSIVE).
 Secondary (reported only): 3:30 on rounds matched with 4:00 within the sample days, BH with the primary.
 """
 import json
@@ -47,27 +50,37 @@ def day_of(ts):
     return datetime.fromtimestamp(ts, timezone.utc).strftime("%Y-%m-%d")
 
 
-def analyse(rows, exclusions, freeze_ts):
-    """Pure: rows from adapters.calibration_rows(t_min=freeze_ts, t_max=freeze_ts + 60 days)."""
+def stopping(rows, freeze_ts, now):
+    """Uses only row COUNTS per completed day (no outcomes). Returns the collection status and STOP_TS."""
     end = freeze_ts + MAX_WINDOW_DAYS * 86400
-    win = [r for r in rows if freeze_ts <= r["t_start"] < end]
-    prim_all = [r for r in win if r["secs_left"] == PRIMARY]
+    counts = defaultdict(int)
+    for r in rows:
+        if r["secs_left"] == PRIMARY and freeze_ts <= r["t_start"] < end:
+            counts[day_of(r["t_start"])] += 1
+    def day_end(d):
+        return int(datetime.strptime(d, "%Y-%m-%d").replace(tzinfo=timezone.utc).timestamp()) + 86400
+    qualifying = [d for d in sorted(counts) if counts[d] >= MIN_ROUNDS_PER_DAY and day_end(d) <= now]
+    if len(qualifying) >= MIN_DAYS:
+        days = qualifying[:MIN_DAYS]
+        return {"status": "COMPLETE", "sample_days": days, "stop_ts": day_end(days[-1]), "window_end": end,
+                "qualifying_days": MIN_DAYS}
+    status = "EXPIRED_INCOMPLETE" if now >= end else "COLLECTING"
+    return {"status": status, "sample_days": qualifying, "stop_ts": None, "window_end": end,
+            "qualifying_days": len(qualifying), "days_needed": MIN_DAYS}
+
+
+def analyse(rows, exclusions, freeze_ts, sample_days):
+    """Pure. Call ONLY when stopping() says COMPLETE, with rows and exclusions read for [freeze_ts, STOP_TS)."""
+    prim_all = [r for r in rows if r["secs_left"] == PRIMARY]
     per_day = defaultdict(list)
     for r in prim_all:
         per_day[day_of(r["t_start"])].append(r)
-    qualifying = [d for d in sorted(per_day) if len(per_day[d]) >= MIN_ROUNDS_PER_DAY]
-    sample_days = qualifying[:MIN_DAYS]
     flags = []
-    if len(sample_days) < MIN_DAYS:
-        flags.append(f"INCOMPLETE: {len(sample_days)} qualifying days within the {MAX_WINDOW_DAYS}-day window (need {MIN_DAYS})")
     ex = (exclusions.get("by_checkpoint") or {}).get(PRIMARY) or (exclusions.get("by_checkpoint") or {}).get(str(PRIMARY)) or {}
     share = ex.get("excluded_share")
     if share is None or share > MAX_EXCLUDED:
         flags.append(f"INCOMPLETE: primary exclusion share {share} exceeds {MAX_EXCLUDED} or is unknown")
-    out = {"window": [freeze_ts, end], "qualifying_days_in_window": len(qualifying), "sample_days": sample_days,
-           "primary_exclusions": ex, "flags": flags}
-    if not sample_days:
-        return out, [], flags
+    out = {"sample_days": list(sample_days), "primary_exclusions_to_stop": ex, "flags": flags}
     prim = sorted((r for d in sample_days for r in per_day[d]), key=lambda r: r["t_start"])
     y = np.array([r["up_won"] for r in prim], float)
     dd = q1.brier([r["mid"] for r in prim], y) - q1.brier([r["model_up"] for r in prim], y)
@@ -85,7 +98,7 @@ def analyse(rows, exclusions, freeze_ts):
                       "brier_model": round(float(q1.brier([r["model_up"] for r in prim], y).mean()), 6),
                       "brier_market_mid": round(float(q1.brier([r["mid"] for r in prim], y).mean()), 6)}
     prim_slugs = {r["slug"] for r in prim}
-    sec = sorted((r for r in win if r["secs_left"] == SECONDARY and r["slug"] in prim_slugs and day_of(r["t_start"]) in set(sample_days)),
+    sec = sorted((r for r in rows if r["secs_left"] == SECONDARY and r["slug"] in prim_slugs and day_of(r["t_start"]) in set(sample_days)),
                  key=lambda r: r["t_start"])
     if sec:
         ys = np.array([r["up_won"] for r in sec], float)
@@ -109,42 +122,60 @@ def propose(out, flags):
     return "INCONCLUSIVE"
 
 
-def run(out_dir=None, config=None):
+def run(out_dir=None, config=None, now=None):
+    import time
     cfg = dict(CONFIG, **(config or {}))
     root = cfg["root"] or registry.ROOT
     if not cfg["prereg"] or cfg["freeze_ts"] is None:
         raise NotApproved("QL-0002 has no approved preregistration and no freeze date")
-    approval = registry.verify_approval_commit(cfg["prereg"], root)          # git: before the sandbox
+    approval = registry.verify_approval_commit(cfg["prereg"], root)          # git + pins: before the sandbox
     pre = registry.prereg_failures(cfg["prereg"], cfg["prereg_sha256"], cfg["freeze_ts"], root, EXP_ID, approval)
     if pre:
         raise NotApproved(f"preregistration not valid: {pre}")
     commit = registry.code_commit()
-    from security.sandbox import sandbox, LAB_OUT
+    from security.sandbox import sandbox, LAB_OUT, require_launcher
     from adapters.polybot_binary import calibration_rows, DataUnavailable
     out_dir = out_dir or LAB_OUT
+    require_launcher(out_dir)
+    now = int(now if now is not None else time.time())
+    fz = cfg["freeze_ts"]
     with sandbox(out_dir):
         try:
-            rows, exclusions, paths = calibration_rows(t_min=cfg["freeze_ts"], t_max=cfg["freeze_ts"] + MAX_WINDOW_DAYS * 86400)
-            res, used, flags = analyse(rows, exclusions, cfg["freeze_ts"])
-            failures = list(flags)
+            rows_w, _, _ = calibration_rows(t_min=fz, t_max=fz + MAX_WINDOW_DAYS * 86400)
+            st = stopping(rows_w, fz, now)
+            del rows_w                                                     # nothing beyond counts is kept
         except DataUnavailable as e:
-            rows, exclusions, paths, res, used, failures = [], {}, {}, {}, [], [f"MISSING_DATA: {e}"]
+            st, failures = None, [f"MISSING_DATA: {e}"]
+        if st and st["status"] == "COLLECTING":
+            return None, {"status": "COLLECTING", "qualifying_days": st["qualifying_days"], "days_needed": MIN_DAYS,
+                          "window_end": st["window_end"], "note": "no interim results by design; no record written"}
+        res, used, failures = {}, [], (failures if st is None else [])
+        paths = {}
+        if st and st["status"] == "EXPIRED_INCOMPLETE":
+            res = {"collection": st}
+            failures = [f"INCOMPLETE: {st['qualifying_days']} qualifying days by the end of the {MAX_WINDOW_DAYS}-day window (need {MIN_DAYS})"]
+        elif st:
+            rows, exclusions, paths = calibration_rows(t_min=fz, t_max=st["stop_ts"])     # frozen denominator
+            res, used, flags = analyse(rows, exclusions, fz, st["sample_days"])
+            res["collection"] = st
+            failures = list(flags)
         p = res.get("primary") or {}
         evidence = {"n": len(used), "min_n": MIN_DAYS * MIN_ROUNDS_PER_DAY, "n_hypotheses": 1,
                     "stability_blocks": p.get("stability_blocks"), "baseline": "market mid at 4:00",
                     "baseline_score": p.get("brier_market_mid"), "blocks": p.get("days"), "pnl_claimed": False,
                     "rows": [{"decision_ts": r["decision_ts"], "feature_ts": r["logged_ts"], "outcome_ts": r["outcome_ts"]} for r in used]}
-        failures += integrity.validate(evidence)
+        if used:
+            failures += integrity.validate(evidence)
         first = min((r["t_start"] for r in used), default=0)
-        verdict = registry.final_verdict(propose(res, failures) if res else "UNTESTED", "confirmatory", failures,
-                                         cfg["prereg"], cfg["prereg_sha256"], first, root, EXP_ID, approval)
+        proposed = propose(res, failures) if used else ("UNTESTED" if any(f.startswith("MISSING_DATA") for f in failures) else "INCONCLUSIVE")
+        verdict = registry.final_verdict(proposed, "confirmatory", failures, cfg["prereg"], cfg["prereg_sha256"], first, root, EXP_ID, approval)
         rec = registry.Record(
             id=EXP_ID, version=VERSION, question="Does the frozen 5m model's P(Up) beat the market mid at 4:00 left on unseen rounds?",
             hypothesis="mean[Brier(market mid) - Brier(model)] > 0 at 4:00 left", rationale="confirm QL-0001 v3's exploratory 4:00 result",
             fails_if="sign-flip p >= 0.05, or bootstrap lower bound <= 0, or < 3 of 4 stability blocks positive, or INCOMPLETE",
             kind="confirmatory",
             datasets=[{"key": k, "path": os.path.relpath(pth, root), "sha256": registry.sha256_file(pth), "rows_used": len(used),
-                       "filter": "QL-0002 prereg §3"} for k, pth in paths.items()],
+                       "filter": "QL-0002 prereg §3, [FREEZE_TS, STOP_TS)"} for k, pth in paths.items()],
             code_commit=commit, methodology=["see prereg §5"], limitations=["forecast accuracy only; not a tradable edge"],
             results=res, integrity={"failures": failures, "timestamp_semantics": integrity.TIMESTAMP_SEMANTICS},
             verdict=verdict, prereg=cfg["prereg"], prereg_sha256=cfg["prereg_sha256"], first_data_ts=first, prereg_approval=approval)
@@ -154,4 +185,4 @@ def run(out_dir=None, config=None):
 
 if __name__ == "__main__":
     r, pth = run()
-    print(pth, r.verdict)
+    print(pth if r is None else (pth, r.verdict))

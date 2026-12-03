@@ -248,21 +248,36 @@ def _git(root, *args, date=None):
                    check=True, capture_output=True, env=env)
 
 
-def _approved_repo(root, trailer=True, approve_ts=FREEZE - 3600):
+def _approved_repo(root, trailer=True, approve_ts=FREEZE - 3600, tamper_code=False):
     pre = root / "lab" / "quant" / "prereg"
     pre.mkdir(parents=True)
     iso = _dt.fromtimestamp(approve_ts, _tz.utc).strftime("%Y-%m-%dT%H:%MZ")
     f = pre / "QL-0002.md"
     f.write_text(f"# QL-0002\nStatus: APPROVED\nApproved by: Jacob\nApproved (UTC): {iso}\n")
+    for rel in registry.ANALYSIS_FILES:                                 # the approval commit pins the analysis code
+        dst = root / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(os.path.join(ROOT, rel), dst)
+    if tamper_code:
+        with open(root / "lab/quant/research/ql0002_confirmatory.py", "a") as fh:
+            fh.write("# approved copy differs from the running code\n")
     _git(root, "init", "-q")
-    _git(root, "add", "lab/quant/prereg/QL-0002.md")
+    _git(root, "add", "-A")
     msg = "approve QL-0002" + ("\n\nOwner-Approved-By: Jacob\nOwner-Confirmation: direct chat 2026-12-31" if trailer else "")
     _git(root, "commit", "-q", "-m", msg, date=_dt.fromtimestamp(approve_ts, _tz.utc).isoformat())
     return {"prereg": "lab/quant/prereg/QL-0002.md", "prereg_sha256": registry.sha256_file(str(f)),
             "freeze_ts": FREEZE, "root": str(root)}
 
 
-def _synthetic(root, days=30, per_day=100, mode="better", seed=7, start=FREEZE, pre_freeze_days=2):
+def _pinned_versions(monkeypatch, override=None):
+    """Make dependency pins environment-independent: report the versions requirements.txt pins (or overrides)."""
+    pins = dict(l.split("==") for l in open(os.path.join(QUANT, "requirements.txt")).read().split() if "==" in l)
+    pins.update(override or {})
+    import importlib.metadata as md
+    monkeypatch.setattr(md, "version", lambda name: pins.get(name, "0"))
+
+
+def _synthetic(root, days=30, per_day=100, mode="better", seed=7, start=FREEZE, pre_freeze_days=2, bad_from_day=None):
     rng = np.random.default_rng(seed)
     (root / "data").mkdir(exist_ok=True)
     cps, res = [], []
@@ -283,18 +298,23 @@ def _synthetic(root, days=30, per_day=100, mode="better", seed=7, start=FREEZE, 
                 cps.append({"logged_utc": _dt.fromtimestamp(t + 300 - sl + 1, _tz.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                             "slug": slug, "t_start": t, "secs_left": sl, "model_up": round(float(model), 6),
                             "up_bid": round(float(mid) - 0.005, 6), "up_ask": round(float(mid) + 0.005, 6),
-                            "quote_src": "us_bbo", "model_id": "rw-m1.4-c0.88-b15"})
+                            "quote_src": "none" if bad_from_day is not None and d >= bad_from_day else "us_bbo",
+                            "model_id": "rw-m1.4-c0.88-b15"})
     for name, rows in (("checkpoints.csv", cps), ("results.csv", res)):
         with open(root / "data" / name, "w", newline="") as f:
             w = _csv.DictWriter(f, fieldnames=list(rows[0]))
             w.writeheader(); w.writerows(rows)
 
 
-def _run_q2(tmp_path, monkeypatch, cfg):
+AFTER_ALL = FREEZE + 70 * 86400
+
+
+def _run_q2(tmp_path, monkeypatch, cfg, now=AFTER_ALL):
     import ql0002_confirmatory as q2
     monkeypatch.setattr(sb, "ROOT", cfg["root"])                     # adapter reads the synthetic data/
-    out = tmp_path / "out"; out.mkdir()
-    return q2.run(out_dir=str(out), config=cfg)
+    _pinned_versions(monkeypatch)
+    out = tmp_path / "out"; out.mkdir(exist_ok=True)
+    return q2.run(out_dir=str(out), config=cfg, now=now)
 
 
 @pytest.mark.parametrize("mode,expected", [("better", "REPLICATED IN SIMULATION"), ("same", "INCONCLUSIVE"), ("worse", "REFUTED")])
@@ -306,42 +326,67 @@ def test_ql0002_runner_on_synthetic_data(tmp_path, monkeypatch, mode, expected):
     assert rec.verdict == expected, (rec.verdict, rec.integrity, rec.results.get("primary"))
     assert rec.results["primary"]["days"] == 30 and len(rec.results["sample_days"]) == 30
     assert rec.first_data_ts >= FREEZE                                # pre-freeze rows never used
-    assert rec.prereg_approval["trailers_ok"] and os.path.exists(path)
+    ap = rec.prereg_approval
+    assert ap["trailers_ok"] and ap["pins_checked"] and not ap["code_mismatch"] and not ap["deps_mismatch"]
+    assert os.path.exists(path)
 
 
-def test_ql0002_too_few_days_is_incomplete(tmp_path, monkeypatch):
+def test_ql0002_no_interim_look_before_stopping(tmp_path, monkeypatch):
+    root = tmp_path / "repo"; root.mkdir()
+    cfg = _approved_repo(root)
+    _synthetic(root, days=20, mode="better")
+    rec, progress = _run_q2(tmp_path, monkeypatch, cfg, now=FREEZE + 21 * 86400)
+    assert rec is None and progress["status"] == "COLLECTING" and progress["qualifying_days"] == 20
+    assert set(progress) == {"status", "qualifying_days", "days_needed", "window_end", "note"}    # no scores at all
+    assert not list((tmp_path / "out").iterdir())                                                   # no record written
+
+
+def test_ql0002_expired_window_is_incomplete_without_scores(tmp_path, monkeypatch):
     root = tmp_path / "repo"; root.mkdir()
     cfg = _approved_repo(root)
     _synthetic(root, days=12, mode="better")
-    rec, _ = _run_q2(tmp_path, monkeypatch, cfg)
+    rec, _ = _run_q2(tmp_path, monkeypatch, cfg, now=FREEZE + 61 * 86400)
     assert rec.verdict == "INCONCLUSIVE" and any(f.startswith("INCOMPLETE") for f in rec.integrity["failures"])
+    assert "primary" not in rec.results and rec.results["collection"]["status"] == "EXPIRED_INCOMPLETE"
 
 
-def test_ql0002_only_first_30_days_and_window_respected(tmp_path, monkeypatch):
+def test_ql0002_exclusions_frozen_at_stopping_date(tmp_path, monkeypatch):
     root = tmp_path / "repo"; root.mkdir()
     cfg = _approved_repo(root)
-    _synthetic(root, days=40, mode="better")
+    _synthetic(root, days=40, mode="better", bad_from_day=30)          # days 31-40: every quote unusable
     rec, _ = _run_q2(tmp_path, monkeypatch, cfg)
-    assert len(rec.results["sample_days"]) == 30 and rec.results["qualifying_days_in_window"] == 40
-    assert rec.results["sample_days"][0] == "2027-01-01"
+    assert rec.verdict == "REPLICATED IN SIMULATION"
+    assert rec.results["primary_exclusions_to_stop"]["excluded_share"] == 0.0
+    assert rec.results["sample_days"][0] == "2027-01-01" and rec.results["sample_days"][-1] == "2027-01-30"
+    assert rec.results["collection"]["stop_ts"] == FREEZE + 30 * 86400
 
 
-def test_ql0002_refuses_unconfirmed_or_edited_prereg(tmp_path, monkeypatch):
+def test_ql0002_refuses_unconfirmed_edited_late_or_unpinned_prereg(tmp_path, monkeypatch):
     import ql0002_confirmatory as q2
-    root = tmp_path / "a"; root.mkdir()
-    cfg = _approved_repo(root, trailer=False)                        # no owner trailer
-    with pytest.raises(q2.NotApproved):
-        q2.run(out_dir=str(tmp_path), config=cfg)
-    root2 = tmp_path / "b"; root2.mkdir()
-    cfg2 = _approved_repo(root2)
-    with open(root2 / cfg2["prereg"], "a") as f:                      # edited after approval
+    _pinned_versions(monkeypatch)
+    cases = [dict(trailer=False), dict(approve_ts=FREEZE + 3600), dict(tamper_code=True)]
+    for i, kw in enumerate(cases):
+        root = tmp_path / f"r{i}"; root.mkdir()
+        with pytest.raises(q2.NotApproved):
+            q2.run(out_dir=str(tmp_path), config=_approved_repo(root, **kw))
+    root = tmp_path / "edited"; root.mkdir()
+    cfg = _approved_repo(root)
+    with open(root / cfg["prereg"], "a") as f:
         f.write("tweak\n")
     with pytest.raises(q2.NotApproved):
-        q2.run(out_dir=str(tmp_path), config=cfg2)
-    root3 = tmp_path / "c"; root3.mkdir()
-    cfg3 = _approved_repo(root3, approve_ts=FREEZE + 3600)            # approved after the data started
+        q2.run(out_dir=str(tmp_path), config=cfg)
+    root = tmp_path / "deps"; root.mkdir()
+    cfg = _approved_repo(root)
+    _pinned_versions(monkeypatch, {"numpy": "9.9.9"})                  # installed numpy differs from the pin
     with pytest.raises(q2.NotApproved):
-        q2.run(out_dir=str(tmp_path), config=cfg3)
+        q2.run(out_dir=str(tmp_path), config=cfg)
+
+
+def test_official_records_require_the_launcher():
+    import ql0002_confirmatory  # noqa: F401
+    with pytest.raises(sb.LauncherRequired):
+        q1.run()                                                     # default out_dir = lab/quant/experiments
+    assert not sb.launched()
 
 
 def test_save_refuses_a_verdict_the_evidence_does_not_allow(tmp_path):

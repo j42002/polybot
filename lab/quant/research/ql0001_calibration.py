@@ -135,8 +135,10 @@ def propose(res):
 
 
 def run(out_dir=None, save=True):
-    from security.sandbox import sandbox, LAB_OUT
+    from security.sandbox import sandbox, LAB_OUT, require_launcher
     out_dir = out_dir or LAB_OUT
+    if save:
+        require_launcher(out_dir)
     commit = registry.code_commit()                       # read before the sandbox (it blocks subprocess)
     with sandbox(out_dir):
         try:
