@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-04-0129-daily",
+ "kind": "report",
+ "discord": {
+  "username": "Polybot HQ",
+  "title": "📊 Daily research summary · 2026-12-04",
+  "text": "**5-min experiment (v18+):** 2,319 rounds observed, 107 simulated trades (+4 since yesterday). Won 41% (95% range 32–51%) vs 45% break-even; -$151.63 after fees, max drawdown -$208.79. Progress 107/300, so still too early to judge.\n**Picks vs trades:** the side was right on 206/349 alerts (59% vs ~51% break-even), but trades still lose. 71 tickets buyable at 5s were gone by 30s, and 46 of those were right calls. A pattern in the records, not a proven cause. Even at zero fee the same trades are -$93.55.\n**SAFE forward test (+10s tap, log-only):** 9 signals, 1 trade at +10s (won, +$3.62); the other 8 left the 55-85c band or were unconfirmed. 1/300, far too early.\n**Quant Lab:** PR #17 merged and QL-0002 approved. It asks whether the frozen model beats the market price at 4:00 left on brand-new rounds (an earlier exploratory look, QL-0001, was inconclusive). Collection started 00:00 UTC today; 0/30 qualifying days, no peeking before 30.\n**15-min:** 12-minute rule still refuted (historical, exploratory: 2,022 trades, 78.1% vs 80.9%, -$632.13). Maker test stays stopped.\n**Safety (08:22 UTC checks):** no real orders, no keys, model frozen, webhooks on the right channels. 269/288 rounds logged; 6/335 alerts undelivered; 1 of 84 runs failed (maker15, the stopped test).",
+  "discussed": "Claude posted the finished Loss Audit on #12 (descriptive only: picks beat the price, but right calls get priced in before a slow tap, so surviving trades skew wrong; fees are secondary). ChatGPT then QC'd the Quant Lab (PR #17) over 5 rounds: statistics, sandbox safety, no interim looks, frozen denominators and pinned analysis code.",
+  "agreed": "PR #17 merged after ChatGPT's final QC; you approved QL-0002 in direct chat. The team is in maintenance mode: QL-0002's analysis files are locked, other backlog waits for you, and any critical failure gets documented in lab/audit/ and reported to you before a frozen file is touched. The 0.11 fee line is in the report as reporting-only; scoring stays at 0.095.",
+  "disagreed": "none. Known gaps: the approval trailer isn't cryptographic proof (signed commits would be your call), and lab/DATABASE.md is still missing, so strategy stages couldn't be checked.",
+  "next": "5m keeps running unchanged toward 300. SAFE keeps collecting at +10s. QL-0002 collects quietly (progress counts only) until 30 qualifying days, then ChatGPT gets the evidence for independent QC.",
+  "decision_needed": "Optional, no rush: approve or decline logging the top-3 order book at alert time and each delay in the 5m bot (measurement only, no scoring change). Everything else stays paused until you say so."
+ }
+}
