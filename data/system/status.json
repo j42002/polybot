@@ -15,7 +15,7 @@
    "Titan": "\ud83d\udfe2",
    "Velocity": "\ud83d\udfe2"
   },
-  "generated": "2026-12-03 08:22 UTC",
+  "generated": "2026-12-04 01:57 UTC",
   "green": 13,
   "total": 13
  },
@@ -62,16 +62,16 @@
   "five_min": {
    "breakeven": 45,
    "ci95_per_trade": [
-    -3.65,
-    0.77
+    -3.61,
+    0.78
    ],
-   "expired_alerts": 225,
+   "expired_alerts": 243,
    "fee_judged": 0.095,
-   "max_drawdown": -207.79,
-   "pnl_after_fees": -150.13,
+   "max_drawdown": -208.79,
+   "pnl_after_fees": -151.63,
    "research_target": 300,
    "screening_target": 100,
-   "trades": 104,
+   "trades": 107,
    "verdict_rule": "nothing judged before 300 settled simulated trades; 100 is a screening look",
    "version_rule": "v18+ frozen (agent.py MODEL_FROZEN)",
    "win_rate": 41
@@ -117,16 +117,16 @@
   "observed_5m": [
    "0.11"
   ],
-  "snapshot_utc": "2026-12-03T08:22:41Z"
+  "snapshot_utc": "2026-12-04T01:57:41Z"
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 2.21,
+   "latest_age_h": 0.46,
    "limit_h": 8,
    "state": "OK"
   },
   "SAFE signals": {
-   "latest_age_h": 0.84,
+   "latest_age_h": 0.43,
    "limit_h": 8,
    "state": "OK"
   }
@@ -136,7 +136,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-12-03T08:22:41Z",
+ "generated_utc": "2026-12-04T01:57:41Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": null,
@@ -146,7 +146,7 @@
    "question": "Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?"
   }
  ],
- "repo_sha": "b608c62f1cd3399494bb0baeb732ee528d8052a6",
+ "repo_sha": "51c2b474bf4aaa773bfd1aedbdb2a929ec8327ac",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",

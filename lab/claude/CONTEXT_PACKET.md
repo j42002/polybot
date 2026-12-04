@@ -1,9 +1,9 @@
-# Claude context packet (generated 2026-12-03T08:22:41Z, SHA b608c62)
+# Claude context packet (generated 2026-12-04T01:57:41Z, SHA 51c2b47)
 
 Read this, `PROJECT_INSTRUCTIONS.md` and `lab/claude/BACKLOG.json`. Do not re-read the repo to learn state.
 
 - Mode: PAPER_ONLY · live execution DISABLED · budget $0
-- 5m (frozen v18+): 104/100 screening, 104/300 research · -150.13 after fees · win 41% vs break-even 45%
+- 5m (frozen v18+): 107/100 screening, 107/300 research · -151.63 after fees · win 41% vs break-even 45%
 - Maker15 (STOPPED 2026-12-02, archived): 149 fills · first-100 verdict FAILED · all fills -99.61
 - SAFE forward test (safe5-v1): COLLECTING · 1/300 trades
 - Strategy #1: PAUSED_BY_OWNER (trend definition PENDING_OWNER_APPROVAL)
