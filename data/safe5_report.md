@@ -1,12 +1,12 @@
 # SAFE forward test (safe5)
 
-Updated 2026-12-05 16:46 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
+Updated 2026-12-05 17:43 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
 
 **Verdict: NOT JUDGED (need 300 trades).** Screening look 12/100 (no verdict) · research target 12/300. The verdict uses only the first 300 trades in time order.
 
-- Signals seen: 39 · settled: 39 · **trades at +10s: 12** · no trade (moved out of the 55-85c band or unconfirmed): 27
+- Signals seen: 41 · settled: 41 · **trades at +10s: 12** · no trade (moved out of the 55-85c band or unconfirmed): 29
 - Win rate **83.3%** vs break-even 74.3% (price paid + fee)
-- **P&L after fees +15.25** at $10 a trade · per settled signal +0.39 (no-trades count as $0)
+- **P&L after fees +15.25** at $10 a trade · per settled signal +0.37 (no-trades count as $0)
 - 95% range per trade, clustered by 4-hour block (7 blocks, used for the verdict): -1.31 to +3.85 · simple (diagnostic): -1.87 to +4.41
 - Max drawdown -20.58 · fee 0.11 sensitivity (not judged): +14.75
 
@@ -14,16 +14,16 @@ Updated 2026-12-05 16:46 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in 
 
 | Simulated tap | Still buyable | Settled trades | P&L ($10 each) | Unconfirmed |
 |---|---|---|---|---|
-| +5s | 17/39 | 17 | +46.92 | 3 |
-| +10s (primary) | 12/39 | 12 | +15.25 | 4 |
-| +20s | 10/39 | 10 | +0.91 | 4 |
-| +30s | 9/39 | 9 | -4.14 | 5 |
+| +5s | 17/41 | 17 | +46.92 | 4 |
+| +10s (primary) | 12/41 | 12 | +15.25 | 5 |
+| +20s | 10/41 | 10 | +0.91 | 5 |
+| +30s | 9/41 | 9 | -4.14 | 7 |
 - 3:00 left: 8 trades, win 88%, P&L +14.36
 - 2:00 left: 4 trades, win 75%, P&L +0.89
 
 ## Data health
 
-- Stale signals rejected (seen >10s after logging): 0 · signal lag median 0.78s, max 1.4s
+- Stale signals rejected (seen >10s after logging): 0 · signal lag median 0.76s, max 1.4s
 - Market lookup failed: 1 · duplicate markets: 0
 - Model edge at the +10s entry price (diagnostic only; the 4c edge rule applies at the signal): median +0.052, below 0 on 4/12
 - Quote availability is not proof that $10 could be filled: ask size is logged, its units are not verified.
