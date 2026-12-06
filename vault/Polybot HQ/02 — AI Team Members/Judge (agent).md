@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-05 08:57 UTC
+updated: 2026-12-06 08:46 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Judge
@@ -14,11 +14,11 @@ tags: [agents, agents/implemented]
 P&L -99.61 · **per posted order -0.44** (95% by 4-hour blocks: -1.15 to +0.27, 36 blocks)
 Win of fills 103/149 = 69.1% (95% 61%-76%) vs break-even 72.6% · contract-weighted 58.3% vs 62.6%
 Profit Validator: SIMULATED. Fills are a trade-through proxy (conservative on volume) but posted limits used stale quotes on some orders; queue position unknown. Not executable-verified.
-**5-minute**: 117 simulated trades from 403 alerts · screening 117/100 · research 117/300
-P&L -157.26 · per alert -0.390 · win 49/117 (33%-51%) vs break-even 45%
+**5-minute**: 122 simulated trades from 445 alerts · screening 122/100 · research 122/300
+P&L -163.64 · per alert -0.368 · win 51/122 (33%-51%) vs break-even 45%
 Profit Validator: SIMULATED quote availability at 30s; ask size units unverified. Not executable-verified.
-Confidence Auditor (model estimate vs outcome, 1 check per round): 50-60%: won 577/1026 (53%-59%) · 60-70%: won 565/840 (64%-70%) · 70-80%: won 380/478 (76%-83%) · 80-90%: won 287/319 (86%-93%)
-Brier: model 0.2029 vs market 0.2093 on 2431 rounds (lower = sharper; sharper is not profit)
+Confidence Auditor (model estimate vs outcome, 1 check per round): 50-60%: won 653/1150 (54%-60%) · 60-70%: won 619/918 (64%-70%) · 70-80%: won 415/520 (76%-83%) · 80-90%: won 305/337 (87%-93%)
+Brier: model 0.2028 vs market 0.2091 on 2674 rounds (lower = sharper; sharper is not profit)
 
 ## Links
 - [[Specialist Agents]] · [[System Blueprint]] · [[Brain Overview]]
