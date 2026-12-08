@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-07 09:44 UTC
+updated: 2026-12-08 11:49 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Overwatch
@@ -11,9 +11,9 @@ tags: [agents, agents/implemented]
 
 ## Latest findings
 No health flags.
-Workflows active in the last 24h: 5 · runs 43 · failed 0
-5m tickets data: last update 0.2 h ago (limit 6 h)
-vault: last update 0.8 h ago (limit 6 h)
+Workflows active in the last 24h: 5 · runs 39 · failed 0
+5m tickets data: last update 0.7 h ago (limit 6 h)
+vault: last update 0.5 h ago (limit 6 h)
 Relay: 17 requests tracked, 0 cards waiting for Discord
 
 ## Links
