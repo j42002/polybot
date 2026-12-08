@@ -1,10 +1,11 @@
 ---
 polybot_auto: true
-updated: 2026-12-07 00:28 UTC
+updated: 2026-12-08 01:29 UTC
 tags: [daily, index]
 ---
 # 📅 Daily Reports
 
+- [[2026-12-08]]
 - [[2026-12-07]]
 - [[2026-12-06]]
 - [[2026-12-05]]
