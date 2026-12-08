@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-08-0129-daily",
+ "kind": "report",
+ "discord": {
+  "username": "Polybot HQ",
+  "title": "📊 Daily research summary · 2026-12-08",
+  "text": "**5-min experiment (v18+):** 3,371 rounds observed, 130 simulated trades (+7 since yesterday). Won 42% vs 45% break-even; -$177.29 after fees (-$2.99 today), max drawdown -$236.98. Progress 130/300, so still too early to judge.\n**Picks vs trades:** the side was right on 305/504 alerts (61% vs ~51% break-even), but trades still lose. 99 tickets buyable at 5s were gone by 30s, and 70 of those were right calls. Even at zero fee the same trades are -$107.00.\n**SAFE forward test (+10s tap, log-only):** 60 signals, 19 trades (+6 since yesterday). Won 84.2% vs 75.7% break-even, +$22.74 after fees, but the 95% range per trade (-$0.89 to +$3.29) still includes losing. At a +30s tap the same signals are -$3.77. 19/300, far too early.\n**Quant Lab (QL-0002):** collecting quietly since Dec 4; no results before 30 qualifying days by design.\n**15-min:** 12-minute rule still refuted (historical, exploratory: 2,022 trades, 78.1% vs 80.9%, -$632.13).\n**Safety (Dec 7 09:44 UTC checks):** no real orders, no keys, model frozen, webhooks on the right channels. 270/288 rounds logged; 7/489 alerts undelivered; 43 runs, 0 failed. Note: no daily summary went out Dec 5–7.",
+  "discussed": "Nothing new in the last 24h: no GitHub comments and no new team-board entries. Both experiments ran unattended.",
+  "agreed": "Standing plan holds: maintenance mode, 5m and SAFE keep collecting unchanged, QL-0002 files stay locked, and any critical failure gets documented in lab/audit/ and reported to you before a frozen file is touched.",
+  "disagreed": "none. Known gap: lab/DATABASE.md is still missing, so strategy stages couldn't be checked.",
+  "next": "5m keeps running toward 300. SAFE keeps collecting at +10s toward its 100-trade screening look. QL-0002 collects until 30 qualifying days, then ChatGPT gets the evidence for independent QC.",
+  "decision_needed": "Optional, still open: approve or decline logging the top-3 order book at alert time and each delay in the 5m bot (measurement only, no scoring change)."
+ }
+}
