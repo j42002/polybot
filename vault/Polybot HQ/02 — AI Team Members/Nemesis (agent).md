@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-08 11:49 UTC
+updated: 2026-12-09 12:39 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Nemesis
@@ -15,7 +15,7 @@ tags: [agents, agents/implemented]
 - Adverse selection: fill rate 57% when right vs 100% when wrong. Unfilled 'wins' are not earnings.
 - Price risk: 54 fills at 85c+ earn about +0.88 each when right; one loss costs up to -10.00. A high win rate on expensive contracts can still lose.
 - Independence: 228 orders over 7 calendar day(s). Few independent periods: one regime can explain it all.
-- 5m survivorship: picks right on 60% of all alerts but 42% of the ones still buyable at 30s.
+- 5m survivorship: picks right on 61% of all alerts but 42% of the ones still buyable at 30s.
 
 **Every loss (Loss Intelligence)**
 | Test | Market | Entry | P&L | Time | Context | Context | Fill |
@@ -147,6 +147,10 @@ tags: [agents, agents/implemented]
 | 5m | 2-08-0710z | Up at 0.31 | -10.66 | 02h ET | alert 0.44 cap 0.49 | 207.9s left | - |
 | 5m | 2-08-1035z | Down at 0.36 | -10.61 | 05h ET | alert 0.47 cap 0.52 | 237.4s left | - |
 | 5m | 2-08-1050z | Down at 0.28 | -10.68 | 05h ET | alert 0.37 cap 0.42 | 237.7s left | - |
+| 5m | 2-08-1540z | Up at 0.39 | -10.58 | 10h ET | alert 0.38 cap 0.43 | 237.1s left | - |
+| 5m | 2-08-1840z | Down at 0.41 | -10.56 | 13h ET | alert 0.36 cap 0.44 | 237.8s left | - |
+| 5m | 2-09-0050z | Up at 0.4 | -10.57 | 19h ET | alert 0.4 cap 0.5 | 206.7s left | - |
+| 5m | 2-09-0210z | Up at 0.44 | -10.53 | 21h ET | alert 0.39 cap 0.47 | 236.5s left | - |
 
 ## Links
 - [[Specialist Agents]] · [[System Blueprint]] · [[Brain Overview]]
