@@ -1,10 +1,10 @@
 # SAFE forward test (safe5)
 
-Updated 2026-12-08 23:29 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
+Updated 2026-12-09 00:26 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
 
 **Verdict: NOT JUDGED (need 300 trades).** Screening look 21/100 (no verdict) · research target 21/300. The verdict uses only the first 300 trades in time order.
 
-- Signals seen: 70 · settled: 70 · **trades at +10s: 21** · no trade (moved out of the 55-85c band or unconfirmed): 49
+- Signals seen: 71 · settled: 71 · **trades at +10s: 21** · no trade (moved out of the 55-85c band or unconfirmed): 50
 - Win rate **85.7%** vs break-even 76.2% (price paid + fee)
 - **P&L after fees +27.37** at $10 a trade · per settled signal +0.39 (no-trades count as $0)
 - 95% range per trade, clustered by 4-hour block (14 blocks, used for the verdict): -0.58 to +3.19 · simple (diagnostic): -0.83 to +3.43
@@ -14,16 +14,16 @@ Updated 2026-12-08 23:29 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in 
 
 | Simulated tap | Still buyable | Settled trades | P&L ($10 each) | Unconfirmed |
 |---|---|---|---|---|
-| +5s | 32/70 | 32 | +83.65 | 4 |
-| +10s (primary) | 21/70 | 21 | +27.37 | 5 |
-| +20s | 17/70 | 17 | +5.28 | 5 |
-| +30s | 15/70 | 15 | -3.77 | 8 |
+| +5s | 32/71 | 32 | +83.65 | 4 |
+| +10s (primary) | 21/71 | 21 | +27.37 | 5 |
+| +20s | 17/71 | 17 | +5.28 | 5 |
+| +30s | 15/71 | 15 | -3.77 | 8 |
 - 3:00 left: 14 trades, win 86%, P&L +17.85
 - 2:00 left: 7 trades, win 86%, P&L +9.52
 
 ## Data health
 
-- Stale signals rejected (seen >10s after logging): 0 · signal lag median 0.75s, max 1.4s
+- Stale signals rejected (seen >10s after logging): 0 · signal lag median 0.74s, max 1.4s
 - Market lookup failed: 1 · duplicate markets: 0
 - Model edge at the +10s entry price (diagnostic only; the 4c edge rule applies at the signal): median +0.046, below 0 on 8/21
 - Quote availability is not proof that $10 could be filled: ask size is logged, its units are not verified.
