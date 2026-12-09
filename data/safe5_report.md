@@ -1,10 +1,10 @@
 # SAFE forward test (safe5)
 
-Updated 2026-12-09 14:40 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
+Updated 2026-12-09 15:37 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
 
 **Verdict: NOT JUDGED (need 300 trades).** Screening look 23/100 (no verdict) · research target 23/300. The verdict uses only the first 300 trades in time order.
 
-- Signals seen: 81 · settled: 81 · **trades at +10s: 23** · no trade (moved out of the 55-85c band or unconfirmed): 58
+- Signals seen: 82 · settled: 82 · **trades at +10s: 23** · no trade (moved out of the 55-85c band or unconfirmed): 59
 - Win rate **87.0%** vs break-even 75.5% (price paid + fee)
 - **P&L after fees +37.47** at $10 a trade · per settled signal +0.46 (no-trades count as $0)
 - 95% range per trade, clustered by 4-hour block (16 blocks, used for the verdict): -0.14 to +3.40 · simple (diagnostic): -0.37 to +3.62
@@ -14,16 +14,16 @@ Updated 2026-12-09 14:40 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in 
 
 | Simulated tap | Still buyable | Settled trades | P&L ($10 each) | Unconfirmed |
 |---|---|---|---|---|
-| +5s | 36/81 | 36 | +99.19 | 4 |
-| +10s (primary) | 23/81 | 23 | +37.47 | 5 |
-| +20s | 19/81 | 19 | +9.34 | 5 |
-| +30s | 17/81 | 17 | +0.29 | 8 |
+| +5s | 36/82 | 36 | +99.19 | 4 |
+| +10s (primary) | 23/82 | 23 | +37.47 | 5 |
+| +20s | 19/82 | 19 | +9.34 | 5 |
+| +30s | 17/82 | 17 | +0.29 | 8 |
 - 3:00 left: 15 trades, win 87%, P&L +21.66
 - 2:00 left: 8 trades, win 88%, P&L +15.81
 
 ## Data health
 
-- Stale signals rejected (seen >10s after logging): 0 · signal lag median 0.75s, max 1.43s
+- Stale signals rejected (seen >10s after logging): 0 · signal lag median 0.76s, max 1.43s
 - Market lookup failed: 1 · duplicate markets: 0
 - Model edge at the +10s entry price (diagnostic only; the 4c edge rule applies at the signal): median +0.052, below 0 on 8/23
 - Quote availability is not proof that $10 could be filled: ask size is logged, its units are not verified.
