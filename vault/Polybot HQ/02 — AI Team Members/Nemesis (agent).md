@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-09 12:39 UTC
+updated: 2026-12-10 15:18 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Nemesis
@@ -151,6 +151,11 @@ tags: [agents, agents/implemented]
 | 5m | 2-08-1840z | Down at 0.41 | -10.56 | 13h ET | alert 0.36 cap 0.44 | 237.8s left | - |
 | 5m | 2-09-0050z | Up at 0.4 | -10.57 | 19h ET | alert 0.4 cap 0.5 | 206.7s left | - |
 | 5m | 2-09-0210z | Up at 0.44 | -10.53 | 21h ET | alert 0.39 cap 0.47 | 236.5s left | - |
+| 5m | 2-09-1720z | Up at 0.47 | -10.50 | 12h ET | alert 0.39 cap 0.5 | 238.1s left | - |
+| 5m | 2-09-1815z | Up at 0.19 | -10.77 | 13h ET | alert 0.36 cap 0.41 | 237.8s left | - |
+| 5m | 2-09-2145z | Up at 0.25 | -10.71 | 16h ET | alert 0.35 cap 0.4 | 206.4s left | - |
+| 5m | 2-10-0115z | Up at 0.34 | -10.63 | 20h ET | alert 0.35 cap 0.39 | 236.9s left | - |
+| 5m | 2-10-0215z | Down at 0.59 | -10.39 | 21h ET | alert 0.53 cap 0.6 | 237.3s left | - |
 
 ## Links
 - [[Specialist Agents]] · [[System Blueprint]] · [[Brain Overview]]

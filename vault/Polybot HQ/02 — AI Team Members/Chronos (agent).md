@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-09 12:39 UTC
+updated: 2026-12-10 15:18 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Chronos
@@ -10,8 +10,8 @@ tags: [agents, agents/implemented]
 
 ## Latest findings
 Maker windows logged 589 of ~589 in its span · coverage gaps over 22 min: 0
-5m settled rounds recorded 3842 · gaps over 7.5 min: 174 (longest 1.2 h)
-5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 447}
+5m settled rounds recorded 4119 · gaps over 7.5 min: 193 (longest 2.1 h)
+5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 500}
 Provenance: 5m prices = Polymarket US gateway (/bbo, /book fallback) · 5m winners = Polymarket US settlementPx · BTC = Coinbase · maker quotes = Kalshi /markets list · maker fills = Kalshi public trades · 15m history = Kalshi candles (Phase 1).
 
 ## Links
