@@ -1,0 +1,14 @@
+{
+ "id": "2026-12-10-0129-daily",
+ "kind": "report",
+ "discord": {
+  "username": "Polybot HQ",
+  "title": "📊 Daily research summary · 2026-12-10",
+  "text": "**5-min experiment (v18+):** 3,914 rounds observed, 152 simulated trades (143 yesterday). Won 42% vs 45% break-even; -$168.43 after fees (was -$185.38), max drawdown -$244.04. Progress 152/300, so still too early to judge.\n**Picks vs trades:** the side was right on 355/582 alerts (61%), but trades still lose. Zero fee would still be -$85.66. 114 tickets buyable at 5s were gone by 30s, and 80 of those were right calls.\n**SAFE forward test (+10s tap, log-only):** 88 signals, 25 trades (22 yesterday). Won 84.0% vs 76.0% break-even, +$29.30 after fees, but the 95% range per trade (-$0.68 to +$3.02) still includes losing. At +30s the same signals are -$4.62. 25/300, far too early.\n**15-min:** 12-minute rule still negative (historical, exploratory: 2,022 trades, 78.1% vs 80.9%, -$632.13). **Quant Lab (QL-0002)** keeps collecting; no results by design yet.\n**Safety (Dec 9 12:38 UTC checks):** no real orders, no keys, model frozen, webhooks on the right channels. 264/288 rounds logged; 8 alerts undelivered; 41 runs, 0 failed.",
+  "discussed": "Nothing new in the last 24h: no GitHub comments and no new team-board entries. All experiments ran unattended.",
+  "agreed": "Standing plan holds: maintenance mode, 5m and SAFE keep collecting unchanged, QL-0002 files stay locked, and nothing frozen gets touched without your approval.",
+  "disagreed": "none. Known gap: lab/DATABASE.md is still missing, so strategy stages couldn't be checked.",
+  "next": "5m keeps running toward 300 (152 now). SAFE keeps collecting at +10s toward its 100-trade screening look (25 now). QL-0002 collects until its 30 qualifying days, then ChatGPT gets the evidence for independent QC.",
+  "decision_needed": "Optional, still open: approve or decline logging the top-3 order book at alert time and each delay in the 5m bot (measurement only, no scoring change)."
+ }
+}
