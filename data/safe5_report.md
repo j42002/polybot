@@ -1,6 +1,6 @@
 # SAFE forward test (safe5)
 
-Updated 2026-12-10 07:44 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
+Updated 2026-12-10 08:41 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
 
 **Verdict: NOT JUDGED (need 300 trades).** Screening look 25/100 (no verdict) · research target 25/300. The verdict uses only the first 300 trades in time order.
 
