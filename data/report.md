@@ -1,6 +1,6 @@
 # polybot report
 
-Updated 2026-12-11 01:46 UTC | 20691 checkpoints logged | 19832 graded | 4210 windows settled
+Updated 2026-12-11 02:43 UTC | 20742 checkpoints logged | 19877 graded | 4220 windows settled
 
 PAPER ONLY. Two sizes, never mixed: the research report and tickets risk **$10 per trade** (shares = $10 / price); the detail tables below show P&L per $1 share and a Total at **10 shares per bet**. Breakeven = win rate needed after the fee (price + fee).
 
@@ -8,15 +8,15 @@ PAPER ONLY. Two sizes, never mixed: the research report and tickets risk **$10 p
 
 Strategy and model are frozen during this experiment. Older versions had known measurement bugs and are excluded.
 
-**Data:** 4162 settled rounds observed · 631 alerts (623 delivered) · **159 simulated trades**. Rounds observed are not trades.
+**Data:** 4172 settled rounds observed · 631 alerts (623 delivered) · **159 simulated trades**. Rounds observed are not trades.
 
-1. **Settlement disagreement:** 96/3976 valid rounds (2.4%) where Coinbase points at the wrong winner · missing 363
-2. **Model vs market accuracy (Brier, lower is better):** model 0.1539 vs market 0.1578 on 4162 rounds -> model sharper
+1. **Settlement disagreement:** 96/3985 valid rounds (2.4%) where Coinbase points at the wrong winner · missing 365
+2. **Model vs market accuracy (Brier, lower is better):** model 0.1537 vs market 0.1577 on 4172 rounds -> model sharper
 3. **Simulated profit after fees:** -179.62 on 159 trades of $10 · win rate 42% vs break-even 45%, 95% range per trade -2.95 to +0.69
    - *Fee sensitivity (reporting only; the score above uses the frozen 0.095):* same 159 trades at the live 0.11 coefficient -193.29 · zero fee -93.23. 0.11 was first read live on 2026-11-28; the coefficient in force on earlier trade dates is unknown.
 4. **Quote available at simulated tap (size not verified):** 5s 278/623 · 10s 257/623 · 20s 220/623 · 30s 159/623
 5. **Max drawdown:** -244.04
-6. **Loop health and missing data:** 395 runs, stalls over 5s 35/651654 loops, longest BTC price gap 21.8s · checks with no market quote 745/20419 (book fallback used 7726) · bad close samples 84 · undelivered alerts 8 · unconfirmed price checks 0
+6. **Loop health and missing data:** 396 runs, stalls over 5s 35/653304 loops, longest BTC price gap 21.8s · checks with no market quote 754/20470 (book fallback used 7735) · bad close samples 84 · undelivered alerts 8 · unconfirmed price checks 0
 7. **Gemini:** not enabled or no opinions yet
 
 **Thresholds (reported separately, never merged):** screening milestone 159/100 (set by Jacob 2026-11-26: a first look, not proof) · research target 159/300 (pre-registered: nothing is judged before 300 separate settled rounds with simulated trades).
@@ -31,79 +31,79 @@ Strategy and model are frozen during this experiment. Older versions had known m
 
 # Detail and history (ALL versions, mixed models; for context, not evidence)
 
-## 4:00 left (3781 windows)
+## 4:00 left (3789 windows)
 
 | Strategy | Bets | Hit | Breakeven | Per bet | 95% CI | Total | Verdict |
 |---|---|---|---|---|---|---|---|
-| Momentum (bet the last-60s direction) | 3743 | 66.1% | 65.4% | +0.007 | -0.008 to +0.022 | $+267.20 | NO EDGE |
-| Lean (bet the side BTC is on now) | 3746 | 68.0% | 67.6% | +0.004 | -0.011 to +0.018 | $+131.40 | NO EDGE |
-| Edge (model beats the ask by 3c+) | 1905 | 45.1% | 38.1% | +0.069 | +0.049 to +0.089 | $+1323.22 | PASSES |
+| Momentum (bet the last-60s direction) | 3751 | 66.2% | 65.4% | +0.008 | -0.007 to +0.022 | $+287.45 | NO EDGE |
+| Lean (bet the side BTC is on now) | 3754 | 68.1% | 67.7% | +0.004 | -0.011 to +0.019 | $+151.65 | NO EDGE |
+| Edge (model beats the ask by 3c+) | 1911 | 45.1% | 38.1% | +0.069 | +0.049 to +0.089 | $+1321.98 | PASSES |
 | JJ (60-90s in, 35-70c ask, model +4c) | 758 | 63.5% | 50.6% | +0.129 | +0.095 to +0.162 | $+976.22 | PASSES |
 | SAFE (model 75%+, 55-85c ask, +4c, 3:00/2:00 left) | 0 | - | - | - | - | - | no bets |
 
-Brier (lower is better): model 0.2042 vs market 0.2112 -> **model is sharper**
+Brier (lower is better): model 0.2040 vs market 0.2110 -> **model is sharper**
 
-## 3:30 left (4001 windows)
+## 3:30 left (4010 windows)
 
 | Strategy | Bets | Hit | Breakeven | Per bet | 95% CI | Total | Verdict |
 |---|---|---|---|---|---|---|---|
-| Momentum (bet the last-60s direction) | 3952 | 66.5% | 64.3% | +0.022 | +0.009 to +0.035 | $+872.92 | PASSES |
-| Lean (bet the side BTC is on now) | 3958 | 72.9% | 71.7% | +0.012 | -0.001 to +0.026 | $+479.85 | NO EDGE |
-| Edge (model beats the ask by 3c+) | 2296 | 38.0% | 32.9% | +0.051 | +0.033 to +0.068 | $+1159.72 | PASSES |
-| JJ (60-90s in, 35-70c ask, model +4c) | 448 | 63.2% | 51.4% | +0.118 | +0.075 to +0.161 | $+528.12 | PASSES |
+| Momentum (bet the last-60s direction) | 3961 | 66.5% | 64.3% | +0.022 | +0.008 to +0.035 | $+865.97 | PASSES |
+| Lean (bet the side BTC is on now) | 3967 | 73.0% | 71.8% | +0.012 | -0.001 to +0.026 | $+486.22 | NO EDGE |
+| Edge (model beats the ask by 3c+) | 2304 | 37.9% | 32.9% | +0.050 | +0.033 to +0.068 | $+1161.65 | PASSES |
+| JJ (60-90s in, 35-70c ask, model +4c) | 449 | 63.3% | 51.4% | +0.118 | +0.075 to +0.162 | $+531.89 | PASSES |
 | SAFE (model 75%+, 55-85c ask, +4c, 3:00/2:00 left) | 0 | - | - | - | - | - | no bets |
 
-Brier (lower is better): model 0.1827 vs market 0.1871 -> **model is sharper**
+Brier (lower is better): model 0.1825 vs market 0.1870 -> **model is sharper**
 
-## 3:00 left (4026 windows)
+## 3:00 left (4035 windows)
 
 | Strategy | Bets | Hit | Breakeven | Per bet | 95% CI | Total | Verdict |
 |---|---|---|---|---|---|---|---|
-| Momentum (bet the last-60s direction) | 3958 | 67.1% | 63.6% | +0.034 | +0.022 to +0.047 | $+1359.83 | PASSES |
-| Lean (bet the side BTC is on now) | 3962 | 76.3% | 75.3% | +0.009 | -0.003 to +0.022 | $+367.24 | NO EDGE |
-| Edge (model beats the ask by 3c+) | 2552 | 32.0% | 28.1% | +0.038 | +0.023 to +0.053 | $+976.58 | PASSES |
+| Momentum (bet the last-60s direction) | 3967 | 67.1% | 63.6% | +0.035 | +0.022 to +0.047 | $+1375.12 | PASSES |
+| Lean (bet the side BTC is on now) | 3971 | 76.3% | 75.4% | +0.009 | -0.003 to +0.022 | $+369.34 | NO EDGE |
+| Edge (model beats the ask by 3c+) | 2558 | 31.9% | 28.1% | +0.038 | +0.023 to +0.053 | $+978.07 | PASSES |
 | JJ (60-90s in, 35-70c ask, model +4c) | 0 | - | - | - | - | - | no bets |
 | SAFE (model 75%+, 55-85c ask, +4c, 3:00/2:00 left) | 154 | 87.7% | 72.4% | +0.153 | +0.100 to +0.206 | $+235.63 | INCONCLUSIVE (need 300+) |
 
-Brier (lower is better): model 0.1638 vs market 0.1665 -> **model is sharper**
+Brier (lower is better): model 0.1636 vs market 0.1664 -> **model is sharper**
 
-## 2:00 left (4038 windows)
+## 2:00 left (4047 windows)
 
 | Strategy | Bets | Hit | Breakeven | Per bet | 95% CI | Total | Verdict |
 |---|---|---|---|---|---|---|---|
-| Momentum (bet the last-60s direction) | 3733 | 61.6% | 59.4% | +0.022 | +0.010 to +0.033 | $+810.45 | PASSES |
-| Lean (bet the side BTC is on now) | 3665 | 82.5% | 80.3% | +0.022 | +0.010 to +0.033 | $+794.69 | PASSES |
-| Edge (model beats the ask by 3c+) | 3039 | 20.4% | 19.1% | +0.013 | +0.002 to +0.025 | $+403.90 | PASSES |
+| Momentum (bet the last-60s direction) | 3740 | 61.6% | 59.4% | +0.022 | +0.010 to +0.033 | $+817.98 | PASSES |
+| Lean (bet the side BTC is on now) | 3672 | 82.5% | 80.3% | +0.022 | +0.010 to +0.034 | $+803.32 | PASSES |
+| Edge (model beats the ask by 3c+) | 3047 | 20.4% | 19.1% | +0.013 | +0.002 to +0.025 | $+405.06 | PASSES |
 | JJ (60-90s in, 35-70c ask, model +4c) | 0 | - | - | - | - | - | no bets |
 | SAFE (model 75%+, 55-85c ask, +4c, 3:00/2:00 left) | 99 | 89.9% | 73.0% | +0.169 | +0.109 to +0.229 | $+167.71 | INCONCLUSIVE (need 300+) |
 
-Brier (lower is better): model 0.1268 vs market 0.1258 -> **market is sharper**
+Brier (lower is better): model 0.1266 vs market 0.1256 -> **market is sharper**
 
-## 1:00 left (3986 windows)
+## 1:00 left (3996 windows)
 
 | Strategy | Bets | Hit | Breakeven | Per bet | 95% CI | Total | Verdict |
 |---|---|---|---|---|---|---|---|
-| Momentum (bet the last-60s direction) | 2930 | 49.1% | 45.7% | +0.034 | +0.023 to +0.045 | $+996.36 | PASSES |
-| Lean (bet the side BTC is on now) | 2398 | 86.7% | 81.2% | +0.055 | +0.041 to +0.068 | $+1312.21 | PASSES |
-| Edge (model beats the ask by 3c+) | 3512 | 14.6% | 11.7% | +0.029 | +0.021 to +0.037 | $+1020.40 | PASSES |
+| Momentum (bet the last-60s direction) | 2937 | 49.1% | 45.7% | +0.034 | +0.023 to +0.045 | $+998.01 | PASSES |
+| Lean (bet the side BTC is on now) | 2402 | 86.7% | 81.2% | +0.055 | +0.041 to +0.068 | $+1314.70 | PASSES |
+| Edge (model beats the ask by 3c+) | 3521 | 14.6% | 11.7% | +0.029 | +0.021 to +0.037 | $+1018.76 | PASSES |
 | JJ (60-90s in, 35-70c ask, model +4c) | 0 | - | - | - | - | - | no bets |
 | SAFE (model 75%+, 55-85c ask, +4c, 3:00/2:00 left) | 0 | - | - | - | - | - | no bets |
 
-Brier (lower is better): model 0.0803 vs market 0.0879 -> **model is sharper**
+Brier (lower is better): model 0.0802 vs market 0.0877 -> **model is sharper**
 
 ## Price-to-beat proxy (Coinbase vs real Chainlink)
 
-- 60s average: n=4179, bias $-0.01, sd $0.25 (set BASIS_SD near 0)
-- spot at open: n=4178, bias $-3.94, sd $35.78 (set BASIS_SD near 36)
+- 60s average: n=4189, bias $-0.01, sd $0.25 (set BASIS_SD near 0)
+- spot at open: n=4188, bias $-3.94, sd $35.75 (set BASIS_SD near 36)
 
 ## Is the model estimate honest? (calibration)
 
 | Bot said | Checks | Separate markets | Said (avg) | Actually won |
 |---|---|---|---|---|
-| 50%-60% | 4882 | 2477 | 55% | 57% |
-| 60%-70% | 4394 | 2662 | 65% | 71% |
-| 70%-80% | 3550 | 2382 | 75% | 83% |
-| 80%-90% | 6995 | 3137 | 87% | 97% |
+| 50%-60% | 4884 | 2479 | 55% | 57% |
+| 60%-70% | 4405 | 2668 | 65% | 71% |
+| 70%-80% | 3559 | 2387 | 75% | 83% |
+| 80%-90% | 7018 | 3146 | 87% | 97% |
 | 90%-100% | 11 | 9 | 96% | 91% |
 
 These are the live predictions as logged before each round settled, so they are out of sample.
@@ -118,18 +118,18 @@ If 'Actually won' sits well below 'Said', the model is overconfident.
 
 | Model | Separate markets | Checks | Model Brier | Market Brier | Sharper |
 |---|---|---|---|---|---|
-| rw-m1.4-c0.88-b15 | 4162 | 19652 | 0.1539 | 0.1578 | model |
+| rw-m1.4-c0.88-b15 | 4172 | 19697 | 0.1537 | 0.1577 | model |
 - Read only after 100+ separate markets per model. Brier: lower is better.
 
 ## Research dashboard (funnel)
 
-- Markets observed and settled: 4210 (4162 with decision logging, v16+)
-- Markets with a signal: 1328
+- Markets observed and settled: 4220 (4172 with decision logging, v16+)
+- Markets with a signal: 1329
 - Alerts attempted: 631 · delivered: 623 · delivery failed: 8
 - Simulated fills (quote available, size not verified): 159
 - Expired alerts: 464 · unconfirmed price checks: 0
 - Missed opportunities (blocked by a filter; P&L at the signal price is hypothetical):
-  - BELOW_BAR: 522 markets, would have won 357, +486.89 at 10 shares. Negative = the filter saved money.
+  - BELOW_BAR: 523 markets, would have won 358, +490.67 at 10 shares. Negative = the filter saved money.
   - EDGE_CAP: 242 markets, would have won 193, +662.22 at 10 shares. Negative = the filter saved money.
   - SKIP_CHOP: 1 markets, would have won 1, +3.28 at 10 shares. Negative = the filter saved money.
   - SKIP_PRICE_MOVED: 3 markets, would have won 2, -4.54 at 10 shares. Negative = the filter saved money.
@@ -138,13 +138,13 @@ If 'Actually won' sits well below 'Said', the model is overconfident.
 
 ## Settlement check (Coinbase vs the real settlement price, v18+)
 
-- Rounds with a logged close: 4339 · valid comparisons: 3976
-- Missing/untrusted: 84 sampling gaps (>6s hole or <20 samples), 243 not settled yet, 36 without a published settlement price
-- Coinbase minus settlement: bias $-3.01, typical gap $8.01, worst $359.05
-- Coinbase would have named the wrong winner: 96/3976 (2.4%)
+- Rounds with a logged close: 4350 · valid comparisons: 3985
+- Missing/untrusted: 84 sampling gaps (>6s hole or <20 samples), 245 not settled yet, 36 without a published settlement price
+- Coinbase minus settlement: bias $-2.99, typical gap $8.01, worst $359.05
+- Coinbase would have named the wrong winner: 96/3985 (2.4%)
 - Rounds settling within $10 of the target: 411, wrong winner 90 (22%)
 - Rounds settling within $25 of the target: 1013, wrong winner 96 (9%)
-- Rounds settling within $50 of the target: 1807, wrong winner 96 (5%)
+- Rounds settling within $50 of the target: 1808, wrong winner 96 (5%)
 
 ## Honest scoreboard (tickets)
 
@@ -177,7 +177,7 @@ If 'Actually won' sits well below 'Said', the model is overconfident.
 
 ## Loop health (are our timings trustworthy?)
 
-- Runs: 395 · loops: 651654 · loops over 5s: 35 (0.01%)
+- Runs: 396 · loops: 653304 · loops over 5s: 35 (0.01%)
 - Worst single loop: 10.8s · longest gap between BTC prices: 21.8s
 - Most common stall cause: spot
 - A tick or price check during a stall is late; price checks over 3s late never count as a fill.
