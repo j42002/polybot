@@ -38,7 +38,7 @@ Why that is still not evidence:
 ## Scoring and verdict
 - Unit: one settled market with a simulated fill. Settlement per Polymarket US result.
 - Screening look at 100 trades: reported only, **no verdict, no rule changes**.
-- Research target: **300 distinct settled paper trades.** The verdict uses **only the first 300 eligible trades in time order** (by round start). Later trades are reported separately and never change it.
+- Research target: **300 distinct settled paper trades.** The verdict uses **only the first 300 eligible trades in time order** (by round start), and is given only once **all** of those 300 are settled (until then: PENDING SETTLEMENT). Later trades are reported separately and never change it.
 - Primary metric: **P&L after fees** at the +10 s tap.
 - PASS: total P&L > 0 **and** the lower 95% bound of mean P&L per trade > 0, with the bound **clustered by 4-hour block of round start**, because consecutive BTC rounds can be correlated. The simple (independent-trades) bound is reported as a diagnostic only.
 - FAIL: total P&L ≤ 0.
@@ -60,3 +60,4 @@ About 22 SAFE signals a day historically (155 in 7.1 days). If about half surviv
 
 ## Revision log
 - 2026-12-02, before any data was collected: ChatGPT's SAFE QC review asked for these changes: independent grading per delay, signal time taken before the market lookup, stale-signal and after-close rejection, verdict locked to the first 300 trades, CI clustered by 4-hour block, and the edge-timing and liquidity wording. The +10 s primary was kept. Merging the PR that makes these changes is Jacob's approval.
+- 2026-12-02, still before any data was collected: ChatGPT's follow-up review asked for three fixes. (1) Every price check now records the venue's own quote timestamp, and a missing one is flagged as unknown freshness. This is a diagnostic only; the fill rule is unchanged. (2) The verdict waits until all of the first 300 eligible trades are settled. (3) P&L per settled signal uses the same rounds as the P&L. Monitoring was added for: signals the watcher missed, drift in frozen settings, watcher crashes and API errors (data/safe5_runs.csv), the 5-minute bot's loop stalls before vs after SAFE started, and settlements unresolved more than 1 h after close. All of it is reported in the existing report and daily check, with no new schedules. The +10 s primary and the fill and PASS rules are unchanged.
