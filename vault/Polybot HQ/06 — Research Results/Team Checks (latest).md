@@ -1,30 +1,30 @@
 ---
 polybot_auto: true
-updated: 2026-12-11 16:19 UTC
+updated: 2026-12-12 15:33 UTC
 tags: [results, checks]
 ---
 # 🧮 Team Checks (latest)
 
-# Team checks · 2026-12-11 16:18 UTC
+# Team checks · 2026-12-12 15:32 UTC
 
 Deterministic Python checks, $0, read-only.
 
-## 🔴 Data Auditor
+## 🟡 Data Auditor
 
-- ✅ 5m rounds observed in the last 24h: 270/288 (94%)
+- ✅ 5m rounds observed in the last 24h: 253/288 (88%)
 - ✅ duplicate checkpoint rows (v18+): 0
-- ❌ checks with no market quote (24h): 314/1307
+- ⚠️ checks with no market quote (24h): 123/1228
 - ✅ rows with unreadable timestamps: 0
-- ✅ close samples with gaps (>6s hole or <20 samples): 87/4504
-- ⚠️ alerts that failed delivery (v18+): 9/649
-- ⚠️ loop stalls >5s (last runs): 4 · longest BTC price gap 13.7s
+- ✅ close samples with gaps (>6s hole or <20 samples): 91/4768
+- ⚠️ alerts that failed delivery (v18+): 10/676
+- ⚠️ loop stalls >5s (last runs): 3 · longest BTC price gap 10.8s
 - ✅ 15m backtest settlement mismatches: 0/6456
 - ✅ 15m markets without a usable candle: 0/6456
 
 ## 🟢 Quant Analyst
 
-- 5m experiment: 162 simulated trades, win rate 43% (95% range 35%–50%) vs break-even 45% → can't tell yet: break-even is inside the range
-- 5m paper P&L after fees: -164.66 at $10/trade · progress 162/300 separate rounds
+- 5m experiment: 174 simulated trades, win rate 43% (95% range 36%–51%) vs break-even 45% → can't tell yet: break-even is inside the range
+- 5m paper P&L after fees: -156.12 at $10/trade · progress 174/300 separate rounds
 - 15m Phase 1 primary row (exploratory): | 2022 | 78.1% | 80.9% | -632.13 | -0.313 (-0.713 to +0.088) | -3.85 | -768.38 | 4 |
 - Reminder: historical results are exploratory; only the forward test can confirm. Secondary rules carry multiple-testing risk.
 
@@ -39,7 +39,7 @@ Deterministic Python checks, $0, read-only.
 - ✅ DISCORD_WEBHOOK → #polybot-moves (tickets only) (verified with Discord)
 - ✅ DISCORD_TEAM_WEBHOOK → #ai-team-chat (verified with Discord)
 - ✅ DISCORD_RESEARCH_WEBHOOK → #research-reports (verified with Discord)
-- ✅ workflow runs in 24h: 37, failed: 0
+- ✅ workflow runs in 24h: 36, failed: 0
 
 ---
 *Auto-generated from GitHub by `vault_sync.py`. Edits here are overwritten; write your own notes in a new file.*
