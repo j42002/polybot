@@ -1,12 +1,12 @@
 ---
 polybot_auto: true
-updated: 2026-12-12 15:33 UTC
+updated: 2026-12-12 16:39 UTC
 tags: [brain, status]
 ---
 # System Status
 
 > [!important] PAPER_ONLY · LIVE EXECUTION DISABLED · budget $0
-> Source of truth: `data/system/status.json` (generated 2026-12-12T15:33:00Z, SHA `b44bb12`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
+> Source of truth: `data/system/status.json` (generated 2026-12-12T16:39:29Z, SHA `972d467`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
 
 ## Experiments
 - 5m (frozen v18+): 174/100 screening · 174/300 research · -156.12 after fees · win 43% vs break-even 45% · max drawdown -244.04
@@ -19,8 +19,8 @@ tags: [brain, status]
 
 | Data | State | Age |
 |---|---|---|
-| 5m tickets | OK | 0.88h (limit 8h) |
-| SAFE signals | OK | 1.17h (limit 8h) |
+| 5m tickets | OK | 0.41h (limit 8h) |
+| SAFE signals | OK | 0.37h (limit 8h) |
 
 ## Owner decisions open
 - **L2-book-logging**: Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?
