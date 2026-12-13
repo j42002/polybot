@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-12 15:32 UTC",
+ "generated": "2026-12-13 14:22 UTC",
  "agents": [
   {
    "key": "velocity",
@@ -12,8 +12,8 @@
    "flags": 0,
    "note": "",
    "summary": [
-    "Delivered alerts watched: 666 · first price-crossing slot: 5s 364, 10s 22, 20s 42, 30s 64, 45s 31, 60s 28, none 115",
-    "Crossed only after the 30s deadline (45/60s): 59 · of those scored EXPIRED at 30s despite a 30s ask under the cap: **0** (must be 0)",
+    "Delivered alerts watched: 697 · first price-crossing slot: 5s 371, 10s 24, 20s 44, 30s 73, 45s 33, 60s 31, none 121",
+    "Crossed only after the 30s deadline (45/60s): 64 · of those scored EXPIRED at 30s despite a 30s ask under the cap: **0** (must be 0)",
     "30s check lateness: worst +0.90s (trusted up to +3s) · rows with no 30s check: 0"
    ]
   },
@@ -28,7 +28,7 @@
    "flags": 135,
    "note": "",
    "summary": [
-    "5m: 30s ask size logged on 666/666 alerts · size >= $10 at 30s: 618 yes / 48 no / 0 unknown. **Size units are not verified against the app, so 5m P&L is quote-availability only.**",
+    "5m: 30s ask size logged on 697/697 alerts · size >= $10 at 30s: 648 yes / 49 no / 0 unknown. **Size units are not verified against the app, so 5m P&L is quote-availability only.**",
     "Maker: through-volume / order size on fills: min 12x, median 21506x (volume never the constraint)",
     "Maker quote freshness (from the read-only audit): recorded ask >5c from same-second prints on 93/226 orders; marketable at post 42/226"
    ]
@@ -41,12 +41,12 @@
    "status": "implemented",
    "emoji": "🟢",
    "self_test": "passed",
-   "flags": 19,
+   "flags": 22,
    "note": "",
    "summary": [
-    "5m checks with no market quote: 1067/22405 (4.8%)",
-    "Up+Down asks outside 0.95-1.15 (broken or stale book): 6/19086",
-    "Coinbase proxy disagrees with the official settlement: 103/4365 rounds (proxy only; official winner is used for scoring)"
+    "5m checks with no market quote: 1134/23655 (4.8%)",
+    "Up+Down asks outside 0.95-1.15 (broken or stale book): 6/20195",
+    "Coinbase proxy disagrees with the official settlement: 111/4607 rounds (proxy only; official winner is used for scoring)"
    ]
   },
   {
@@ -125,8 +125,8 @@
    "note": "",
    "summary": [
     "Maker windows logged 589 of ~589 in its span · coverage gaps over 22 min: 0",
-    "5m settled rounds recorded 4657 · gaps over 7.5 min: 224 (longest 2.1 h)",
-    "5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 561}"
+    "5m settled rounds recorded 4913 · gaps over 7.5 min: 241 (longest 2.1 h)",
+    "5m ticket versions in the experiment: {'v19': 99, 'v20': 6, 'v21': 592}"
    ]
   },
   {
@@ -153,11 +153,11 @@
    "status": "implemented",
    "emoji": "🟢",
    "self_test": "passed",
-   "flags": 1,
+   "flags": 0,
    "note": "",
    "summary": [
-    "**Flags:** vault stale (7.5 h, limit 6 h)",
-    "Workflows active in the last 24h: 5 · runs 36 · failed 0",
+    "No health flags.",
+    "Workflows active in the last 24h: 5 · runs 39 · failed 0",
     "5m tickets data: last update 0.8 h ago (limit 6 h)"
    ]
   },
