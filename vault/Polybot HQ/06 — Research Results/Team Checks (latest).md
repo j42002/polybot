@@ -1,30 +1,30 @@
 ---
 polybot_auto: true
-updated: 2026-12-14 15:32 UTC
+updated: 2026-12-15 20:14 UTC
 tags: [results, checks]
 ---
 # 🧮 Team Checks (latest)
 
-# Team checks · 2026-12-14 15:31 UTC
+# Team checks · 2026-12-15 20:14 UTC
 
 Deterministic Python checks, $0, read-only.
 
 ## 🟡 Data Auditor
 
-- ✅ 5m rounds observed in the last 24h: 269/288 (93%)
+- ✅ 5m rounds observed in the last 24h: 265/288 (92%)
 - ✅ duplicate checkpoint rows (v18+): 0
-- ✅ checks with no market quote (24h): 55/1304
+- ✅ checks with no market quote (24h): 1/1286
 - ✅ rows with unreadable timestamps: 0
-- ✅ close samples with gaps (>6s hole or <20 samples): 102/5329
-- ⚠️ alerts that failed delivery (v18+): 14/740
-- ⚠️ loop stalls >5s (last runs): 2 · longest BTC price gap 16.0s
+- ✅ close samples with gaps (>6s hole or <20 samples): 108/5659
+- ⚠️ alerts that failed delivery (v18+): 15/766
+- ✅ loop stalls >5s (last runs): 0 · longest BTC price gap 4.3s
 - ✅ 15m backtest settlement mismatches: 0/6456
 - ✅ 15m markets without a usable candle: 0/6456
 
 ## 🟢 Quant Analyst
 
-- 5m experiment: 192 simulated trades, win rate 44% (95% range 37%–51%) vs break-even 45% → can't tell yet: break-even is inside the range
-- 5m paper P&L after fees: -126.18 at $10/trade · progress 192/300 separate rounds
+- 5m experiment: 196 simulated trades, win rate 44% (95% range 38%–51%) vs break-even 45% → can't tell yet: break-even is inside the range
+- 5m paper P&L after fees: -125.73 at $10/trade · progress 196/300 separate rounds
 - 15m Phase 1 primary row (exploratory): | 2022 | 78.1% | 80.9% | -632.13 | -0.313 (-0.713 to +0.088) | -3.85 | -768.38 | 4 |
 - Reminder: historical results are exploratory; only the forward test can confirm. Secondary rules carry multiple-testing risk.
 
