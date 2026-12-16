@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-15 20:14 UTC
+updated: 2026-12-16 12:16 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Velocity
@@ -10,11 +10,11 @@ tags: [agents, agents/implemented]
 > Folded in: Expiration Guard
 
 ## Latest findings
-Delivered alerts watched: 751 · first price-crossing slot: 5s 384, 10s 32, 20s 49, 30s 90, 45s 37, 60s 31, none 128
-Crossed only after the 30s deadline (45/60s): 68 · of those scored EXPIRED at 30s despite a 30s ask under the cap: **0** (must be 0)
+Delivered alerts watched: 765 · first price-crossing slot: 5s 389, 10s 32, 20s 51, 30s 92, 45s 38, 60s 31, none 132
+Crossed only after the 30s deadline (45/60s): 69 · of those scored EXPIRED at 30s despite a 30s ask under the cap: **0** (must be 0)
 30s check lateness: worst +0.90s (trusted up to +3s) · rows with no 30s check: 0
-Discord delivery: median 713 ms, worst 3913 ms
-Picks right 462/750 · same 196 tickets at every delay: 5s -181.91 · 10s -188.10 · 20s -181.69 · 30s -125.73 · dropouts 5s→30s: 171 (right 120)
+Discord delivery: median 715 ms, worst 8207 ms
+Picks right 470/764 · same 201 tickets at every delay: 5s -190.01 · 10s -196.20 · 20s -189.79 · 30s -136.82 · dropouts 5s→30s: 175 (right 122)
 v20 (Nov 27): the card now says CLOSED at 30s; later checks are kept as diagnostics and no longer edit the card.
 v21 (Nov 28): wording only: 'model estimate' instead of 'win chance', no buy-now language, paper window close time on the card.
 

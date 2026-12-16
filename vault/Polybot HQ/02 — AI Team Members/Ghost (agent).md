@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-15 20:14 UTC
+updated: 2026-12-16 12:16 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Ghost
@@ -10,10 +10,10 @@ tags: [agents, agents/implemented]
 > Folded in: Market Stability Monitor (data)
 
 ## Latest findings
-5m checks with no market quote: 1198/26634 (4.5%)
-Up+Down asks outside 0.95-1.15 (broken or stale book): 6/22864
-Coinbase proxy disagrees with the official settlement: 119/5186 rounds (proxy only; official winner is used for scoring)
-Runs whose longest BTC price gap exceeded 10s: 19/515
+5m checks with no market quote: 1199/27423 (4.4%)
+Up+Down asks outside 0.95-1.15 (broken or stale book): 6/23573
+Coinbase proxy disagrees with the official settlement: 119/5340 rounds (proxy only; official winner is used for scoring)
+Runs whose longest BTC price gap exceeded 10s: 20/532
 Maker: stale recorded quotes 93/226 (see Titan)
 
 ## Links
