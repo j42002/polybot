@@ -15,7 +15,7 @@
    "Titan": "\ud83d\udfe2",
    "Velocity": "\ud83d\udfe2"
   },
-  "generated": "2026-12-17 07:07 UTC",
+  "generated": "2026-12-18 06:28 UTC",
   "green": 13,
   "total": 13
  },
@@ -62,19 +62,19 @@
   "five_min": {
    "breakeven": 45,
    "ci95_per_trade": [
-    -2.26,
-    0.97
+    -2.42,
+    0.76
    ],
-   "expired_alerts": 584,
+   "expired_alerts": 598,
    "fee_judged": 0.095,
    "max_drawdown": -244.04,
-   "pnl_after_fees": -134.93,
+   "pnl_after_fees": -177.0,
    "research_target": 300,
    "screening_target": 100,
-   "trades": 209,
+   "trades": 213,
    "verdict_rule": "nothing judged before 300 settled simulated trades; 100 is a screening look",
    "version_rule": "v18+ frozen (agent.py MODEL_FROZEN)",
-   "win_rate": 44
+   "win_rate": 43
   },
   "maker15": {
    "fills": 149,
@@ -99,12 +99,12 @@
   },
   "safe5": {
    "experiment": "safe5-v1",
-   "pnl_after_fees": 87.79,
+   "pnl_after_fees": 98.97,
    "prereg": "lab/safe/PREREG_DRAFT.md",
    "research_target": 300,
    "screening_target": 100,
    "state": "COLLECTING",
-   "trades": 70,
+   "trades": 74,
    "verdict": "NOT JUDGED (need 300 trades)"
   }
  },
@@ -117,16 +117,16 @@
   "observed_5m": [
    "0.11"
   ],
-  "snapshot_utc": "2026-12-17T07:08:03Z"
+  "snapshot_utc": "2026-12-18T06:28:25Z"
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 0.63,
+   "latest_age_h": 0.72,
    "limit_h": 8,
    "state": "OK"
   },
   "SAFE signals": {
-   "latest_age_h": 3.08,
+   "latest_age_h": 0.42,
    "limit_h": 8,
    "state": "OK"
   }
@@ -136,7 +136,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-12-17T07:08:03Z",
+ "generated_utc": "2026-12-18T06:28:25Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": null,
@@ -146,7 +146,7 @@
    "question": "Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?"
   }
  ],
- "repo_sha": "0f8e21f51559ed9092732b4258c6597709931f2e",
+ "repo_sha": "c24a46945a234d41d727b9c68d7826fb81d94421",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",
