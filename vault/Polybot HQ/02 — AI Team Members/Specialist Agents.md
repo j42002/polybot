@@ -1,12 +1,12 @@
 ---
 polybot_auto: true
-updated: 2026-12-19 06:06 UTC
+updated: 2026-12-20 06:09 UTC
 tags: [team, agents, index]
 ---
 # 🧭 Specialist Agents
 
 > [!info] 🟢 implemented + tested · 🔵 in development · 🟡 pending · 🔴 blocked
-> 🟢 means the agent's self-test with planted failures passed AND it ran on real data in the latest run (2026-12-19 06:05 UTC). These are deterministic Python checks, not separate AI models.
+> 🟢 means the agent's self-test with planted failures passed AND it ran on real data in the latest run (2026-12-20 06:08 UTC). These are deterministic Python checks, not separate AI models.
 
 | | Agent | Folded in | Job | Self-test |
 |---|---|---|---|---|
