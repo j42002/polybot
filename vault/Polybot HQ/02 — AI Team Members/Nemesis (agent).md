@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-21 07:09 UTC
+updated: 2026-12-22 07:30 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Nemesis
@@ -15,7 +15,7 @@ tags: [agents, agents/implemented]
 - Adverse selection: fill rate 57% when right vs 100% when wrong. Unfilled 'wins' are not earnings.
 - Price risk: 54 fills at 85c+ earn about +0.88 each when right; one loss costs up to -10.00. A high win rate on expensive contracts can still lose.
 - Independence: 228 orders over 7 calendar day(s). Few independent periods: one regime can explain it all.
-- 5m survivorship: picks right on 62% of all alerts but 42% of the ones still buyable at 30s.
+- 5m survivorship: picks right on 61% of all alerts but 41% of the ones still buyable at 30s.
 
 **Every loss (Loss Intelligence)**
 | Test | Market | Entry | P&L | Time | Context | Context | Fill |
@@ -200,6 +200,16 @@ tags: [agents, agents/implemented]
 | 5m | 2-20-1415z | Up at 0.62 | -10.36 | 09h ET | alert 0.6 cap 0.68 | 237.6s left | - |
 | 5m | 2-20-1935z | Up at 0.66 | -10.32 | 14h ET | alert 0.59 cap 0.66 | 206.5s left | - |
 | 5m | 2-21-0235z | Up at 0.34 | -10.63 | 21h ET | alert 0.35 cap 0.4 | 238.3s left | - |
+| 5m | 2-21-0705z | Up at 0.41 | -10.56 | 02h ET | alert 0.45 cap 0.5 | 237.4s left | - |
+| 5m | 2-21-0925z | Up at 0.53 | -10.45 | 04h ET | alert 0.46 cap 0.53 | 237.8s left | - |
+| 5m | 2-21-1835z | Up at 0.42 | -10.55 | 13h ET | alert 0.4 cap 0.45 | 206.8s left | - |
+| 5m | 2-21-2105z | Down at 0.3 | -10.66 | 16h ET | alert 0.35 cap 0.39 | 236.6s left | - |
+| 5m | 2-21-2150z | Down at 0.54 | -10.44 | 16h ET | alert 0.51 cap 0.55 | 237.2s left | - |
+| 5m | 2-22-0010z | Up at 0.37 | -10.60 | 19h ET | alert 0.36 cap 0.4 | 237.5s left | - |
+| 5m | 2-22-0220z | Down at 0.46 | -10.51 | 21h ET | alert 0.43 cap 0.54 | 236.6s left | - |
+| 5m | 2-22-0355z | Up at 0.47 | -10.50 | 22h ET | alert 0.46 cap 0.5 | 237.9s left | - |
+| 5m | 2-22-0500z | Up at 0.48 | -10.49 | 00h ET | alert 0.43 cap 0.48 | 237.4s left | - |
+| 5m | 2-22-0505z | Down at 0.41 | -10.56 | 00h ET | alert 0.37 cap 0.44 | 206.8s left | - |
 
 ## Links
 - [[Specialist Agents]] · [[System Blueprint]] · [[Brain Overview]]
