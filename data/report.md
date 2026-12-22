@@ -1,6 +1,6 @@
 # polybot report
 
-Updated 2026-12-22 01:20 UTC | 34792 checkpoints logged | 31982 graded | 7074 windows settled
+Updated 2026-12-22 02:17 UTC | 34792 checkpoints logged | 31982 graded | 7074 windows settled
 
 PAPER ONLY. Two sizes, never mixed: the research report and tickets risk **$10 per trade** (shares = $10 / price); the detail tables below show P&L per $1 share and a Total at **10 shares per bet**. Breakeven = win rate needed after the fee (price + fee).
 
@@ -10,13 +10,13 @@ Strategy and model are frozen during this experiment. Older versions had known m
 
 **Data:** 7026 settled rounds observed · 941 alerts (922 delivered) · **240 simulated trades**. Rounds observed are not trades.
 
-1. **Settlement disagreement:** 146/6708 valid rounds (2.2%) where Coinbase points at the wrong winner · missing 675
+1. **Settlement disagreement:** 146/6708 valid rounds (2.2%) where Coinbase points at the wrong winner · missing 686
 2. **Model vs market accuracy (Brier, lower is better):** model 0.1539 vs market 0.1576 on 7026 rounds -> model sharper
 3. **Simulated profit after fees:** -272.30 on 240 trades of $10 · win rate 42% vs break-even 45%, 95% range per trade -2.64 to +0.37
    - *Fee sensitivity (reporting only; the score above uses the frozen 0.095):* same 240 trades at the live 0.11 coefficient -292.89 · zero fee -142.02. 0.11 was first read live on 2026-11-28; the coefficient in force on earlier trade dates is unknown.
 4. **Quote available at simulated tap (size not verified):** 5s 455/922 · 10s 400/922 · 20s 336/922 · 30s 240/922
 5. **Max drawdown:** -320.43
-6. **Loop health and missing data:** 672 runs, stalls over 5s 65/1108617 loops, longest BTC price gap 1162.7s · checks with no market quote 2696/34520 (book fallback used 11930) · bad close samples 154 · undelivered alerts 19 · unconfirmed price checks 0
+6. **Loop health and missing data:** 673 runs, stalls over 5s 65/1110267 loops, longest BTC price gap 1162.7s · checks with no market quote 2696/34520 (book fallback used 11930) · bad close samples 154 · undelivered alerts 19 · unconfirmed price checks 0
 7. **Gemini:** not enabled or no opinions yet
 
 **Thresholds (reported separately, never merged):** screening milestone 240/100 (set by Jacob 2026-11-26: a first look, not proof) · research target 240/300 (pre-registered: nothing is judged before 300 separate settled rounds with simulated trades).
@@ -138,8 +138,8 @@ If 'Actually won' sits well below 'Said', the model is overconfident.
 
 ## Settlement check (Coinbase vs the real settlement price, v18+)
 
-- Rounds with a logged close: 7383 · valid comparisons: 6708
-- Missing/untrusted: 154 sampling gaps (>6s hole or <20 samples), 483 not settled yet, 38 without a published settlement price
+- Rounds with a logged close: 7394 · valid comparisons: 6708
+- Missing/untrusted: 154 sampling gaps (>6s hole or <20 samples), 494 not settled yet, 38 without a published settlement price
 - Coinbase minus settlement: bias $-0.80, typical gap $16.48, worst $559.71
 - Coinbase would have named the wrong winner: 146/6708 (2.2%)
 - Rounds settling within $10 of the target: 796, wrong winner 135 (17%)
@@ -177,7 +177,7 @@ If 'Actually won' sits well below 'Said', the model is overconfident.
 
 ## Loop health (are our timings trustworthy?)
 
-- Runs: 672 · loops: 1108617 · loops over 5s: 65 (0.01%)
+- Runs: 673 · loops: 1110267 · loops over 5s: 65 (0.01%)
 - Worst single loop: 11.0s · longest gap between BTC prices: 1162.7s
 - Most common stall cause: spot
 - A tick or price check during a stall is late; price checks over 3s late never count as a fill.
