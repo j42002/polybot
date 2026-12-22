@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-22 19:37 UTC
+updated: 2026-12-22 20:55 UTC
 tags: [experiment, experiment/5m, status/running]
 ---
 # ⏱️ 5-Minute Experiment (v18, frozen)
@@ -16,18 +16,18 @@ Polymarket US *BTC Up or Down 5 min*: does the frozen model's win chance beat th
 - Experiment rows start at agent v18. Older versions had measurement bugs and are excluded.
 - Only FILLABLE quotes count as trades. Break-even includes the 0.095 taker fee.
 
-## Latest numbers (2026-12-22 19:24 UTC)
+## Latest numbers (2026-12-22 20:21 UTC)
 Strategy and model are frozen during this experiment. Older versions had known measurement bugs and are excluded.
 
-**Data:** 7214 settled rounds observed · 968 alerts (949 delivered) · **248 simulated trades**. Rounds observed are not trades.
+**Data:** 7224 settled rounds observed · 969 alerts (950 delivered) · **248 simulated trades**. Rounds observed are not trades.
 
-1. **Settlement disagreement:** 148/6888 valid rounds (2.1%) where Coinbase points at the wrong winner · missing 704
-2. **Model vs market accuracy (Brier, lower is better):** model 0.1538 vs market 0.1576 on 7214 rounds -> model sharper
+1. **Settlement disagreement:** 148/6897 valid rounds (2.1%) where Coinbase points at the wrong winner · missing 706
+2. **Model vs market accuracy (Brier, lower is better):** model 0.1537 vs market 0.1576 on 7224 rounds -> model sharper
 3. **Simulated profit after fees:** -316.07 on 248 trades of $10 · win rate 41% vs break-even 45%, 95% range per trade -2.75 to +0.20
    - *Fee sensitivity (reporting only; the score above uses the frozen 0.095):* same 248 trades at the live 0.11 coefficient -337.33 · zero fee -181.52. 0.11 was first read live on 2026-11-28; the coefficient in force on earlier trade dates is unknown.
-4. **Quote available at simulated tap (size not verified):** 5s 471/949 · 10s 411/949 · 20s 344/949 · 30s 248/949
+4. **Quote available at simulated tap (size not verified):** 5s 471/950 · 10s 411/950 · 20s 344/950 · 30s 248/950
 5. **Max drawdown:** -364.20
-6. **Loop health and missing data:** 691 runs, stalls over 5s 66/1139963 loops, longest BTC price gap 1162.7s · checks with no market quote 2912/35460 (book fallback used 12156) · bad close samples 158 · undelivered alerts 19 · unconfirmed price checks 0
+6. **Loop health and missing data:** 692 runs, stalls over 5s 66/1141613 loops, longest BTC price gap 1162.7s · checks with no market quote 2930/35510 (book fallback used 12162) · bad close samples 158 · undelivered alerts 19 · unconfirmed price checks 0
 7. **Gemini:** not enabled or no opinions yet
 
 **Thresholds (reported separately, never merged):** screening milestone 248/100 (set by Jacob 2026-11-26: a first look, not proof) · research target 248/300 (pre-registered: nothing is judged before 300 separate settled rounds with simulated trades).
