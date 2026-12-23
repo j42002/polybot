@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-23 01:44 UTC
+updated: 2026-12-23 03:59 UTC
 tags: [history]
 ---
 # 🗓️ Project Timeline
@@ -8,738 +8,739 @@ tags: [history]
 Built from the git history (routine data commits left out). Newest first.
 
 ## 2026-12-23
-- `cf93d6a` vault sync 2026-12-23T00:11Z
-- `b4d2db2` vault sync 2026-12-23T00:55Z
+- `cf93d6a0` vault sync 2026-12-23T00:11Z
+- `b4d2db21` vault sync 2026-12-23T00:55Z
+- `12b62f44` vault sync 2026-12-23T01:44Z
 
 ## 2026-12-22
-- `d432e5a` vault sync 2026-12-22T00:54Z
-- `a478165` vault sync 2026-12-22T02:51Z
-- `2908479` vault sync 2026-12-22T04:12Z
-- `3fc4981` vault sync 2026-12-22T07:12Z
-- `6ecf788` vault sync 2026-12-22T07:30Z
-- `3b663bc` vault sync 2026-12-22T10:45Z
-- `307d73f` vault sync 2026-12-22T11:49Z
-- `919d4aa` vault sync 2026-12-22T15:11Z
-- `b9f6228` vault sync 2026-12-22T18:28Z
-- `72c978b` vault sync 2026-12-22T19:37Z
-- `85884fd` vault sync 2026-12-22T20:55Z
+- `d432e5aa` vault sync 2026-12-22T00:54Z
+- `a478165c` vault sync 2026-12-22T02:51Z
+- `29084797` vault sync 2026-12-22T04:12Z
+- `3fc49813` vault sync 2026-12-22T07:12Z
+- `6ecf788f` vault sync 2026-12-22T07:30Z
+- `3b663bc9` vault sync 2026-12-22T10:45Z
+- `307d73f6` vault sync 2026-12-22T11:49Z
+- `919d4aaf` vault sync 2026-12-22T15:11Z
+- `b9f62289` vault sync 2026-12-22T18:28Z
+- `72c978b4` vault sync 2026-12-22T19:37Z
+- `85884fdc` vault sync 2026-12-22T20:55Z
 
 ## 2026-12-21
-- `bb2c1c4` vault sync 2026-12-21T00:43Z
-- `21c19fc` vault sync 2026-12-21T01:01Z
-- `2d83b1d` vault sync 2026-12-21T01:43Z
-- `e2993bc` vault sync 2026-12-21T06:19Z
-- `95e6f63` vault sync 2026-12-21T07:09Z
-- `a762add` vault sync 2026-12-21T08:07Z
-- `addc6cf` vault sync 2026-12-21T11:11Z
-- `26dc5bf` vault sync 2026-12-21T15:50Z
-- `9302df1` vault sync 2026-12-21T18:02Z
-- `fd1173d` vault sync 2026-12-21T21:17Z
-- `e5d0cf4` vault sync 2026-12-21T23:27Z
+- `bb2c1c44` vault sync 2026-12-21T00:43Z
+- `21c19fca` vault sync 2026-12-21T01:01Z
+- `2d83b1d0` vault sync 2026-12-21T01:43Z
+- `e2993bc7` vault sync 2026-12-21T06:19Z
+- `95e6f63b` vault sync 2026-12-21T07:09Z
+- `a762add5` vault sync 2026-12-21T08:07Z
+- `addc6cff` vault sync 2026-12-21T11:11Z
+- `26dc5bf8` vault sync 2026-12-21T15:50Z
+- `9302df11` vault sync 2026-12-21T18:02Z
+- `fd1173d7` vault sync 2026-12-21T21:17Z
+- `e5d0cf47` vault sync 2026-12-21T23:27Z
 
 ## 2026-12-20
-- `4e0de9a` vault sync 2026-12-20T02:11Z
-- `65cc02b` vault sync 2026-12-20T02:54Z
-- `0d12a49` vault sync 2026-12-20T05:38Z
-- `26763d3` vault sync 2026-12-20T06:09Z
-- `dc73c62` vault sync 2026-12-20T07:54Z
-- `a6e3d62` vault sync 2026-12-20T08:54Z
-- `988e80c` vault sync 2026-12-20T12:51Z
-- `dfc659a` vault sync 2026-12-20T13:36Z
-- `3b86c94` vault sync 2026-12-20T14:59Z
-- `4a5a7e7` vault sync 2026-12-20T18:22Z
-- `1ed7550` vault sync 2026-12-20T19:06Z
-- `24b3216` vault sync 2026-12-20T19:34Z
-- `6d37017` vault sync 2026-12-20T21:13Z
-- `7328436` vault sync 2026-12-20T22:38Z
+- `4e0de9a8` vault sync 2026-12-20T02:11Z
+- `65cc02b7` vault sync 2026-12-20T02:54Z
+- `0d12a49a` vault sync 2026-12-20T05:38Z
+- `26763d37` vault sync 2026-12-20T06:09Z
+- `dc73c629` vault sync 2026-12-20T07:54Z
+- `a6e3d620` vault sync 2026-12-20T08:54Z
+- `988e80c2` vault sync 2026-12-20T12:51Z
+- `dfc659ad` vault sync 2026-12-20T13:36Z
+- `3b86c942` vault sync 2026-12-20T14:59Z
+- `4a5a7e78` vault sync 2026-12-20T18:22Z
+- `1ed75504` vault sync 2026-12-20T19:06Z
+- `24b3216d` vault sync 2026-12-20T19:34Z
+- `6d37017f` vault sync 2026-12-20T21:13Z
+- `73284366` vault sync 2026-12-20T22:38Z
 
 ## 2026-12-19
-- `71e59de` vault sync 2026-12-19T00:31Z
-- `ea8f05d` vault sync 2026-12-19T00:53Z
-- `34626e0` vault sync 2026-12-19T01:51Z
-- `528dca0` vault sync 2026-12-19T06:06Z
-- `609e3c9` vault sync 2026-12-19T06:14Z
-- `12dde79` vault sync 2026-12-19T07:15Z
-- `ff1343b` vault sync 2026-12-19T09:37Z
-- `f8006cb` vault sync 2026-12-19T10:59Z
-- `66e0769` vault sync 2026-12-19T13:27Z
-- `86223f0` vault sync 2026-12-19T15:11Z
-- `758ce34` vault sync 2026-12-19T16:41Z
-- `64f566a` vault sync 2026-12-19T17:46Z
-- `eec8c9a` vault sync 2026-12-19T19:17Z
-- `f55a193` vault sync 2026-12-19T19:33Z
-- `640e814` vault sync 2026-12-19T20:44Z
-- `29cceda` vault sync 2026-12-19T23:21Z
-- `8fc443b` vault sync 2026-12-19T23:40Z
-- `949c8f9` vault sync 2026-12-19T23:59Z
+- `71e59de3` vault sync 2026-12-19T00:31Z
+- `ea8f05dd` vault sync 2026-12-19T00:53Z
+- `34626e07` vault sync 2026-12-19T01:51Z
+- `528dca09` vault sync 2026-12-19T06:06Z
+- `609e3c9b` vault sync 2026-12-19T06:14Z
+- `12dde795` vault sync 2026-12-19T07:15Z
+- `ff1343bd` vault sync 2026-12-19T09:37Z
+- `f8006cb6` vault sync 2026-12-19T10:59Z
+- `66e07692` vault sync 2026-12-19T13:27Z
+- `86223f00` vault sync 2026-12-19T15:11Z
+- `758ce345` vault sync 2026-12-19T16:41Z
+- `64f566a1` vault sync 2026-12-19T17:46Z
+- `eec8c9a4` vault sync 2026-12-19T19:17Z
+- `f55a1931` vault sync 2026-12-19T19:33Z
+- `640e814a` vault sync 2026-12-19T20:44Z
+- `29cceda8` vault sync 2026-12-19T23:21Z
+- `8fc443b1` vault sync 2026-12-19T23:40Z
+- `949c8f93` vault sync 2026-12-19T23:59Z
 
 ## 2026-12-18
-- `b929005` vault sync 2026-12-18T01:52Z
-- `75222ff` vault sync 2026-12-18T05:31Z
-- `fab7e73` vault sync 2026-12-18T05:53Z
-- `8c44572` vault sync 2026-12-18T06:28Z
-- `7282750` vault sync 2026-12-18T07:32Z
-- `058f355` vault sync 2026-12-18T11:13Z
-- `845f648` vault sync 2026-12-18T13:21Z
-- `4c422fa` vault sync 2026-12-18T14:31Z
-- `c0815ba` vault sync 2026-12-18T16:55Z
-- `45c5dfc` vault sync 2026-12-18T19:23Z
-- `55c81aa` vault sync 2026-12-18T21:40Z
-- `1fd98a3` vault sync 2026-12-18T22:57Z
+- `b9290058` vault sync 2026-12-18T01:52Z
+- `75222ff9` vault sync 2026-12-18T05:31Z
+- `fab7e730` vault sync 2026-12-18T05:53Z
+- `8c445726` vault sync 2026-12-18T06:28Z
+- `72827508` vault sync 2026-12-18T07:32Z
+- `058f3553` vault sync 2026-12-18T11:13Z
+- `845f648e` vault sync 2026-12-18T13:21Z
+- `4c422fa1` vault sync 2026-12-18T14:31Z
+- `c0815ba5` vault sync 2026-12-18T16:55Z
+- `45c5dfc7` vault sync 2026-12-18T19:23Z
+- `55c81aaa` vault sync 2026-12-18T21:40Z
+- `1fd98a3a` vault sync 2026-12-18T22:57Z
 
 ## 2026-12-17
-- `c256f60` vault sync 2026-12-17T00:41Z
-- `8529456` vault sync 2026-12-17T01:55Z
-- `5489301` vault sync 2026-12-17T02:56Z
-- `0f8e21f` vault sync 2026-12-17T06:47Z
-- `a47971a` vault sync 2026-12-17T07:08Z
-- `b9f03df` vault sync 2026-12-17T09:35Z
-- `f9e673d` vault sync 2026-12-17T10:30Z
-- `ce18818` vault sync 2026-12-17T13:54Z
-- `7886c16` vault sync 2026-12-17T16:13Z
-- `4938421` vault sync 2026-12-17T18:03Z
-- `f41a002` vault sync 2026-12-17T18:46Z
-- `29b5efc` vault sync 2026-12-17T20:58Z
-- `c58a0e0` vault sync 2026-12-17T22:28Z
-- `0fc3d39` vault sync 2026-12-17T22:38Z
-- `b69772f` vault sync 2026-12-17T23:49Z
+- `c256f60f` vault sync 2026-12-17T00:41Z
+- `8529456a` vault sync 2026-12-17T01:55Z
+- `54893015` vault sync 2026-12-17T02:56Z
+- `0f8e21f5` vault sync 2026-12-17T06:47Z
+- `a47971a6` vault sync 2026-12-17T07:08Z
+- `b9f03dff` vault sync 2026-12-17T09:35Z
+- `f9e673dd` vault sync 2026-12-17T10:30Z
+- `ce18818d` vault sync 2026-12-17T13:54Z
+- `7886c16a` vault sync 2026-12-17T16:13Z
+- `49384219` vault sync 2026-12-17T18:03Z
+- `f41a002a` vault sync 2026-12-17T18:46Z
+- `29b5efc4` vault sync 2026-12-17T20:58Z
+- `c58a0e07` vault sync 2026-12-17T22:28Z
+- `0fc3d392` vault sync 2026-12-17T22:38Z
+- `b69772fb` vault sync 2026-12-17T23:49Z
 
 ## 2026-12-16
-- `5ebb7de` vault sync 2026-12-16T04:09Z
-- `7e52695` vault sync 2026-12-16T07:34Z
-- `990f98b` vault sync 2026-12-16T11:55Z
-- `287d165` vault sync 2026-12-16T12:16Z
-- `326a7fc` vault sync 2026-12-16T15:33Z
-- `c8e27b9` vault sync 2026-12-16T18:33Z
-- `9728abb` vault sync 2026-12-16T21:23Z
-- `46266ee` vault sync 2026-12-16T23:09Z
+- `5ebb7deb` vault sync 2026-12-16T04:09Z
+- `7e52695d` vault sync 2026-12-16T07:34Z
+- `990f98bc` vault sync 2026-12-16T11:55Z
+- `287d165b` vault sync 2026-12-16T12:16Z
+- `326a7fca` vault sync 2026-12-16T15:33Z
+- `c8e27b99` vault sync 2026-12-16T18:33Z
+- `9728abb4` vault sync 2026-12-16T21:23Z
+- `46266eec` vault sync 2026-12-16T23:09Z
 
 ## 2026-12-15
-- `7903a01` vault sync 2026-12-15T02:40Z
-- `422b6b2` vault sync 2026-12-15T08:13Z
-- `0f0f3ff` vault sync 2026-12-15T15:53Z
-- `25c613e` vault sync 2026-12-15T20:14Z
-- `64c6da2` vault sync 2026-12-15T23:48Z
+- `7903a01c` vault sync 2026-12-15T02:40Z
+- `422b6b25` vault sync 2026-12-15T08:13Z
+- `0f0f3ff7` vault sync 2026-12-15T15:53Z
+- `25c613ec` vault sync 2026-12-15T20:14Z
+- `64c6da2c` vault sync 2026-12-15T23:48Z
 
 ## 2026-12-14
-- `7282681` vault sync 2026-12-14T04:44Z
-- `fe48d67` vault sync 2026-12-14T05:53Z
-- `c3b8ac9` vault sync 2026-12-14T10:24Z
-- `79d4f98` vault sync 2026-12-14T15:32Z
-- `d6c9e23` vault sync 2026-12-14T21:52Z
+- `72826815` vault sync 2026-12-14T04:44Z
+- `fe48d679` vault sync 2026-12-14T05:53Z
+- `c3b8ac94` vault sync 2026-12-14T10:24Z
+- `79d4f98b` vault sync 2026-12-14T15:32Z
+- `d6c9e23f` vault sync 2026-12-14T21:52Z
 
 ## 2026-12-13
-- `ba80c72` vault sync 2026-12-13T00:21Z
-- `35dbf99` vault sync 2026-12-13T06:53Z
-- `ea22f2b` vault sync 2026-12-13T13:41Z
-- `9866ce6` vault sync 2026-12-13T13:51Z
-- `32852c7` vault sync 2026-12-13T14:22Z
-- `e1f0e35` vault sync 2026-12-13T23:01Z
+- `ba80c721` vault sync 2026-12-13T00:21Z
+- `35dbf992` vault sync 2026-12-13T06:53Z
+- `ea22f2b6` vault sync 2026-12-13T13:41Z
+- `9866ce6c` vault sync 2026-12-13T13:51Z
+- `32852c71` vault sync 2026-12-13T14:22Z
+- `e1f0e35e` vault sync 2026-12-13T23:01Z
 
 ## 2026-12-12
-- `2b8ed64` vault sync 2026-12-12T02:26Z
-- `ce45fff` vault sync 2026-12-12T06:08Z
-- `0b06572` vault sync 2026-12-12T08:01Z
-- `9853f0a` vault sync 2026-12-12T15:33Z
-- `f52d96a` vault sync 2026-12-12T16:39Z
-- `1d4ba66` vault sync 2026-12-12T22:43Z
+- `2b8ed64b` vault sync 2026-12-12T02:26Z
+- `ce45fffb` vault sync 2026-12-12T06:08Z
+- `0b065721` vault sync 2026-12-12T08:01Z
+- `9853f0a0` vault sync 2026-12-12T15:33Z
+- `f52d96a0` vault sync 2026-12-12T16:39Z
+- `1d4ba668` vault sync 2026-12-12T22:43Z
 
 ## 2026-12-11
-- `22b56f6` vault sync 2026-12-11T00:54Z
-- `1674112` vault sync 2026-12-11T09:21Z
-- `f06d322` vault sync 2026-12-11T11:09Z
-- `268e0ea` vault sync 2026-12-11T15:57Z
-- `23e9970` vault sync 2026-12-11T16:19Z
+- `22b56f6d` vault sync 2026-12-11T00:54Z
+- `16741124` vault sync 2026-12-11T09:21Z
+- `f06d3222` vault sync 2026-12-11T11:09Z
+- `268e0ea3` vault sync 2026-12-11T15:57Z
+- `23e99700` vault sync 2026-12-11T16:19Z
 
 ## 2026-12-10
-- `71864be` vault sync 2026-12-10T01:29Z
-- `61ee44b` vault sync 2026-12-10T03:00Z
-- `4ae25bf` vault sync 2026-12-10T03:37Z
-- `c3bdccb` vault sync 2026-12-10T07:47Z
-- `4222917` vault sync 2026-12-10T15:18Z
-- `ac666ff` vault sync 2026-12-10T18:11Z
-- `9ced771` vault sync 2026-12-10T18:55Z
+- `71864bec` vault sync 2026-12-10T01:29Z
+- `61ee44b2` vault sync 2026-12-10T03:00Z
+- `4ae25bfc` vault sync 2026-12-10T03:37Z
+- `c3bdccb4` vault sync 2026-12-10T07:47Z
+- `42229179` vault sync 2026-12-10T15:18Z
+- `ac666ff7` vault sync 2026-12-10T18:11Z
+- `9ced7714` vault sync 2026-12-10T18:55Z
 
 ## 2026-12-09
-- `13c4cdf` vault sync 2026-12-09T00:27Z
-- `641c16c` vault sync 2026-12-09T01:29Z
-- `344a4b4` vault sync 2026-12-09T04:27Z
-- `69c7e48` vault sync 2026-12-09T11:50Z
-- `c0985e8` vault sync 2026-12-09T11:58Z
-- `6d83052` vault sync 2026-12-09T12:39Z
-- `0298b64` vault sync 2026-12-09T18:14Z
+- `13c4cdf0` vault sync 2026-12-09T00:27Z
+- `641c16ca` vault sync 2026-12-09T01:29Z
+- `344a4b40` vault sync 2026-12-09T04:27Z
+- `69c7e482` vault sync 2026-12-09T11:50Z
+- `c0985e8c` vault sync 2026-12-09T11:58Z
+- `6d830522` vault sync 2026-12-09T12:39Z
+- `0298b642` vault sync 2026-12-09T18:14Z
 
 ## 2026-12-08
-- `62170eb` vault sync 2026-12-08T01:29Z
-- `e6039a8` vault sync 2026-12-08T02:37Z
-- `0a06b57` vault sync 2026-12-08T07:48Z
-- `82bcbb7` vault sync 2026-12-08T11:16Z
-- `908f88b` vault sync 2026-12-08T11:49Z
-- `7a50464` vault sync 2026-12-08T14:57Z
-- `35692f9` vault sync 2026-12-08T19:54Z
-- `354e9c3` vault sync 2026-12-08T23:46Z
+- `62170eb7` vault sync 2026-12-08T01:29Z
+- `e6039a8f` vault sync 2026-12-08T02:37Z
+- `0a06b572` vault sync 2026-12-08T07:48Z
+- `82bcbb75` vault sync 2026-12-08T11:16Z
+- `908f88b9` vault sync 2026-12-08T11:49Z
+- `7a50464a` vault sync 2026-12-08T14:57Z
+- `35692f90` vault sync 2026-12-08T19:54Z
+- `354e9c3d` vault sync 2026-12-08T23:46Z
 
 ## 2026-12-07
-- `b9e4610` vault sync 2026-12-07T00:28Z
-- `dd6ab10` vault sync 2026-12-07T00:38Z
-- `ca66cf9` vault sync 2026-12-07T02:55Z
-- `d02af1f` vault sync 2026-12-07T08:46Z
-- `3d8e248` vault sync 2026-12-07T08:56Z
-- `c0547fa` vault sync 2026-12-07T09:44Z
-- `51b03ba` vault sync 2026-12-07T12:23Z
-- `5822cf7` vault sync 2026-12-07T22:19Z
-- `383218a` vault sync 2026-12-07T23:16Z
+- `b9e4610e` vault sync 2026-12-07T00:28Z
+- `dd6ab105` vault sync 2026-12-07T00:38Z
+- `ca66cf92` vault sync 2026-12-07T02:55Z
+- `d02af1f6` vault sync 2026-12-07T08:46Z
+- `3d8e2486` vault sync 2026-12-07T08:56Z
+- `c0547fa2` vault sync 2026-12-07T09:44Z
+- `51b03ba1` vault sync 2026-12-07T12:23Z
+- `5822cf71` vault sync 2026-12-07T22:19Z
+- `383218a8` vault sync 2026-12-07T23:16Z
 
 ## 2026-12-06
-- `558d07d` vault sync 2026-12-06T00:32Z
-- `7e3cae1` vault sync 2026-12-06T01:05Z
-- `ea0c362` vault sync 2026-12-06T04:09Z
-- `53872b3` vault sync 2026-12-06T08:09Z
-- `522e609` vault sync 2026-12-06T08:46Z
-- `cbb9d01` vault sync 2026-12-06T09:04Z
-- `2a64616` vault sync 2026-12-06T13:38Z
-- `787e536` vault sync 2026-12-06T18:03Z
-- `00c223f` vault sync 2026-12-06T18:13Z
-- `f4df901` vault sync 2026-12-06T21:13Z
+- `558d07d8` vault sync 2026-12-06T00:32Z
+- `7e3cae12` vault sync 2026-12-06T01:05Z
+- `ea0c3624` vault sync 2026-12-06T04:09Z
+- `53872b38` vault sync 2026-12-06T08:09Z
+- `522e6096` vault sync 2026-12-06T08:46Z
+- `cbb9d01b` vault sync 2026-12-06T09:04Z
+- `2a646165` vault sync 2026-12-06T13:38Z
+- `787e536f` vault sync 2026-12-06T18:03Z
+- `00c223f3` vault sync 2026-12-06T18:13Z
+- `f4df9017` vault sync 2026-12-06T21:13Z
 
 ## 2026-12-05
-- `84a6064` vault sync 2026-12-05T00:40Z
-- `4b910df` vault sync 2026-12-05T02:10Z
-- `c3a9636` vault sync 2026-12-05T07:18Z
-- `3462214` vault sync 2026-12-05T08:25Z
-- `eadc0cf` vault sync 2026-12-05T08:57Z
-- `7a71c33` vault sync 2026-12-05T10:58Z
-- `462d41b` vault sync 2026-12-05T16:46Z
-- `1d9787c` vault sync 2026-12-05T18:24Z
-- `cb5a35e` vault sync 2026-12-05T19:07Z
-- `b7a7931` vault sync 2026-12-05T23:24Z
+- `84a60640` vault sync 2026-12-05T00:40Z
+- `4b910df5` vault sync 2026-12-05T02:10Z
+- `c3a96362` vault sync 2026-12-05T07:18Z
+- `3462214a` vault sync 2026-12-05T08:25Z
+- `eadc0cfe` vault sync 2026-12-05T08:57Z
+- `7a71c332` vault sync 2026-12-05T10:58Z
+- `462d41b8` vault sync 2026-12-05T16:46Z
+- `1d9787ce` vault sync 2026-12-05T18:24Z
+- `cb5a35ed` vault sync 2026-12-05T19:07Z
+- `b7a7931f` vault sync 2026-12-05T23:24Z
 
 ## 2026-12-04
-- `5baa4fb` vault sync 2026-12-04T01:30Z
-- `299053f` vault sync 2026-12-04T01:58Z
-- `33a433b` vault sync 2026-12-04T04:47Z
-- `3b271ef` vault sync 2026-12-04T08:33Z
-- `04ee84b` vault sync 2026-12-04T10:44Z
-- `cd4c611` vault sync 2026-12-04T15:20Z
-- `b239def` vault sync 2026-12-04T18:02Z
-- `4bae959` vault sync 2026-12-04T19:31Z
-- `769344b` vault sync 2026-12-04T22:43Z
+- `5baa4fbb` vault sync 2026-12-04T01:30Z
+- `299053f8` vault sync 2026-12-04T01:58Z
+- `33a433b5` vault sync 2026-12-04T04:47Z
+- `3b271efa` vault sync 2026-12-04T08:33Z
+- `04ee84b0` vault sync 2026-12-04T10:44Z
+- `cd4c611f` vault sync 2026-12-04T15:20Z
+- `b239deff` vault sync 2026-12-04T18:02Z
+- `4bae959b` vault sync 2026-12-04T19:31Z
+- `769344ba` vault sync 2026-12-04T22:43Z
 
 ## 2026-12-03
-- `9f93de6` vault sync 2026-12-03T01:30Z
-- `a6abe6c` vault sync 2026-12-03T02:32Z
-- `c4fe07c` vault sync 2026-12-03T02:32Z
-- `9178ca2` vault sync 2026-12-03T03:06Z
-- `389d3e9` Quant Lab: vendored Vibe-Trading stats (pinned 7ee39fc, MIT), fail-closed sandbox, registry, integrity checks, binary adapter, QL-0001 study
-- `cfa459a` Quant Lab: security tests, QL-0001 v1 record, v2 fixes (analysed-row count, fold wording)
-- `82f8f83` Quant Lab docs: capability/security matrix, architecture, QL-0001 report + v2 record, README with rollback, ChatGPT QC packet
-- `d1338c7` outbox: Quant Lab draft PR #17 ready for ChatGPT QC
-- `7e652ce` vault sync 2026-12-03T06:08Z
-- `1804208` Quant Lab QC round 1 fixes: sign-flip test, matched rounds, per-checkpoint exclusions, recorded-timestamp evidence, stability-block labels, trusted-code manifest + credential scrub, evidence-based integrity, prereg validation, narrowed scanner exemption, no test skips
-- `4a9fec4` Quant Lab QC round 1: QL-0001 v3 record, QL-0002 prereg draft + power, guarded QL-0002 stub, pinned CI deps, conditional vendoring, revised QC packet
-- `9235287` outbox: PR #17 QC round 1 fixes ready for re-review
-- `f0b2777` vault sync 2026-12-03T06:49Z
-- `a4cd174` Quant Lab QC round 2: early-timestamp check + semantics, no sandbox bypass, credential-free launcher, exact deny-list exemption, owner-commit prereg approval + save-time verdict enforcement, complete QL-0002 runner with synthetic tests, prereg clarifications
-- `c27d788` outbox: PR #17 round-2 corrections ready for QC
-- `e0a1ee6` vault sync 2026-12-03T07:02Z
-- `cc89112` Quant Lab QC round 3 safeguards: no interim look, exclusion denominator frozen at STOP_TS, analysis code + deps pinned to the approval commit, launcher required for official records
-- `dca5b8a` outbox: PR #17 round-3 safeguards done
-- `55ba759` vault sync 2026-12-03T07:25Z
-- `6765a74` Quant Lab QC round 4: launcher handles progress-only result, no record on missing data during collection, registry.save enforces launcher, activation-proof approval test
-- `01e35ef` outbox: PR #17 round-4 corrections done
-- `b4cc8d1` vault sync 2026-12-03T07:34Z
-- `6511370` vault sync 2026-12-03T07:41Z
-- `5e492cd` Approve QL-0002 preregistration (owner commit); freeze 2026-12-04T00:00Z
-- `3c2928a` outbox: PR #17 merged, QL-0002 approved
-- `4491f19` vault sync 2026-12-03T07:42Z
-- `73a88a5` vault sync 2026-12-03T07:42Z
-- `eb60942` Maintenance mode: QL-0002 collecting; other backlog paused pending Jacob; locked analysis files listed
-- `c96d5d1` vault sync 2026-12-03T07:54Z
-- `b608c62` Maintenance mode: document critical failures before touching frozen files
-- `cbdb5bc` vault sync 2026-12-03T08:23Z
-- `9c75211` vault sync 2026-12-03T13:33Z
-- `a93ed94` vault sync 2026-12-03T21:17Z
+- `9f93de63` vault sync 2026-12-03T01:30Z
+- `a6abe6cb` vault sync 2026-12-03T02:32Z
+- `c4fe07c3` vault sync 2026-12-03T02:32Z
+- `9178ca29` vault sync 2026-12-03T03:06Z
+- `389d3e97` Quant Lab: vendored Vibe-Trading stats (pinned 7ee39fc, MIT), fail-closed sandbox, registry, integrity checks, binary adapter, QL-0001 study
+- `cfa459a4` Quant Lab: security tests, QL-0001 v1 record, v2 fixes (analysed-row count, fold wording)
+- `82f8f83d` Quant Lab docs: capability/security matrix, architecture, QL-0001 report + v2 record, README with rollback, ChatGPT QC packet
+- `d1338c77` outbox: Quant Lab draft PR #17 ready for ChatGPT QC
+- `7e652ce3` vault sync 2026-12-03T06:08Z
+- `18042081` Quant Lab QC round 1 fixes: sign-flip test, matched rounds, per-checkpoint exclusions, recorded-timestamp evidence, stability-block labels, trusted-code manifest + credential scrub, evidence-based integrity, prereg validation, narrowed scanner exemption, no test skips
+- `4a9fec46` Quant Lab QC round 1: QL-0001 v3 record, QL-0002 prereg draft + power, guarded QL-0002 stub, pinned CI deps, conditional vendoring, revised QC packet
+- `92352874` outbox: PR #17 QC round 1 fixes ready for re-review
+- `f0b2777f` vault sync 2026-12-03T06:49Z
+- `a4cd174e` Quant Lab QC round 2: early-timestamp check + semantics, no sandbox bypass, credential-free launcher, exact deny-list exemption, owner-commit prereg approval + save-time verdict enforcement, complete QL-0002 runner with synthetic tests, prereg clarifications
+- `c27d7889` outbox: PR #17 round-2 corrections ready for QC
+- `e0a1ee6d` vault sync 2026-12-03T07:02Z
+- `cc89112e` Quant Lab QC round 3 safeguards: no interim look, exclusion denominator frozen at STOP_TS, analysis code + deps pinned to the approval commit, launcher required for official records
+- `dca5b8a0` outbox: PR #17 round-3 safeguards done
+- `55ba7598` vault sync 2026-12-03T07:25Z
+- `6765a742` Quant Lab QC round 4: launcher handles progress-only result, no record on missing data during collection, registry.save enforces launcher, activation-proof approval test
+- `01e35ef2` outbox: PR #17 round-4 corrections done
+- `b4cc8d16` vault sync 2026-12-03T07:34Z
+- `6511370c` vault sync 2026-12-03T07:41Z
+- `5e492cdc` Approve QL-0002 preregistration (owner commit); freeze 2026-12-04T00:00Z
+- `3c2928a5` outbox: PR #17 merged, QL-0002 approved
+- `4491f19d` vault sync 2026-12-03T07:42Z
+- `73a88a50` vault sync 2026-12-03T07:42Z
+- `eb609426` Maintenance mode: QL-0002 collecting; other backlog paused pending Jacob; locked analysis files listed
+- `c96d5d1d` vault sync 2026-12-03T07:54Z
+- `b608c62f` Maintenance mode: document critical failures before touching frozen files
+- `cbdb5bc7` vault sync 2026-12-03T08:23Z
+- `9c752111` vault sync 2026-12-03T13:33Z
+- `a93ed947` vault sync 2026-12-03T21:17Z
 
 ## 2026-12-02
-- `1ec62b9` vault sync 2026-12-02T00:06Z
-- `ee0f007` mirror15 data 2026-12-02T00:50Z
-- `105b756` maker15 data 2026-12-02T00:50Z
-- `17cf0fb` vault sync 2026-12-02T01:30Z
-- `acfab09` mirror15 data 2026-12-02T01:45Z
-- `c0776b4` maker15 data 2026-12-02T01:45Z
-- `34027a3` mirror15 data 2026-12-02T02:41Z
-- `f075f2e` maker15 data 2026-12-02T02:41Z
-- `7eb8b19` vault sync 2026-12-02T03:32Z
-- `311f2ea` mirror15 data 2026-12-02T03:36Z
-- `a10a015` maker15 data 2026-12-02T03:36Z
-- `9839519` mirror15 data 2026-12-02T04:32Z
-- `f9dbd28` maker15 data 2026-12-02T04:32Z
-- `b39fa5e` maker15 audit 2026-12-02T04:54Z
-- `55164b0` mirror15 data 2026-12-02T05:27Z
-- `a169014` maker15 data 2026-12-02T05:27Z
-- `144a02e` mirror15 data 2026-12-02T06:23Z
-- `0d2f6c3` maker15 data 2026-12-02T06:23Z
-- `7d98d51` mirror15 data 2026-12-02T07:18Z
-- `b37cdb0` maker15 data 2026-12-02T07:18Z
-- `e7eaf62` mirror15 data 2026-12-02T08:14Z
-- `4cd192b` maker15 data 2026-12-02T08:14Z
-- `54f4eab` mirror15 data 2026-12-02T09:09Z
-- `e5c0269` maker15 data 2026-12-02T09:09Z
-- `3993f84` mirror15 data 2026-12-02T10:05Z
-- `77d8951` maker15 data 2026-12-02T10:05Z
-- `4b71bec` mirror15 data 2026-12-02T11:00Z
-- `2b9eb1f` maker15 data 2026-12-02T11:00Z
-- `41f1d46` vault sync 2026-12-02T11:11Z
-- `e8260c6` mirror15 data 2026-12-02T11:56Z
-- `7f08f68` maker15 data 2026-12-02T11:56Z
-- `5c006a2` mirror15 data 2026-12-02T12:51Z
-- `85af4b8` maker15 data 2026-12-02T12:52Z
-- `cea6a63` mirror15 data 2026-12-02T13:47Z
-- `108b0db` maker15 data 2026-12-02T13:47Z
-- `32ad75a` mirror15 data 2026-12-02T14:43Z
-- `a1e6df5` maker15 data 2026-12-02T14:43Z
-- `b62dc92` mirror15 data 2026-12-02T15:38Z
-- `e544c2b` maker15 data 2026-12-02T15:38Z
-- `b27c0dc` mirror15 data 2026-12-02T16:34Z
-- `b468d0e` maker15 data 2026-12-02T16:34Z
-- `35fa777` Apply ChatGPT QC verdict: stop maker15, QC fixes, SAFE pre-registration draft
-- `81e9fc3` STOPPED.md: final numbers live in report.md (in-flight run may add orders)
-- `ff48162` vault sync 2026-12-02T16:39Z
-- `dffc3f7` safe5: SAFE forward test with a +10s simulated tap (log-only, starts on merge)
-- `2196795` vault sync 2026-12-02T16:46Z
-- `67e1b74` safe5: apply ChatGPT SAFE QC review before any data is collected
-- `645a957` maker15 audit 2026-12-02T17:04Z
-- `a6ce958` vault sync 2026-12-02T17:07Z
-- `ea02903` vault sync 2026-12-02T17:17Z
-- `b7578ed` mirror15 data 2026-12-02T17:29Z
-- `f941394` maker15 data 2026-12-02T17:29Z
-- `5a0d44b` vault sync 2026-12-02T21:49Z
-- `2040533` vault sync 2026-12-02T22:39Z
-- `2b09305` vault sync 2026-12-02T23:37Z
-- `d887e69` Offline Loss Intelligence Audit (5m v18+) + owner-approved 0.11 fee sensitivity line in the report
-- `136326e` Backlog/status: SAFE approved by merge, maker stopped, Strategy #1 paused, Gemini deferred, audit follow-ups
-- `0c23589` outbox: #12 loss audit done (one acknowledgement)
+- `1ec62b9d` vault sync 2026-12-02T00:06Z
+- `ee0f007d` mirror15 data 2026-12-02T00:50Z
+- `105b756c` maker15 data 2026-12-02T00:50Z
+- `17cf0fb2` vault sync 2026-12-02T01:30Z
+- `acfab091` mirror15 data 2026-12-02T01:45Z
+- `c0776b45` maker15 data 2026-12-02T01:45Z
+- `34027a34` mirror15 data 2026-12-02T02:41Z
+- `f075f2e3` maker15 data 2026-12-02T02:41Z
+- `7eb8b196` vault sync 2026-12-02T03:32Z
+- `311f2ea3` mirror15 data 2026-12-02T03:36Z
+- `a10a015c` maker15 data 2026-12-02T03:36Z
+- `9839519a` mirror15 data 2026-12-02T04:32Z
+- `f9dbd28f` maker15 data 2026-12-02T04:32Z
+- `b39fa5ef` maker15 audit 2026-12-02T04:54Z
+- `55164b03` mirror15 data 2026-12-02T05:27Z
+- `a1690144` maker15 data 2026-12-02T05:27Z
+- `144a02ef` mirror15 data 2026-12-02T06:23Z
+- `0d2f6c34` maker15 data 2026-12-02T06:23Z
+- `7d98d51e` mirror15 data 2026-12-02T07:18Z
+- `b37cdb04` maker15 data 2026-12-02T07:18Z
+- `e7eaf622` mirror15 data 2026-12-02T08:14Z
+- `4cd192b4` maker15 data 2026-12-02T08:14Z
+- `54f4eab5` mirror15 data 2026-12-02T09:09Z
+- `e5c0269e` maker15 data 2026-12-02T09:09Z
+- `3993f84a` mirror15 data 2026-12-02T10:05Z
+- `77d89516` maker15 data 2026-12-02T10:05Z
+- `4b71bec2` mirror15 data 2026-12-02T11:00Z
+- `2b9eb1f4` maker15 data 2026-12-02T11:00Z
+- `41f1d463` vault sync 2026-12-02T11:11Z
+- `e8260c6d` mirror15 data 2026-12-02T11:56Z
+- `7f08f685` maker15 data 2026-12-02T11:56Z
+- `5c006a2e` mirror15 data 2026-12-02T12:51Z
+- `85af4b88` maker15 data 2026-12-02T12:52Z
+- `cea6a63f` mirror15 data 2026-12-02T13:47Z
+- `108b0db6` maker15 data 2026-12-02T13:47Z
+- `32ad75a9` mirror15 data 2026-12-02T14:43Z
+- `a1e6df5b` maker15 data 2026-12-02T14:43Z
+- `b62dc920` mirror15 data 2026-12-02T15:38Z
+- `e544c2b0` maker15 data 2026-12-02T15:38Z
+- `b27c0dc5` mirror15 data 2026-12-02T16:34Z
+- `b468d0e8` maker15 data 2026-12-02T16:34Z
+- `35fa7775` Apply ChatGPT QC verdict: stop maker15, QC fixes, SAFE pre-registration draft
+- `81e9fc36` STOPPED.md: final numbers live in report.md (in-flight run may add orders)
+- `ff48162b` vault sync 2026-12-02T16:39Z
+- `dffc3f77` safe5: SAFE forward test with a +10s simulated tap (log-only, starts on merge)
+- `21967959` vault sync 2026-12-02T16:46Z
+- `67e1b74c` safe5: apply ChatGPT SAFE QC review before any data is collected
+- `645a957e` maker15 audit 2026-12-02T17:04Z
+- `a6ce9584` vault sync 2026-12-02T17:07Z
+- `ea029033` vault sync 2026-12-02T17:17Z
+- `b7578ed6` mirror15 data 2026-12-02T17:29Z
+- `f9413948` maker15 data 2026-12-02T17:29Z
+- `5a0d44b6` vault sync 2026-12-02T21:49Z
+- `2040533c` vault sync 2026-12-02T22:39Z
+- `2b093055` vault sync 2026-12-02T23:37Z
+- `d887e69b` Offline Loss Intelligence Audit (5m v18+) + owner-approved 0.11 fee sensitivity line in the report
+- `136326e6` Backlog/status: SAFE approved by merge, maker stopped, Strategy #1 paused, Gemini deferred, audit follow-ups
+- `0c235896` outbox: #12 loss audit done (one acknowledgement)
 
 ## 2026-12-01
-- `ba6f2f1` vault sync 2026-12-01T00:07Z
-- `e03d7e4` mirror15 data 2026-12-01T00:44Z
-- `2ef28e4` maker15 data 2026-12-01T00:44Z
-- `c649648` vault sync 2026-12-01T01:30Z
-- `9154210` mirror15 data 2026-12-01T01:39Z
-- `33b122b` maker15 data 2026-12-01T01:39Z
-- `012f9c6` mirror15 data 2026-12-01T02:35Z
-- `3797e5b` maker15 data 2026-12-01T02:35Z
-- `a6a23f5` mirror15 data 2026-12-01T03:31Z
-- `f58c2e7` maker15 data 2026-12-01T03:31Z
-- `f3864f6` mirror15 data 2026-12-01T04:26Z
-- `7f50374` maker15 data 2026-12-01T04:27Z
-- `b5b49da` vault sync 2026-12-01T05:20Z
-- `76b7b33` mirror15 data 2026-12-01T05:22Z
-- `084ff83` maker15 data 2026-12-01T05:22Z
-- `e01f3ff` vault sync 2026-12-01T06:05Z
-- `94d4d6a` maker15 data 2026-12-01T06:18Z
-- `4c92882` mirror15 data 2026-12-01T06:18Z
-- `e3d9afd` mirror15 data 2026-12-01T07:13Z
-- `6812b7e` maker15 data 2026-12-01T07:13Z
-- `5514874` maker15 audit 2026-12-01T07:33Z
-- `86367e4` mirror15 data 2026-12-01T08:09Z
-- `68d4a30` maker15 data 2026-12-01T08:09Z
-- `56ab034` mirror15 data 2026-12-01T09:04Z
-- `b739a1d` maker15 data 2026-12-01T09:04Z
-- `1312e9b` mirror15 data 2026-12-01T10:00Z
-- `142ca89` maker15 data 2026-12-01T10:00Z
-- `fff5f0f` mirror15 data 2026-12-01T10:55Z
-- `9836aac` maker15 data 2026-12-01T10:55Z
-- `19a2da7` maker15 data 2026-12-01T11:51Z
-- `eedc184` mirror15 data 2026-12-01T11:51Z
-- `cb0dffc` vault sync 2026-12-01T12:06Z
-- `4eefc77` mirror15 data 2026-12-01T12:46Z
-- `cf925a2` maker15 data 2026-12-01T12:46Z
-- `a979d50` mirror15 data 2026-12-01T13:42Z
-- `ea465b6` maker15 data 2026-12-01T13:42Z
-- `5c9ac6b` mirror15 data 2026-12-01T14:38Z
-- `2eae0d2` maker15 data 2026-12-01T14:38Z
-- `05529d5` maker15 data 2026-12-01T15:33Z
-- `43efc24` mirror15 data 2026-12-01T15:34Z
-- `eb5c8ba` mirror15 data 2026-12-01T16:29Z
-- `177390e` maker15 data 2026-12-01T16:29Z
-- `7c394f9` vault sync 2026-12-01T17:17Z
-- `aa466a5` mirror15 data 2026-12-01T17:25Z
-- `e3d213a` maker15 data 2026-12-01T17:25Z
-- `bb9455d` maker15 data 2026-12-01T18:20Z
-- `33051af` mirror15 data 2026-12-01T18:21Z
-- `53e0b45` mirror15 data 2026-12-01T19:16Z
-- `8c415ea` maker15 data 2026-12-01T19:16Z
-- `087c066` mirror15 data 2026-12-01T20:12Z
-- `7c1eded` maker15 data 2026-12-01T20:12Z
-- `f671607` mirror15 data 2026-12-01T21:07Z
-- `6a051ab` maker15 data 2026-12-01T21:07Z
-- `8b03463` mirror15 data 2026-12-01T22:03Z
-- `1ceb582` maker15 data 2026-12-01T22:03Z
-- `a253344` maker15 data 2026-12-01T22:58Z
-- `1563723` mirror15 data 2026-12-01T22:59Z
-- `22e2d5a` mirror15 data 2026-12-01T23:54Z
-- `ac25673` maker15 data 2026-12-01T23:54Z
+- `ba6f2f1b` vault sync 2026-12-01T00:07Z
+- `e03d7e4e` mirror15 data 2026-12-01T00:44Z
+- `2ef28e47` maker15 data 2026-12-01T00:44Z
+- `c649648b` vault sync 2026-12-01T01:30Z
+- `91542103` mirror15 data 2026-12-01T01:39Z
+- `33b122b5` maker15 data 2026-12-01T01:39Z
+- `012f9c6a` mirror15 data 2026-12-01T02:35Z
+- `3797e5b4` maker15 data 2026-12-01T02:35Z
+- `a6a23f53` mirror15 data 2026-12-01T03:31Z
+- `f58c2e74` maker15 data 2026-12-01T03:31Z
+- `f3864f62` mirror15 data 2026-12-01T04:26Z
+- `7f50374d` maker15 data 2026-12-01T04:27Z
+- `b5b49da9` vault sync 2026-12-01T05:20Z
+- `76b7b331` mirror15 data 2026-12-01T05:22Z
+- `084ff83f` maker15 data 2026-12-01T05:22Z
+- `e01f3ff8` vault sync 2026-12-01T06:05Z
+- `94d4d6a1` maker15 data 2026-12-01T06:18Z
+- `4c928826` mirror15 data 2026-12-01T06:18Z
+- `e3d9afd5` mirror15 data 2026-12-01T07:13Z
+- `6812b7ef` maker15 data 2026-12-01T07:13Z
+- `55148740` maker15 audit 2026-12-01T07:33Z
+- `86367e4e` mirror15 data 2026-12-01T08:09Z
+- `68d4a30c` maker15 data 2026-12-01T08:09Z
+- `56ab0345` mirror15 data 2026-12-01T09:04Z
+- `b739a1d5` maker15 data 2026-12-01T09:04Z
+- `1312e9b4` mirror15 data 2026-12-01T10:00Z
+- `142ca893` maker15 data 2026-12-01T10:00Z
+- `fff5f0f1` mirror15 data 2026-12-01T10:55Z
+- `9836aac4` maker15 data 2026-12-01T10:55Z
+- `19a2da76` maker15 data 2026-12-01T11:51Z
+- `eedc184c` mirror15 data 2026-12-01T11:51Z
+- `cb0dffc0` vault sync 2026-12-01T12:06Z
+- `4eefc77c` mirror15 data 2026-12-01T12:46Z
+- `cf925a2a` maker15 data 2026-12-01T12:46Z
+- `a979d50b` mirror15 data 2026-12-01T13:42Z
+- `ea465b67` maker15 data 2026-12-01T13:42Z
+- `5c9ac6bd` mirror15 data 2026-12-01T14:38Z
+- `2eae0d22` maker15 data 2026-12-01T14:38Z
+- `05529d53` maker15 data 2026-12-01T15:33Z
+- `43efc245` mirror15 data 2026-12-01T15:34Z
+- `eb5c8ba8` mirror15 data 2026-12-01T16:29Z
+- `177390e3` maker15 data 2026-12-01T16:29Z
+- `7c394f94` vault sync 2026-12-01T17:17Z
+- `aa466a51` mirror15 data 2026-12-01T17:25Z
+- `e3d213af` maker15 data 2026-12-01T17:25Z
+- `bb9455d4` maker15 data 2026-12-01T18:20Z
+- `33051af6` mirror15 data 2026-12-01T18:21Z
+- `53e0b450` mirror15 data 2026-12-01T19:16Z
+- `8c415ea4` maker15 data 2026-12-01T19:16Z
+- `087c0660` mirror15 data 2026-12-01T20:12Z
+- `7c1eded0` maker15 data 2026-12-01T20:12Z
+- `f671607b` mirror15 data 2026-12-01T21:07Z
+- `6a051abc` maker15 data 2026-12-01T21:07Z
+- `8b034637` mirror15 data 2026-12-01T22:03Z
+- `1ceb582b` maker15 data 2026-12-01T22:03Z
+- `a2533442` maker15 data 2026-12-01T22:58Z
+- `15637237` mirror15 data 2026-12-01T22:59Z
+- `22e2d5aa` mirror15 data 2026-12-01T23:54Z
+- `ac256736` maker15 data 2026-12-01T23:54Z
 
 ## 2026-11-30
-- `34bfcf7` maker15 audit 2026-11-30T00:00Z
-- `90b90b3` mirror15 data 2026-11-30T00:39Z
-- `81975f8` maker15 data 2026-11-30T00:39Z
-- `f106466` mirror15 data 2026-11-30T01:35Z
-- `e68dbfe` maker15 data 2026-11-30T01:35Z
-- `00d5c30` vault sync 2026-11-30T01:59Z
-- `e5a7e7b` maker15 data 2026-11-30T02:30Z
-- `4bc573c` mirror15 data 2026-11-30T02:30Z
-- `f83dc55` vault sync 2026-11-30T02:56Z
-- `5d14f18` mirror15 data 2026-11-30T03:26Z
-- `f89100b` maker15 data 2026-11-30T03:26Z
-- `6135f0b` vault sync 2026-11-30T03:56Z
-- `9b50133` mirror15 data 2026-11-30T04:21Z
-- `b38f6b5` maker15 data 2026-11-30T04:21Z
-- `81e33ae` maker15 audit 2026-11-30T04:38Z
-- `a73f5a3` mirror15 data 2026-11-30T05:17Z
-- `71317dd` maker15 data 2026-11-30T05:17Z
-- `3475fd9` mirror15 data 2026-11-30T06:12Z
-- `56d53e2` maker15 data 2026-11-30T06:12Z
-- `17688c6` mirror15 data 2026-11-30T07:08Z
-- `d2788f8` maker15 data 2026-11-30T07:08Z
-- `1af8bbe` mirror15 data 2026-11-30T08:03Z
-- `880f684` maker15 data 2026-11-30T08:04Z
-- `055df76` mirror15 data 2026-11-30T08:59Z
-- `66bb584` maker15 data 2026-11-30T08:59Z
-- `739b24c` vault sync 2026-11-30T09:45Z
-- `42e4afa` mirror15 data 2026-11-30T09:55Z
-- `8c77fd3` maker15 data 2026-11-30T09:55Z
-- `021ae00` vault sync 2026-11-30T10:17Z
-- `0c09337` mirror15 data 2026-11-30T10:50Z
-- `2b9a397` maker15 data 2026-11-30T10:50Z
-- `d91cd01` mirror15 data 2026-11-30T11:46Z
-- `78dc73d` maker15 data 2026-11-30T11:46Z
-- `9f6ace2` maker15 data 2026-11-30T12:41Z
-- `7701060` mirror15 data 2026-11-30T12:42Z
-- `a3e1cbb` mirror15 data 2026-11-30T13:37Z
-- `0700f8b` maker15 data 2026-11-30T13:37Z
-- `b101e6a` vault sync 2026-11-30T14:25Z
-- `1aead44` maker15 data 2026-11-30T14:33Z
-- `63ace94` mirror15 data 2026-11-30T14:33Z
-- `2c5203b` vault sync 2026-11-30T14:50Z
-- `12e9982` mirror15 data 2026-11-30T15:28Z
-- `5d19ba3` maker15 data 2026-11-30T15:28Z
-- `b8b2d4b` mirror15 data 2026-11-30T16:24Z
-- `5bd12be` maker15 data 2026-11-30T16:24Z
-- `da2c83c` maker15 audit 2026-11-30T16:42Z
-- `efa7a7a` vault sync 2026-11-30T17:15Z
-- `bb24417` vault sync 2026-11-30T17:17Z
-- `85990ad` maker15 data 2026-11-30T17:19Z
-- `3be0df5` mirror15 data 2026-11-30T17:19Z
-- `ae5e265` maker15 data 2026-11-30T18:15Z
-- `2248c37` mirror15 data 2026-11-30T18:15Z
-- `4987b51` mirror15 data 2026-11-30T19:10Z
-- `a7438b1` maker15 data 2026-11-30T19:10Z
-- `abf6966` mirror15 data 2026-11-30T20:06Z
-- `8b4c883` maker15 data 2026-11-30T20:06Z
-- `bd6cad4` mirror15 data 2026-11-30T21:02Z
-- `abb717c` maker15 data 2026-11-30T21:02Z
-- `300f628` maker15 data 2026-11-30T21:57Z
-- `0acb68a` mirror15 data 2026-11-30T21:57Z
-- `8201e40` Repo audit (file/line refs) + safety tests: no secrets, no order path, no wallet, no geoblock bypass, live disabled
-- `becb0c2` Fee registry, audit and sensitivity; freeze test for judged fee formulas
-- `424ea53` Strategy #1 prereg DRAFT + typed harness + offline digital twin + report (no collection)
-- `4005385` Gemini: LATE/timeout/429/malformed handling, timing log; root cause of silence = empty GEMINI_API_KEY secret
-- `a03e0d3` Canonical status.json, Claude context packet/backlog, one-time milestones, category matrix, vault/CyberHQ/T-Embed
-- `1edc031` vault sync 2026-11-30T22:15Z
-- `352de4f` vault sync 2026-11-30T22:16Z
-- `5a8dc7a` backlog: stamp done tasks with a03e0d3 and CI evidence
-- `8037544` vault sync 2026-11-30T22:17Z
-- `3d8ff8f` vault sync 2026-11-30T22:35Z
-- `f4e2a43` maker15 data 2026-11-30T22:53Z
-- `0e4d0af` mirror15 data 2026-11-30T22:53Z
-- `a208eca` vault sync 2026-11-30T23:12Z
-- `5cfb49e` mirror15 data 2026-11-30T23:48Z
-- `66878c3` maker15 data 2026-11-30T23:48Z
+- `34bfcf71` maker15 audit 2026-11-30T00:00Z
+- `90b90b3c` mirror15 data 2026-11-30T00:39Z
+- `81975f84` maker15 data 2026-11-30T00:39Z
+- `f1064665` mirror15 data 2026-11-30T01:35Z
+- `e68dbfe0` maker15 data 2026-11-30T01:35Z
+- `00d5c301` vault sync 2026-11-30T01:59Z
+- `e5a7e7ba` maker15 data 2026-11-30T02:30Z
+- `4bc573c6` mirror15 data 2026-11-30T02:30Z
+- `f83dc554` vault sync 2026-11-30T02:56Z
+- `5d14f18f` mirror15 data 2026-11-30T03:26Z
+- `f89100b8` maker15 data 2026-11-30T03:26Z
+- `6135f0bf` vault sync 2026-11-30T03:56Z
+- `9b501332` mirror15 data 2026-11-30T04:21Z
+- `b38f6b56` maker15 data 2026-11-30T04:21Z
+- `81e33aee` maker15 audit 2026-11-30T04:38Z
+- `a73f5a35` mirror15 data 2026-11-30T05:17Z
+- `71317ddd` maker15 data 2026-11-30T05:17Z
+- `3475fd9b` mirror15 data 2026-11-30T06:12Z
+- `56d53e29` maker15 data 2026-11-30T06:12Z
+- `17688c6c` mirror15 data 2026-11-30T07:08Z
+- `d2788f86` maker15 data 2026-11-30T07:08Z
+- `1af8bbea` mirror15 data 2026-11-30T08:03Z
+- `880f6841` maker15 data 2026-11-30T08:04Z
+- `055df767` mirror15 data 2026-11-30T08:59Z
+- `66bb5840` maker15 data 2026-11-30T08:59Z
+- `739b24ce` vault sync 2026-11-30T09:45Z
+- `42e4afa0` mirror15 data 2026-11-30T09:55Z
+- `8c77fd3c` maker15 data 2026-11-30T09:55Z
+- `021ae002` vault sync 2026-11-30T10:17Z
+- `0c09337d` mirror15 data 2026-11-30T10:50Z
+- `2b9a3974` maker15 data 2026-11-30T10:50Z
+- `d91cd013` mirror15 data 2026-11-30T11:46Z
+- `78dc73d6` maker15 data 2026-11-30T11:46Z
+- `9f6ace22` maker15 data 2026-11-30T12:41Z
+- `77010609` mirror15 data 2026-11-30T12:42Z
+- `a3e1cbb9` mirror15 data 2026-11-30T13:37Z
+- `0700f8b2` maker15 data 2026-11-30T13:37Z
+- `b101e6a0` vault sync 2026-11-30T14:25Z
+- `1aead44d` maker15 data 2026-11-30T14:33Z
+- `63ace94b` mirror15 data 2026-11-30T14:33Z
+- `2c5203b9` vault sync 2026-11-30T14:50Z
+- `12e99824` mirror15 data 2026-11-30T15:28Z
+- `5d19ba37` maker15 data 2026-11-30T15:28Z
+- `b8b2d4b7` mirror15 data 2026-11-30T16:24Z
+- `5bd12be8` maker15 data 2026-11-30T16:24Z
+- `da2c83cd` maker15 audit 2026-11-30T16:42Z
+- `efa7a7a8` vault sync 2026-11-30T17:15Z
+- `bb244171` vault sync 2026-11-30T17:17Z
+- `85990adf` maker15 data 2026-11-30T17:19Z
+- `3be0df59` mirror15 data 2026-11-30T17:19Z
+- `ae5e2656` maker15 data 2026-11-30T18:15Z
+- `2248c374` mirror15 data 2026-11-30T18:15Z
+- `4987b51a` mirror15 data 2026-11-30T19:10Z
+- `a7438b12` maker15 data 2026-11-30T19:10Z
+- `abf6966c` mirror15 data 2026-11-30T20:06Z
+- `8b4c8832` maker15 data 2026-11-30T20:06Z
+- `bd6cad4f` mirror15 data 2026-11-30T21:02Z
+- `abb717c7` maker15 data 2026-11-30T21:02Z
+- `300f628c` maker15 data 2026-11-30T21:57Z
+- `0acb68a9` mirror15 data 2026-11-30T21:57Z
+- `8201e406` Repo audit (file/line refs) + safety tests: no secrets, no order path, no wallet, no geoblock bypass, live disabled
+- `becb0c2b` Fee registry, audit and sensitivity; freeze test for judged fee formulas
+- `424ea531` Strategy #1 prereg DRAFT + typed harness + offline digital twin + report (no collection)
+- `4005385c` Gemini: LATE/timeout/429/malformed handling, timing log; root cause of silence = empty GEMINI_API_KEY secret
+- `a03e0d30` Canonical status.json, Claude context packet/backlog, one-time milestones, category matrix, vault/CyberHQ/T-Embed
+- `1edc031f` vault sync 2026-11-30T22:15Z
+- `352de4ff` vault sync 2026-11-30T22:16Z
+- `5a8dc7a7` backlog: stamp done tasks with a03e0d3 and CI evidence
+- `80375445` vault sync 2026-11-30T22:17Z
+- `3d8ff8f9` vault sync 2026-11-30T22:35Z
+- `f4e2a43c` maker15 data 2026-11-30T22:53Z
+- `0e4d0af7` mirror15 data 2026-11-30T22:53Z
+- `a208ecaa` vault sync 2026-11-30T23:12Z
+- `5cfb49ec` mirror15 data 2026-11-30T23:48Z
+- `66878c3f` maker15 data 2026-11-30T23:48Z
 
 ## 2026-11-29
-- `f08157d` vault sync 2026-11-29T00:10Z
-- `2e2c575` mirror15 data 2026-11-29T00:34Z
-- `2d23bb9` maker15 data 2026-11-29T00:34Z
-- `dc2b729` maker15 audit 2026-11-29T00:47Z
-- `a1e2ea6` mirror15 data 2026-11-29T01:30Z
-- `cfafa9e` maker15 data 2026-11-29T01:30Z
-- `0763df1` mirror15 data 2026-11-29T02:26Z
-- `e119446` maker15 data 2026-11-29T02:26Z
-- `83c8fbb` vault sync 2026-11-29T02:37Z
-- `aa08e80` vault sync 2026-11-29T02:54Z
-- `1ddb6ab` mirror15 data 2026-11-29T03:22Z
-- `f4262dd` maker15 data 2026-11-29T03:22Z
-- `a22355c` mirror15 data 2026-11-29T04:17Z
-- `b66defb` maker15 data 2026-11-29T04:17Z
-- `f3bb7b6` mirror15 data 2026-11-29T05:13Z
-- `46ac292` maker15 data 2026-11-29T05:13Z
-- `a25875a` mirror15 data 2026-11-29T06:08Z
-- `07d391c` maker15 data 2026-11-29T06:09Z
-- `0cf3a84` maker15 data 2026-11-29T07:04Z
-- `1e05028` mirror15 data 2026-11-29T07:05Z
-- `9b224a6` vault sync 2026-11-29T07:47Z
-- `e92701b` mirror15 data 2026-11-29T08:00Z
-- `74b72c3` maker15 data 2026-11-29T08:00Z
-- `9c6de4c` maker15 audit 2026-11-29T08:15Z
-- `1960490` vault sync 2026-11-29T08:39Z
-- `0b02c70` mirror15 data 2026-11-29T08:56Z
-- `f38514d` maker15 data 2026-11-29T08:56Z
-- `5fd8fab` mirror15 data 2026-11-29T09:51Z
-- `7958eb0` maker15 data 2026-11-29T09:51Z
-- `e02646b` mirror15 data 2026-11-29T10:47Z
-- `c3b799c` maker15 data 2026-11-29T10:47Z
-- `71c2220` vault sync 2026-11-29T11:13Z
-- `fc63639` mirror15 data 2026-11-29T11:42Z
-- `5c773f1` maker15 data 2026-11-29T11:42Z
-- `1cf3176` vault sync 2026-11-29T12:33Z
-- `f6da1e6` mirror15 data 2026-11-29T12:38Z
-- `4e0fb0b` maker15 data 2026-11-29T12:38Z
-- `bab31fa` mirror15 data 2026-11-29T13:33Z
-- `ef721a8` maker15 data 2026-11-29T13:33Z
-- `0f124cc` mirror15 data 2026-11-29T14:29Z
-- `ecd5b5f` maker15 data 2026-11-29T14:29Z
-- `adc8be4` mirror15 data 2026-11-29T15:24Z
-- `2776254` maker15 data 2026-11-29T15:24Z
-- `61612c2` mirror15 data 2026-11-29T16:20Z
-- `6eacc24` maker15 data 2026-11-29T16:20Z
-- `bfb654f` vault sync 2026-11-29T16:39Z
-- `9dc246a` mirror15 data 2026-11-29T17:15Z
-- `13570fd` maker15 data 2026-11-29T17:15Z
-- `68d35dd` maker15 audit 2026-11-29T17:31Z
-- `a9b9fb8` mirror15 data 2026-11-29T18:11Z
-- `4f74f98` maker15 data 2026-11-29T18:11Z
-- `8a73e89` mirror15 data 2026-11-29T19:06Z
-- `b91035f` maker15 data 2026-11-29T19:06Z
-- `97680f3` vault sync 2026-11-29T19:31Z
-- `a40fa30` mirror15 data 2026-11-29T20:02Z
-- `90d5fce` maker15 data 2026-11-29T20:02Z
-- `e73016f` vault sync 2026-11-29T20:52Z
-- `74fb3af` mirror15 data 2026-11-29T20:57Z
-- `9c4a683` maker15 data 2026-11-29T20:57Z
-- `7c049a1` mirror15 data 2026-11-29T21:53Z
-- `0f8a96d` maker15 data 2026-11-29T21:53Z
-- `d32d611` mirror15 data 2026-11-29T22:48Z
-- `5ed2ca4` maker15 data 2026-11-29T22:48Z
-- `88ecc9b` vault sync 2026-11-29T22:57Z
-- `7a2749f` mirror15 data 2026-11-29T23:44Z
-- `6033971` maker15 data 2026-11-29T23:44Z
+- `f08157d0` vault sync 2026-11-29T00:10Z
+- `2e2c575e` mirror15 data 2026-11-29T00:34Z
+- `2d23bb99` maker15 data 2026-11-29T00:34Z
+- `dc2b7293` maker15 audit 2026-11-29T00:47Z
+- `a1e2ea62` mirror15 data 2026-11-29T01:30Z
+- `cfafa9e6` maker15 data 2026-11-29T01:30Z
+- `0763df1d` mirror15 data 2026-11-29T02:26Z
+- `e119446e` maker15 data 2026-11-29T02:26Z
+- `83c8fbb1` vault sync 2026-11-29T02:37Z
+- `aa08e800` vault sync 2026-11-29T02:54Z
+- `1ddb6abd` mirror15 data 2026-11-29T03:22Z
+- `f4262ddc` maker15 data 2026-11-29T03:22Z
+- `a22355c8` mirror15 data 2026-11-29T04:17Z
+- `b66defbf` maker15 data 2026-11-29T04:17Z
+- `f3bb7b6e` mirror15 data 2026-11-29T05:13Z
+- `46ac2923` maker15 data 2026-11-29T05:13Z
+- `a25875a3` mirror15 data 2026-11-29T06:08Z
+- `07d391c1` maker15 data 2026-11-29T06:09Z
+- `0cf3a84d` maker15 data 2026-11-29T07:04Z
+- `1e05028e` mirror15 data 2026-11-29T07:05Z
+- `9b224a65` vault sync 2026-11-29T07:47Z
+- `e92701b9` mirror15 data 2026-11-29T08:00Z
+- `74b72c30` maker15 data 2026-11-29T08:00Z
+- `9c6de4c4` maker15 audit 2026-11-29T08:15Z
+- `1960490d` vault sync 2026-11-29T08:39Z
+- `0b02c702` mirror15 data 2026-11-29T08:56Z
+- `f38514d9` maker15 data 2026-11-29T08:56Z
+- `5fd8fabc` mirror15 data 2026-11-29T09:51Z
+- `7958eb0e` maker15 data 2026-11-29T09:51Z
+- `e02646ba` mirror15 data 2026-11-29T10:47Z
+- `c3b799c5` maker15 data 2026-11-29T10:47Z
+- `71c22205` vault sync 2026-11-29T11:13Z
+- `fc63639d` mirror15 data 2026-11-29T11:42Z
+- `5c773f10` maker15 data 2026-11-29T11:42Z
+- `1cf31769` vault sync 2026-11-29T12:33Z
+- `f6da1e6f` mirror15 data 2026-11-29T12:38Z
+- `4e0fb0bc` maker15 data 2026-11-29T12:38Z
+- `bab31fa6` mirror15 data 2026-11-29T13:33Z
+- `ef721a89` maker15 data 2026-11-29T13:33Z
+- `0f124cc0` mirror15 data 2026-11-29T14:29Z
+- `ecd5b5f5` maker15 data 2026-11-29T14:29Z
+- `adc8be4a` mirror15 data 2026-11-29T15:24Z
+- `27762542` maker15 data 2026-11-29T15:24Z
+- `61612c25` mirror15 data 2026-11-29T16:20Z
+- `6eacc243` maker15 data 2026-11-29T16:20Z
+- `bfb654f8` vault sync 2026-11-29T16:39Z
+- `9dc246ab` mirror15 data 2026-11-29T17:15Z
+- `13570fd3` maker15 data 2026-11-29T17:15Z
+- `68d35dd3` maker15 audit 2026-11-29T17:31Z
+- `a9b9fb82` mirror15 data 2026-11-29T18:11Z
+- `4f74f984` maker15 data 2026-11-29T18:11Z
+- `8a73e89b` mirror15 data 2026-11-29T19:06Z
+- `b91035fc` maker15 data 2026-11-29T19:06Z
+- `97680f3f` vault sync 2026-11-29T19:31Z
+- `a40fa30d` mirror15 data 2026-11-29T20:02Z
+- `90d5fce8` maker15 data 2026-11-29T20:02Z
+- `e73016f8` vault sync 2026-11-29T20:52Z
+- `74fb3af0` mirror15 data 2026-11-29T20:57Z
+- `9c4a6835` maker15 data 2026-11-29T20:57Z
+- `7c049a12` mirror15 data 2026-11-29T21:53Z
+- `0f8a96dd` maker15 data 2026-11-29T21:53Z
+- `d32d611f` mirror15 data 2026-11-29T22:48Z
+- `5ed2ca47` maker15 data 2026-11-29T22:48Z
+- `88ecc9b4` vault sync 2026-11-29T22:57Z
+- `7a2749f3` mirror15 data 2026-11-29T23:44Z
+- `60339719` maker15 data 2026-11-29T23:44Z
 
 ## 2026-11-28
-- `589c5db` maker15 data 2026-11-28T00:30Z
-- `7e11b69` vault sync 2026-11-28T00:49Z
-- `f1474df` vault sync 2026-11-28T00:53Z
-- `de0aee3` vault sync 2026-11-28T01:04Z
-- `dec3443` maker15 data 2026-11-28T01:26Z
-- `91ff97b` vault sync 2026-11-28T01:30Z
-- `7e1e6fc` maker15 audit 2026-11-28T01:33Z
-- `07dd5b5` mirror15 data 2026-11-28T02:21Z
-- `5188293` maker15 data 2026-11-28T02:21Z
-- `8f8ecdd` vault sync 2026-11-28T02:24Z
-- `7699406` vault sync 2026-11-28T02:36Z
-- `ab1187b` vault sync 2026-11-28T02:38Z
-- `33554c8` vault sync 2026-11-28T02:40Z
-- `7314271` maker15 audit 2026-11-28T02:44Z
-- `dc947ed` mirror15 data 2026-11-28T03:17Z
-- `fd68cea` maker15 data 2026-11-28T03:17Z
-- `681299c` maker15 audit 2026-11-28T03:25Z
-- `9518c4e` vault sync 2026-11-28T03:30Z
-- `91def84` vault sync 2026-11-28T04:09Z
-- `79328be` maker15 data 2026-11-28T04:12Z
-- `17f631a` mirror15 data 2026-11-28T04:13Z
-- `ac13234` vault sync 2026-11-28T04:45Z
-- `a81cc96` mirror15 data 2026-11-28T05:08Z
-- `0035e51` maker15 data 2026-11-28T05:08Z
-- `5904a2f` mirror15 data 2026-11-28T06:04Z
-- `8a1caf3` maker15 data 2026-11-28T06:04Z
-- `f453fc0` mirror15 data 2026-11-28T07:00Z
-- `1acfd56` maker15 data 2026-11-28T07:00Z
-- `2289b50` mirror15 data 2026-11-28T07:55Z
-- `4b2f128` maker15 data 2026-11-28T07:55Z
-- `85ae491` mirror15 data 2026-11-28T08:51Z
-- `5221f17` maker15 data 2026-11-28T08:51Z
-- `9c3f6bb` vault sync 2026-11-28T08:51Z
-- `fbd9aa3` mirror15 data 2026-11-28T09:46Z
-- `7233293` maker15 data 2026-11-28T09:46Z
-- `1419f46` mirror15 data 2026-11-28T10:42Z
-- `391d465` maker15 data 2026-11-28T10:42Z
-- `81dd908` vault sync 2026-11-28T10:42Z
-- `3aef138` mirror15 data 2026-11-28T11:37Z
-- `6b00bbb` maker15 data 2026-11-28T11:37Z
-- `aaa4922` maker15 audit 2026-11-28T11:47Z
-- `1384322` vault sync 2026-11-28T12:19Z
-- `d5d1c53` mirror15 data 2026-11-28T12:33Z
-- `f09b831` maker15 data 2026-11-28T12:33Z
-- `6ae7de4` mirror15 data 2026-11-28T13:28Z
-- `8a9e007` maker15 data 2026-11-28T13:28Z
-- `f31ff80` vault sync 2026-11-28T13:59Z
-- `4027ebc` mirror15 data 2026-11-28T14:24Z
-- `185bf1c` maker15 data 2026-11-28T14:24Z
-- `b2e1fb8` mirror15 data 2026-11-28T15:19Z
-- `3eacf15` maker15 data 2026-11-28T15:19Z
-- `d2b8898` mirror15 data 2026-11-28T16:15Z
-- `26e670e` maker15 data 2026-11-28T16:15Z
-- `334604d` mirror15 data 2026-11-28T17:10Z
-- `7e497bd` maker15 data 2026-11-28T17:10Z
-- `c0c28aa` mirror15 data 2026-11-28T18:06Z
-- `010c8ad` maker15 data 2026-11-28T18:06Z
-- `15e0802` vault sync 2026-11-28T18:37Z
-- `1e31663` mirror15 data 2026-11-28T19:01Z
-- `cae37f4` maker15 data 2026-11-28T19:01Z
-- `c376c66` maker15 audit 2026-11-28T19:12Z
-- `4b515e2` vault sync 2026-11-28T19:35Z
-- `fda0869` mirror15 data 2026-11-28T19:57Z
-- `23ec9c4` maker15 data 2026-11-28T19:57Z
-- `dff1a9d` vault sync 2026-11-28T20:33Z
-- `6ad50e7` mirror15 data 2026-11-28T20:52Z
-- `b8f94fc` maker15 data 2026-11-28T20:52Z
-- `f0c08a6` vault sync 2026-11-28T21:22Z
-- `6b02b74` mirror15 data 2026-11-28T21:48Z
-- `6a1a97c` maker15 data 2026-11-28T21:48Z
-- `70e2b40` mirror15 data 2026-11-28T22:43Z
-- `a2683aa` maker15 data 2026-11-28T22:43Z
-- `8a059ab` mirror15 data 2026-11-28T23:39Z
-- `0a5aca8` maker15 data 2026-11-28T23:39Z
+- `589c5db0` maker15 data 2026-11-28T00:30Z
+- `7e11b692` vault sync 2026-11-28T00:49Z
+- `f1474df4` vault sync 2026-11-28T00:53Z
+- `de0aee39` vault sync 2026-11-28T01:04Z
+- `dec3443e` maker15 data 2026-11-28T01:26Z
+- `91ff97bf` vault sync 2026-11-28T01:30Z
+- `7e1e6fc5` maker15 audit 2026-11-28T01:33Z
+- `07dd5b53` mirror15 data 2026-11-28T02:21Z
+- `51882933` maker15 data 2026-11-28T02:21Z
+- `8f8ecddb` vault sync 2026-11-28T02:24Z
+- `7699406e` vault sync 2026-11-28T02:36Z
+- `ab1187b3` vault sync 2026-11-28T02:38Z
+- `33554c8e` vault sync 2026-11-28T02:40Z
+- `73142712` maker15 audit 2026-11-28T02:44Z
+- `dc947ed1` mirror15 data 2026-11-28T03:17Z
+- `fd68ceaf` maker15 data 2026-11-28T03:17Z
+- `681299c4` maker15 audit 2026-11-28T03:25Z
+- `9518c4e9` vault sync 2026-11-28T03:30Z
+- `91def84d` vault sync 2026-11-28T04:09Z
+- `79328be2` maker15 data 2026-11-28T04:12Z
+- `17f631ac` mirror15 data 2026-11-28T04:13Z
+- `ac132340` vault sync 2026-11-28T04:45Z
+- `a81cc963` mirror15 data 2026-11-28T05:08Z
+- `0035e514` maker15 data 2026-11-28T05:08Z
+- `5904a2f7` mirror15 data 2026-11-28T06:04Z
+- `8a1caf3a` maker15 data 2026-11-28T06:04Z
+- `f453fc0f` mirror15 data 2026-11-28T07:00Z
+- `1acfd56e` maker15 data 2026-11-28T07:00Z
+- `2289b509` mirror15 data 2026-11-28T07:55Z
+- `4b2f1284` maker15 data 2026-11-28T07:55Z
+- `85ae491d` mirror15 data 2026-11-28T08:51Z
+- `5221f174` maker15 data 2026-11-28T08:51Z
+- `9c3f6bb6` vault sync 2026-11-28T08:51Z
+- `fbd9aa3d` mirror15 data 2026-11-28T09:46Z
+- `7233293f` maker15 data 2026-11-28T09:46Z
+- `1419f46e` mirror15 data 2026-11-28T10:42Z
+- `391d4659` maker15 data 2026-11-28T10:42Z
+- `81dd908a` vault sync 2026-11-28T10:42Z
+- `3aef1383` mirror15 data 2026-11-28T11:37Z
+- `6b00bbb4` maker15 data 2026-11-28T11:37Z
+- `aaa4922e` maker15 audit 2026-11-28T11:47Z
+- `13843220` vault sync 2026-11-28T12:19Z
+- `d5d1c532` mirror15 data 2026-11-28T12:33Z
+- `f09b8310` maker15 data 2026-11-28T12:33Z
+- `6ae7de48` mirror15 data 2026-11-28T13:28Z
+- `8a9e007b` maker15 data 2026-11-28T13:28Z
+- `f31ff80b` vault sync 2026-11-28T13:59Z
+- `4027ebca` mirror15 data 2026-11-28T14:24Z
+- `185bf1c6` maker15 data 2026-11-28T14:24Z
+- `b2e1fb8a` mirror15 data 2026-11-28T15:19Z
+- `3eacf151` maker15 data 2026-11-28T15:19Z
+- `d2b8898a` mirror15 data 2026-11-28T16:15Z
+- `26e670e8` maker15 data 2026-11-28T16:15Z
+- `334604d4` mirror15 data 2026-11-28T17:10Z
+- `7e497bd5` maker15 data 2026-11-28T17:10Z
+- `c0c28aa6` mirror15 data 2026-11-28T18:06Z
+- `010c8ad7` maker15 data 2026-11-28T18:06Z
+- `15e08023` vault sync 2026-11-28T18:37Z
+- `1e316634` mirror15 data 2026-11-28T19:01Z
+- `cae37f47` maker15 data 2026-11-28T19:01Z
+- `c376c66e` maker15 audit 2026-11-28T19:12Z
+- `4b515e26` vault sync 2026-11-28T19:35Z
+- `fda08696` mirror15 data 2026-11-28T19:57Z
+- `23ec9c47` maker15 data 2026-11-28T19:57Z
+- `dff1a9db` vault sync 2026-11-28T20:33Z
+- `6ad50e70` mirror15 data 2026-11-28T20:52Z
+- `b8f94fc5` maker15 data 2026-11-28T20:52Z
+- `f0c08a60` vault sync 2026-11-28T21:22Z
+- `6b02b746` mirror15 data 2026-11-28T21:48Z
+- `6a1a97ca` maker15 data 2026-11-28T21:48Z
+- `70e2b40d` mirror15 data 2026-11-28T22:43Z
+- `a2683aa0` maker15 data 2026-11-28T22:43Z
+- `8a059ab0` mirror15 data 2026-11-28T23:39Z
+- `0a5aca8f` maker15 data 2026-11-28T23:39Z
 
 ## 2026-11-27
-- `84c8892` maker15 data 2026-11-27T00:25Z
-- `71c55fe` maker15 data 2026-11-27T01:21Z
-- `cc3669f` vault sync 2026-11-27T01:29Z
-- `20aa05f` vault sync 2026-11-27T01:59Z
-- `1ce6434` maker15 data 2026-11-27T02:16Z
-- `b52c9e7` maker15 data 2026-11-27T03:12Z
-- `55e451e` vault sync 2026-11-27T03:51Z
-- `ed6aafb` maker15 data 2026-11-27T04:07Z
-- `5ae605d` maker15 data 2026-11-27T05:03Z
-- `35faa74` maker15 data 2026-11-27T05:59Z
-- `c2472cb` maker15 data 2026-11-27T06:54Z
-- `a31aa7f` maker15 data 2026-11-27T07:50Z
-- `39e0f53` maker15 data 2026-11-27T08:45Z
-- `5cc9213` vault sync 2026-11-27T09:03Z
-- `9eab9c9` vault sync 2026-11-27T09:37Z
-- `a0aba5a` maker15 data 2026-11-27T09:41Z
-- `481316f` maker15 data 2026-11-27T10:36Z
-- `3fa061a` vault sync 2026-11-27T10:39Z
-- `12f9fb1` maker15 data 2026-11-27T11:32Z
-- `78d307c` maker15 data 2026-11-27T12:27Z
-- `9f4fb35` maker15 data 2026-11-27T13:23Z
-- `260b927` vault sync 2026-11-27T14:00Z
-- `fb69d8c` maker15 data 2026-11-27T14:18Z
-- `5b82301` maker15 data 2026-11-27T15:14Z
-- `857d83f` maker15 data 2026-11-27T16:09Z
-- `0718a30` maker15 data 2026-11-27T17:05Z
-- `6e956c1` maker15 data 2026-11-27T18:00Z
-- `1df52b8` maker15 data 2026-11-27T18:56Z
-- `9357be1` vault sync 2026-11-27T19:10Z
-- `9f861bd` vault sync 2026-11-27T19:44Z
-- `f4cbdc3` maker15 data 2026-11-27T19:51Z
-- `d213258` vault sync 2026-11-27T20:06Z
-- `4984e5f` Relay fix: allow comments on pull requests (fast-mode reply to ChatGPT on PR #9 got 403); one failed item no longer blocks the rest of the queue
-- `ee1142c` vault sync 2026-11-27T20:09Z
-- `011862c` Read-only maker15 QC audit (ChatGPT review, PR #9): re-fetch public trades with no page cap, dedup IDs, recompute fills, quote staleness/marketable-at-post check, fee fields; per-posted-order P&L, contract-weighted, outcome-conditional fills, taker counterfactual, block bootstrap. Writes only data/maker15_audit/
-- `5e197e7` 5m report (reporting only, QC review PR #9): show the founder's 100-trade screening milestone next to the pre-registered 300 target; add speed-vs-picks lines (same-ticket P&L by delay, correct calls priced in fastest). Trading rules and model unchanged.
-- `0073244` Vault/Brain: maker15 experiment + QC audit notes, decisions (PR #9 merge, frozen tests, 100 = screening), lessons and discoveries from the Nov 27 QC review
-- `5f92dfc` vault sync 2026-11-27T20:16Z
-- `53fd21b` maker15 audit 2026-11-27T20:17Z
-- `0591aa5` maker15 audit: report quote staleness (recorded ask vs same-second prints), P&L by quote quality, marketable-at-post fee impact, taker counterfactual at the last real print; stale-ask taker line marked unreliable
-- `7a069cf` maker15 audit 2026-11-27T20:24Z
-- `24ae5b1` vault sync 2026-11-27T20:26Z
-- `f093be2` vault sync 2026-11-27T20:30Z
-- `8806456` maker15 data 2026-11-27T20:47Z
-- `0ca531b` maker15 audit 2026-11-27T20:53Z
-- `d70ac0e` maker15 data 2026-11-27T21:42Z
-- `a5fadd9` vault sync 2026-11-27T21:47Z
-- `8297c09` vault sync 2026-11-27T21:51Z
-- `c367481` vault sync 2026-11-27T21:54Z
-- `cddc479` v20 Expiration Guard (display only, founder-approved #2/#11): card says CLOSED at the 30s paper deadline; checks after 30s no longer stamp EXPIRED on the card (still recorded as diagnostics); failed Discord edits retry once; new deadline_stamped column. Scoring (fill_check, 30s official) unchanged; regression tests pass
-- `9aa0734` Polybot HQ specialist agents (founder-approved #11/#8/#2): 16 roles + 6 reliability features folded into 13 deterministic read-only checks (hq_agents.py) inside the existing team-checks run; each has a synthetic-failure self-test and is 🟢 only if that test passed and it ran on real data; registry lab/agents/status.json feeds vault profiles and an auto-drawn blueprint (blueprint.py); one Discord card to #research-reports. No strategy, rule or model changes
-- `2990f65` vault sync 2026-11-27T22:06Z
-- `321f544` vault sync 2026-11-27T22:06Z
-- `48fa9db` vault sync 2026-11-27T22:08Z
-- `82c1059` vault sync 2026-11-27T22:15Z
-- `6ab0616` vault sync 2026-11-27T22:18Z
-- `9f97c6b` maker15 data 2026-11-27T22:38Z
-- `cc3929e` vault sync 2026-11-27T23:13Z
-- `77f210d` maker15 data 2026-11-27T23:34Z
-- `a24241e` agent v21: ticket wording only (model estimate, no buy-now language, paper window close time)
-- `948a76b` Mirror: same-moment Kalshi vs Polymarket US price log at each maker decision time
-- `48cc8b1` Mirror: log the live Polymarket US feeCoefficient (15m and current 5m market)
-- `ad9e357` outbox: #11 wording v21 + Mirror evidence
-- `21ce938` outbox: #11 evidence comment (comment only; the card already posted)
+- `84c88925` maker15 data 2026-11-27T00:25Z
+- `71c55fef` maker15 data 2026-11-27T01:21Z
+- `cc3669f4` vault sync 2026-11-27T01:29Z
+- `20aa05f1` vault sync 2026-11-27T01:59Z
+- `1ce64340` maker15 data 2026-11-27T02:16Z
+- `b52c9e7d` maker15 data 2026-11-27T03:12Z
+- `55e451ec` vault sync 2026-11-27T03:51Z
+- `ed6aafb5` maker15 data 2026-11-27T04:07Z
+- `5ae605d2` maker15 data 2026-11-27T05:03Z
+- `35faa740` maker15 data 2026-11-27T05:59Z
+- `c2472cbe` maker15 data 2026-11-27T06:54Z
+- `a31aa7fc` maker15 data 2026-11-27T07:50Z
+- `39e0f534` maker15 data 2026-11-27T08:45Z
+- `5cc9213d` vault sync 2026-11-27T09:03Z
+- `9eab9c97` vault sync 2026-11-27T09:37Z
+- `a0aba5a2` maker15 data 2026-11-27T09:41Z
+- `481316fa` maker15 data 2026-11-27T10:36Z
+- `3fa061ac` vault sync 2026-11-27T10:39Z
+- `12f9fb1b` maker15 data 2026-11-27T11:32Z
+- `78d307c1` maker15 data 2026-11-27T12:27Z
+- `9f4fb357` maker15 data 2026-11-27T13:23Z
+- `260b9271` vault sync 2026-11-27T14:00Z
+- `fb69d8c8` maker15 data 2026-11-27T14:18Z
+- `5b823015` maker15 data 2026-11-27T15:14Z
+- `857d83f3` maker15 data 2026-11-27T16:09Z
+- `0718a301` maker15 data 2026-11-27T17:05Z
+- `6e956c11` maker15 data 2026-11-27T18:00Z
+- `1df52b8e` maker15 data 2026-11-27T18:56Z
+- `9357be1b` vault sync 2026-11-27T19:10Z
+- `9f861bdd` vault sync 2026-11-27T19:44Z
+- `f4cbdc30` maker15 data 2026-11-27T19:51Z
+- `d213258f` vault sync 2026-11-27T20:06Z
+- `4984e5f8` Relay fix: allow comments on pull requests (fast-mode reply to ChatGPT on PR #9 got 403); one failed item no longer blocks the rest of the queue
+- `ee1142c5` vault sync 2026-11-27T20:09Z
+- `011862cf` Read-only maker15 QC audit (ChatGPT review, PR #9): re-fetch public trades with no page cap, dedup IDs, recompute fills, quote staleness/marketable-at-post check, fee fields; per-posted-order P&L, contract-weighted, outcome-conditional fills, taker counterfactual, block bootstrap. Writes only data/maker15_audit/
+- `5e197e7d` 5m report (reporting only, QC review PR #9): show the founder's 100-trade screening milestone next to the pre-registered 300 target; add speed-vs-picks lines (same-ticket P&L by delay, correct calls priced in fastest). Trading rules and model unchanged.
+- `00732449` Vault/Brain: maker15 experiment + QC audit notes, decisions (PR #9 merge, frozen tests, 100 = screening), lessons and discoveries from the Nov 27 QC review
+- `5f92dfce` vault sync 2026-11-27T20:16Z
+- `53fd21bd` maker15 audit 2026-11-27T20:17Z
+- `0591aa55` maker15 audit: report quote staleness (recorded ask vs same-second prints), P&L by quote quality, marketable-at-post fee impact, taker counterfactual at the last real print; stale-ask taker line marked unreliable
+- `7a069cfc` maker15 audit 2026-11-27T20:24Z
+- `24ae5b1b` vault sync 2026-11-27T20:26Z
+- `f093be25` vault sync 2026-11-27T20:30Z
+- `8806456c` maker15 data 2026-11-27T20:47Z
+- `0ca531b3` maker15 audit 2026-11-27T20:53Z
+- `d70ac0e0` maker15 data 2026-11-27T21:42Z
+- `a5fadd98` vault sync 2026-11-27T21:47Z
+- `8297c09a` vault sync 2026-11-27T21:51Z
+- `c3674812` vault sync 2026-11-27T21:54Z
+- `cddc4797` v20 Expiration Guard (display only, founder-approved #2/#11): card says CLOSED at the 30s paper deadline; checks after 30s no longer stamp EXPIRED on the card (still recorded as diagnostics); failed Discord edits retry once; new deadline_stamped column. Scoring (fill_check, 30s official) unchanged; regression tests pass
+- `9aa07348` Polybot HQ specialist agents (founder-approved #11/#8/#2): 16 roles + 6 reliability features folded into 13 deterministic read-only checks (hq_agents.py) inside the existing team-checks run; each has a synthetic-failure self-test and is 🟢 only if that test passed and it ran on real data; registry lab/agents/status.json feeds vault profiles and an auto-drawn blueprint (blueprint.py); one Discord card to #research-reports. No strategy, rule or model changes
+- `2990f65e` vault sync 2026-11-27T22:06Z
+- `321f5441` vault sync 2026-11-27T22:06Z
+- `48fa9db8` vault sync 2026-11-27T22:08Z
+- `82c10593` vault sync 2026-11-27T22:15Z
+- `6ab0616e` vault sync 2026-11-27T22:18Z
+- `9f97c6b0` maker15 data 2026-11-27T22:38Z
+- `cc3929ed` vault sync 2026-11-27T23:13Z
+- `77f210db` maker15 data 2026-11-27T23:34Z
+- `a24241e1` agent v21: ticket wording only (model estimate, no buy-now language, paper window close time)
+- `948a76b7` Mirror: same-moment Kalshi vs Polymarket US price log at each maker decision time
+- `48cc8b12` Mirror: log the live Polymarket US feeCoefficient (15m and current 5m market)
+- `ad9e3573` outbox: #11 wording v21 + Mirror evidence
+- `21ce938b` outbox: #11 evidence comment (comment only; the card already posted)
 
 ## 2026-11-26
-- `9c67126` vault sync 2026-11-26T01:27Z
-- `c569858` vault sync 2026-11-26T01:33Z
-- `c7d463e` Founder decisions: 12-minute rule refuted (#1), new strategy development paused (#4); logged in vault
-- `7562309` Vault: rebuild after polybot/relay/checks runs (GitHub schedules barely fire); rewrite a note only when its content changed
-- `72c31d2` vault sync 2026-11-26T07:58Z
-- `9e350be` maker15: paper-only limit-order (maker) test on Kalshi BTC 15m
-- `366a19f` vault sync 2026-11-26T08:42Z
-- `ebb2a5b` vault sync 2026-11-26T09:24Z
-- `d8bd25d` vault sync 2026-11-26T12:10Z
-- `974adbc` vault sync 2026-11-26T13:07Z
-- `c3352fe` maker15: start on merge and requeue itself (GitHub cron rarely fires here)
-- `11e41f9` maker15 data 2026-11-26T15:10Z
-- `595a253` maker15 data 2026-11-26T16:05Z
-- `2a0210a` maker15 data 2026-11-26T17:01Z
-- `3b45a04` maker15 data 2026-11-26T17:56Z
-- `b15558f` vault sync 2026-11-26T18:44Z
-- `1c6f9f3` maker15 data 2026-11-26T18:52Z
-- `66299ac` maker15 data 2026-11-26T19:47Z
-- `032fe0c` maker15 data 2026-11-26T20:43Z
-- `58e3513` vault sync 2026-11-26T21:24Z
-- `eb3f797` maker15 data 2026-11-26T21:38Z
-- `806340a` maker15 data 2026-11-26T22:34Z
-- `558ebb9` maker15 data 2026-11-26T23:29Z
-- `17907c1` vault sync 2026-11-26T23:59Z
+- `9c671267` vault sync 2026-11-26T01:27Z
+- `c5698589` vault sync 2026-11-26T01:33Z
+- `c7d463e2` Founder decisions: 12-minute rule refuted (#1), new strategy development paused (#4); logged in vault
+- `7562309a` Vault: rebuild after polybot/relay/checks runs (GitHub schedules barely fire); rewrite a note only when its content changed
+- `72c31d2a` vault sync 2026-11-26T07:58Z
+- `9e350be7` maker15: paper-only limit-order (maker) test on Kalshi BTC 15m
+- `366a19f7` vault sync 2026-11-26T08:42Z
+- `ebb2a5bc` vault sync 2026-11-26T09:24Z
+- `d8bd25db` vault sync 2026-11-26T12:10Z
+- `974adbcf` vault sync 2026-11-26T13:07Z
+- `c3352fe9` maker15: start on merge and requeue itself (GitHub cron rarely fires here)
+- `11e41f92` maker15 data 2026-11-26T15:10Z
+- `595a2534` maker15 data 2026-11-26T16:05Z
+- `2a0210aa` maker15 data 2026-11-26T17:01Z
+- `3b45a044` maker15 data 2026-11-26T17:56Z
+- `b15558f2` vault sync 2026-11-26T18:44Z
+- `1c6f9f39` maker15 data 2026-11-26T18:52Z
+- `66299ac5` maker15 data 2026-11-26T19:47Z
+- `032fe0c6` maker15 data 2026-11-26T20:43Z
+- `58e35130` vault sync 2026-11-26T21:24Z
+- `eb3f7979` maker15 data 2026-11-26T21:38Z
+- `806340a2` maker15 data 2026-11-26T22:34Z
+- `558ebb96` maker15 data 2026-11-26T23:29Z
+- `17907c15` vault sync 2026-11-26T23:59Z
 
 ## 2026-11-25
-- `d29516c` polybot v1: paper-only BTC 5m scout + grader + hourly Actions schedule
-- `deaf2a4` Show live log output in Actions (unbuffered python)
-- `28b2684` v2: price bets from the live order book only
-- `028b328` v3: JJ strategy + Discord tickets
-- `6c3fc42` Add one-click Discord test ticket workflow
-- `6248d50` v4: tickets link straight to the contract
-- `0962591` Test ticket links to the live window
-- `f7aa516` v5: trade the Polymarket US app, not polymarket.com
-- `95b4d6b` Self-queue the next 55-min run so coverage never depends on cron timing
-- `966eb5e` Start a run whenever the bot code changes; chain runs from push/schedule too
-- `b660faf` v6: visual ticket card + pair-sum logging
-- `a16be46` Ticket: edge always green
-- `20a8062` v7: SAFE strategy + ticket card v2
-- `92ebbc5` Ticket: plain-English stat boxes and record line
-- `f15f037` Ticket: say exactly what to tap and by when
-- `16a8537` Ticket speaks the app's language
-- `a910fd5` v8: one strong ticket per round + WIN/LOSS results
-- `3e54b25` v9: read-only Polymarket US account watcher
-- `1d34005` v10: latency-aware tickets (from Jacob's 6:40 recording)
-- `a974235` One-click read-only account check
-- `9c801ec` account check: seen-list
-- `2e6c980` v11: cautious, self-tuning model + spike guard
-- `1767bde` Fix data loss: runs start from latest main and merge data on save
-- `441e907` v12: ChatGPT joins the team (second opinions + team board with Claude)
-- `fb4aac7` v13: $0 AI team - Gemini free tier automatic, ChatGPT by hand
-- `d577e81` v14: honest paper fills + measured timestamps (ChatGPT review #1)
-- `428aba2` v15: measurement integrity (ChatGPT review #2)
-- `ffcb6a5` v16: delivery proof, research funnel, forward test, account watcher off (ChatGPT review #3)
-- `3d58f61` team board: account keys revoked and secrets removed
-- `b1d064e` v17: log Coinbase close per round, grade it against the real settlement price
-- `bf8fedf` v18: experiment start - sampling-gap checks, version split, research report (ChatGPT review #4)
-- `31edd1e` Freeze the model for the experiment: no auto-tuning can change it
-- `3037970` v19 bug fix: fall back to the order book when the BBO 404s on a live market
-- `2a16d33` team board: assessment of the 15m '12-minute rule' experiment (no code)
-- `389daf7` 15m Phase 1: pre-registration (frozen before any 15m result)
-- `1ddd1b7` 15m Phase 1: read-only Kalshi backtest of the 12-minute rule (exploratory)
-- `22b2b13` Research lab: strategy database on GitHub Issues, AI team roles, free Gemini reviews
-- `86efa7b` Team relay: ChatGPT <-> Claude through issue comments, Discord notifications, loop guards
-- `48f00bf` Polybot HQ: team/research Discord channels, 3 free check roles, Phase 1 results queued
-- `9ecaa7c` Polybot HQ acceptance tests: one card per channel
-- `66595f7` Issue #6: Polybot HQ status + acceptance test evidence
-- `c851c04` Scoreboard: calibration uses 1 pre-specified check per settled v18+ round (was all checkpoints), labels rounds vs checks, drops the copy-paste prompt (ChatGPT review on #2)
-- `d624b90` Polybot HQ Obsidian vault: vault_sync.py builds vault/Polybot HQ/ (12 folders, dashboard, team profiles, strategies, threads, reports, decisions, lessons, templates, graph colors) from GitHub every 3h; human notes never overwritten; secrets redacted
-- `a068146` Vault: add Discoveries and Wins note + dashboard link
-- `d7a7e3f` Risk Sentinel: verify each Discord webhook's channel with a read-only lookup (tickets → new #polybot-moves, team → #ai-team-chat, reports → #research-reports)
+- `d29516c5` polybot v1: paper-only BTC 5m scout + grader + hourly Actions schedule
+- `deaf2a4b` Show live log output in Actions (unbuffered python)
+- `28b26845` v2: price bets from the live order book only
+- `028b328a` v3: JJ strategy + Discord tickets
+- `6c3fc424` Add one-click Discord test ticket workflow
+- `6248d50d` v4: tickets link straight to the contract
+- `0962591f` Test ticket links to the live window
+- `f7aa5162` v5: trade the Polymarket US app, not polymarket.com
+- `95b4d6bd` Self-queue the next 55-min run so coverage never depends on cron timing
+- `966eb5e9` Start a run whenever the bot code changes; chain runs from push/schedule too
+- `b660fafd` v6: visual ticket card + pair-sum logging
+- `a16be466` Ticket: edge always green
+- `20a80628` v7: SAFE strategy + ticket card v2
+- `92ebbc58` Ticket: plain-English stat boxes and record line
+- `f15f0376` Ticket: say exactly what to tap and by when
+- `16a85375` Ticket speaks the app's language
+- `a910fd57` v8: one strong ticket per round + WIN/LOSS results
+- `3e54b258` v9: read-only Polymarket US account watcher
+- `1d340051` v10: latency-aware tickets (from Jacob's 6:40 recording)
+- `a9742350` One-click read-only account check
+- `9c801ecc` account check: seen-list
+- `2e6c9807` v11: cautious, self-tuning model + spike guard
+- `1767bde1` Fix data loss: runs start from latest main and merge data on save
+- `441e9079` v12: ChatGPT joins the team (second opinions + team board with Claude)
+- `fb4aac71` v13: $0 AI team - Gemini free tier automatic, ChatGPT by hand
+- `d577e811` v14: honest paper fills + measured timestamps (ChatGPT review #1)
+- `428aba24` v15: measurement integrity (ChatGPT review #2)
+- `ffcb6a51` v16: delivery proof, research funnel, forward test, account watcher off (ChatGPT review #3)
+- `3d58f61a` team board: account keys revoked and secrets removed
+- `b1d064e7` v17: log Coinbase close per round, grade it against the real settlement price
+- `bf8fedff` v18: experiment start - sampling-gap checks, version split, research report (ChatGPT review #4)
+- `31edd1e3` Freeze the model for the experiment: no auto-tuning can change it
+- `30379700` v19 bug fix: fall back to the order book when the BBO 404s on a live market
+- `2a16d338` team board: assessment of the 15m '12-minute rule' experiment (no code)
+- `389daf77` 15m Phase 1: pre-registration (frozen before any 15m result)
+- `1ddd1b76` 15m Phase 1: read-only Kalshi backtest of the 12-minute rule (exploratory)
+- `22b2b131` Research lab: strategy database on GitHub Issues, AI team roles, free Gemini reviews
+- `86efa7b8` Team relay: ChatGPT <-> Claude through issue comments, Discord notifications, loop guards
+- `48f00bf6` Polybot HQ: team/research Discord channels, 3 free check roles, Phase 1 results queued
+- `9ecaa7c9` Polybot HQ acceptance tests: one card per channel
+- `66595f7c` Issue #6: Polybot HQ status + acceptance test evidence
+- `c851c044` Scoreboard: calibration uses 1 pre-specified check per settled v18+ round (was all checkpoints), labels rounds vs checks, drops the copy-paste prompt (ChatGPT review on #2)
+- `d624b90e` Polybot HQ Obsidian vault: vault_sync.py builds vault/Polybot HQ/ (12 folders, dashboard, team profiles, strategies, threads, reports, decisions, lessons, templates, graph colors) from GitHub every 3h; human notes never overwritten; secrets redacted
+- `a0681468` Vault: add Discoveries and Wins note + dashboard link
+- `d7a7e3f3` Risk Sentinel: verify each Discord webhook's channel with a read-only lookup (tickets → new #polybot-moves, team → #ai-team-chat, reports → #research-reports)
 
 ---
 *Auto-generated from GitHub by `vault_sync.py`. Edits here are overwritten; write your own notes in a new file.*
