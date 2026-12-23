@@ -1,6 +1,6 @@
 ---
 polybot_auto: true
-updated: 2026-12-22 07:30 UTC
+updated: 2026-12-23 07:07 UTC
 tags: [agents, agents/implemented]
 ---
 # 🟢 Hawk
@@ -18,9 +18,9 @@ tags: [agents, agents/implemented]
 | maker | distance to target low | 77 | 66 | 59% | -0.18 |
 | maker | distance to target mid | 76 | 50 | 68% | -1.17 |
 | maker | distance to target high | 75 | 33 | 91% | +0.04 |
-| 5m | BTC volatility low | 312 alerts | 110 buyable at 30s | picks right 58% | -127.90 total |
-| 5m | BTC volatility mid | 311 alerts | 84 buyable at 30s | picks right 61% | -89.13 total |
-| 5m | BTC volatility high | 311 alerts | 52 buyable at 30s | picks right 64% | -77.78 total |
+| 5m | BTC volatility low | 321 alerts | 112 buyable at 30s | picks right 59% | -149.16 total |
+| 5m | BTC volatility mid | 320 alerts | 87 buyable at 30s | picks right 61% | -87.45 total |
+| 5m | BTC volatility high | 319 alerts | 52 buyable at 30s | picks right 64% | -77.78 total |
 Cells are small and regimes were cut after the fact: description, not findings.
 
 ## Links
