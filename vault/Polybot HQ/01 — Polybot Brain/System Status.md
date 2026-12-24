@@ -1,15 +1,15 @@
 ---
 polybot_auto: true
-updated: 2026-12-24 03:46 UTC
+updated: 2026-12-24 06:55 UTC
 tags: [brain, status]
 ---
 # System Status
 
 > [!important] PAPER_ONLY · LIVE EXECUTION DISABLED · budget $0
-> Source of truth: `data/system/status.json` (generated 2026-12-24T03:46:52Z, SHA `ca7aa2d`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
+> Source of truth: `data/system/status.json` (generated 2026-12-24T06:55:31Z, SHA `9ec694e`). This note is a mirror; the numbers come from deterministic code, never from an AI summary.
 
 ## Experiments
-- 5m (frozen v18+): 257/100 screening · 257/300 research · -332.01 after fees · win 41% vs break-even 45% · max drawdown -380.14
+- 5m (frozen v18+): 258/100 screening · 258/300 research · -342.3 after fees · win 41% vs break-even 45% · max drawdown -390.43
 - Maker15 (frozen): 149 fills · first-100 verdict **FAILED** (74.0% vs 75.3%, needed +3) · all fills -99.61
 - Strategy #1 (12-minute method): PAUSED_BY_OWNER · trend definition PENDING_OWNER_APPROVAL · collecting: False
 
@@ -19,8 +19,8 @@ tags: [brain, status]
 
 | Data | State | Age |
 |---|---|---|
-| 5m tickets | OK | 1.03h (limit 8h) |
-| SAFE signals | OK | 2.75h (limit 8h) |
+| 5m tickets | OK | 2.34h (limit 8h) |
+| SAFE signals | OK | 5.89h (limit 8h) |
 
 ## Owner decisions open
 - **L2-book-logging**: Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?
