@@ -1,10 +1,10 @@
 # SAFE forward test (safe5)
 
-Updated 2026-12-25 21:38 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
+Updated 2026-12-25 22:35 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
 
 **Verdict: NOT JUDGED (need 300 trades).** Screening look 100/100 (no verdict) · research target 130/300. The verdict uses only the first 300 trades in time order.
 
-- Signals seen: 319 · settled: 318 · **trades at +10s: 130** · no trade (moved out of the 55-85c band or unconfirmed): 188
+- Signals seen: 319 · settled: 319 · **trades at +10s: 130** · no trade (moved out of the 55-85c band or unconfirmed): 189
 - Win rate **85.4%** vs break-even 76.6% (price paid + fee)
 - **P&L after fees +168.82** at $10 a trade · per settled signal +0.53 (no-trades count as $0)
 - 95% range per trade, clustered by 4-hour block (76 blocks, used for the verdict): +0.43 to +2.16 · simple (diagnostic): +0.45 to +2.15
