@@ -1,12 +1,12 @@
 ---
 polybot_auto: true
-updated: 2026-12-25 01:46 UTC
+updated: 2026-12-25 03:34 UTC
 tags: [experiment, experiment/5m, status/running]
 ---
 # ⏱️ 5-Minute Experiment (v18, frozen)
 
 > [!success] Running · paper only · model frozen
-> Progress **266 / 300** separate settled simulated trades. Nothing is judged before 300.
+> Progress **269 / 300** separate settled simulated trades. Nothing is judged before 300.
 
 ## What it tests
 Polymarket US *BTC Up or Down 5 min*: does the frozen model's win chance beat the ask (6-15% edge after fees)?
@@ -16,26 +16,26 @@ Polymarket US *BTC Up or Down 5 min*: does the frozen model's win chance beat th
 - Experiment rows start at agent v18. Older versions had measurement bugs and are excluded.
 - Only FILLABLE quotes count as trades. Break-even includes the 0.095 taker fee.
 
-## Latest numbers (2026-12-25 01:39 UTC)
+## Latest numbers (2026-12-25 03:33 UTC)
 Strategy and model are frozen during this experiment. Older versions had known measurement bugs and are excluded.
 
-**Data:** 7794 settled rounds observed · 1067 alerts (1043 delivered) · **266 simulated trades**. Rounds observed are not trades.
+**Data:** 7815 settled rounds observed · 1071 alerts (1047 delivered) · **269 simulated trades**. Rounds observed are not trades.
 
-1. **Settlement disagreement:** 155/7443 valid rounds (2.1%) where Coinbase points at the wrong winner · missing 776
-2. **Model vs market accuracy (Brier, lower is better):** model 0.1536 vs market 0.1574 on 7794 rounds -> model sharper
-3. **Simulated profit after fees:** -281.52 on 266 trades of $10 · win rate 42% vs break-even 45%, 95% range per trade -2.49 to +0.38
-   - *Fee sensitivity (reporting only; the score above uses the frozen 0.095):* same 266 trades at the live 0.11 coefficient -304.27 · zero fee -137.64. 0.11 was first read live on 2026-11-28; the coefficient in force on earlier trade dates is unknown.
-4. **Quote available at simulated tap (size not verified):** 5s 515/1043 · 10s 449/1043 · 20s 364/1043 · 30s 267/1043
+1. **Settlement disagreement:** 155/7462 valid rounds (2.1%) where Coinbase points at the wrong winner · missing 779
+2. **Model vs market accuracy (Brier, lower is better):** model 0.1536 vs market 0.1575 on 7815 rounds -> model sharper
+3. **Simulated profit after fees:** -298.23 on 269 trades of $10 · win rate 42% vs break-even 45%, 95% range per trade -2.53 to +0.31
+   - *Fee sensitivity (reporting only; the score above uses the frozen 0.095):* same 269 trades at the live 0.11 coefficient -321.17 · zero fee -153.15. 0.11 was first read live on 2026-11-28; the coefficient in force on earlier trade dates is unknown.
+4. **Quote available at simulated tap (size not verified):** 5s 517/1047 · 10s 451/1047 · 20s 366/1047 · 30s 269/1047
 5. **Max drawdown:** -390.43
-6. **Loop health and missing data:** 748 runs, stalls over 5s 78/1233980 loops, longest BTC price gap 1162.7s · checks with no market quote 3278/38321 (book fallback used 13264) · bad close samples 169 · undelivered alerts 24 · unconfirmed price checks 0
+6. **Loop health and missing data:** 750 runs, stalls over 5s 78/1237280 loops, longest BTC price gap 1162.7s · checks with no market quote 3279/38424 (book fallback used 13311) · bad close samples 170 · undelivered alerts 24 · unconfirmed price checks 0
 7. **Gemini:** not enabled or no opinions yet
 
-**Thresholds (reported separately, never merged):** screening milestone 266/100 (set by Jacob 2026-11-26: a first look, not proof) · research target 266/300 (pre-registered: nothing is judged before 300 separate settled rounds with simulated trades).
+**Thresholds (reported separately, never merged):** screening milestone 269/100 (set by Jacob 2026-11-26: a first look, not proof) · research target 269/300 (pre-registered: nothing is judged before 300 separate settled rounds with simulated trades).
 
 **Speed vs picks (reporting only, quote availability not verified fills):**
 
-- Picks: the side was right on 641/1041 delivered alerts (62%) vs average break-even 50% at the alert price.
-- Same 266 tickets at every delay (right 111/266): 5s -372.95 · 10s -379.35 · 20s -369.47 · 30s -281.52. Within the same tickets, waiting barely changes the result.
+- Picks: the side was right on 643/1046 delivered alerts (61%) vs average break-even 50% at the alert price.
+- Same 269 tickets at every delay (right 112/269): 5s -388.58 · 10s -394.98 · 20s -386.18 · 30s -298.23. Within the same tickets, waiting barely changes the result.
 - Buyable at 5s but gone by 30s: 248, of which right 169/248. Correct calls get priced in fastest, so slower taps keep a larger share of wrong calls.
 
 ---
