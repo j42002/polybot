@@ -1,10 +1,10 @@
 # SAFE forward test (safe5)
 
-Updated 2026-12-27 08:52 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
+Updated 2026-12-27 09:49 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
 
 **Verdict: NOT JUDGED (need 300 trades).** Screening look 100/100 (no verdict) · research target 146/300. The verdict uses only the first 300 trades in time order.
 
-- Signals seen: 345 · settled: 345 · **trades at +10s: 146** · no trade (moved out of the 55-85c band or unconfirmed): 199
+- Signals seen: 346 · settled: 346 · **trades at +10s: 146** · no trade (moved out of the 55-85c band or unconfirmed): 200
 - Win rate **84.9%** vs break-even 76.4% (price paid + fee)
 - **P&L after fees +184.56** at $10 a trade · per settled signal +0.53 (no-trades count as $0)
 - 95% range per trade, clustered by 4-hour block (83 blocks, used for the verdict): +0.45 to +2.08 · simple (diagnostic): +0.45 to +2.08
@@ -14,10 +14,10 @@ Updated 2026-12-27 08:52 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in 
 
 | Simulated tap | Still buyable | Settled trades | P&L ($10 each) | Unconfirmed |
 |---|---|---|---|---|
-| +5s | 200/345 | 200 | +322.93 | 9 |
-| +10s (primary) | 146/345 | 146 | +184.56 | 10 |
-| +20s | 108/345 | 108 | +3.44 | 12 |
-| +30s | 96/345 | 96 | -13.52 | 15 |
+| +5s | 200/346 | 200 | +322.93 | 9 |
+| +10s (primary) | 146/346 | 146 | +184.56 | 10 |
+| +20s | 108/346 | 108 | +3.44 | 12 |
+| +30s | 96/346 | 96 | -13.52 | 15 |
 - 3:00 left: 71 trades, win 80%, P&L +35.95
 - 2:00 left: 75 trades, win 89%, P&L +148.61
 
