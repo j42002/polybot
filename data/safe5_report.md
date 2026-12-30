@@ -1,29 +1,29 @@
 # SAFE forward test (safe5)
 
-Updated 2026-12-30 01:20 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
+Updated 2026-12-30 02:17 UTC. PAPER ONLY, log-only, no tickets. Rules frozen in lab/safe/PREREG_DRAFT.md.
 
-**Verdict: NOT JUDGED (need 300 trades).** Screening look 100/100 (no verdict) · research target 162/300. The verdict uses only the first 300 trades in time order.
+**Verdict: NOT JUDGED (need 300 trades).** Screening look 100/100 (no verdict) · research target 163/300. The verdict uses only the first 300 trades in time order.
 
-- Signals seen: 377 · settled: 377 · **trades at +10s: 162** · no trade (moved out of the 55-85c band or unconfirmed): 215
-- Win rate **85.8%** vs break-even 76.0% (price paid + fee)
-- **P&L after fees +234.69** at $10 a trade · per settled signal +0.62 (no-trades count as $0)
-- 95% range per trade, clustered by 4-hour block (94 blocks, used for the verdict): +0.68 to +2.22 · simple (diagnostic): +0.69 to +2.21
-- Max drawdown -35.53 · fee 0.11 sensitivity (not judged): +228.57
+- Signals seen: 379 · settled: 379 · **trades at +10s: 163** · no trade (moved out of the 55-85c band or unconfirmed): 216
+- Win rate **85.9%** vs break-even 76.0% (price paid + fee)
+- **P&L after fees +238.50** at $10 a trade · per settled signal +0.63 (no-trades count as $0)
+- 95% range per trade, clustered by 4-hour block (95 blocks, used for the verdict): +0.70 to +2.23 · simple (diagnostic): +0.71 to +2.22
+- Max drawdown -35.53 · fee 0.11 sensitivity (not judged): +232.34
 
 ## Every delay graded on its own (diagnostic; the primary stays +10s)
 
 | Simulated tap | Still buyable | Settled trades | P&L ($10 each) | Unconfirmed |
 |---|---|---|---|---|
-| +5s | 220/377 | 220 | +396.76 | 10 |
-| +10s (primary) | 162/377 | 162 | +234.69 | 12 |
-| +20s | 116/377 | 116 | +37.45 | 14 |
-| +30s | 100/377 | 100 | -1.12 | 17 |
+| +5s | 221/379 | 221 | +400.57 | 11 |
+| +10s (primary) | 163/379 | 163 | +238.50 | 13 |
+| +20s | 117/379 | 117 | +41.26 | 15 |
+| +30s | 100/379 | 100 | -1.12 | 18 |
 - 3:00 left: 76 trades, win 82%, P&L +53.53
-- 2:00 left: 86 trades, win 90%, P&L +181.16
+- 2:00 left: 87 trades, win 90%, P&L +184.97
 
 ## Data health
 
 - Stale signals rejected (seen >10s after logging): 0 · signal lag median 0.77s, max 1.43s
-- Market lookup failed: 7 · duplicate markets: 0
-- Model edge at the +10s entry price (diagnostic only; the 4c edge rule applies at the signal): median +0.062, below 0 on 47/162
+- Market lookup failed: 8 · duplicate markets: 0
+- Model edge at the +10s entry price (diagnostic only; the 4c edge rule applies at the signal): median +0.062, below 0 on 47/163
 - Quote availability is not proof that $10 could be filled: ask size is logged, its units are not verified.
