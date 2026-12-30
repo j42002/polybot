@@ -15,7 +15,7 @@
    "Titan": "\ud83d\udfe2",
    "Velocity": "\ud83d\udfe2"
   },
-  "generated": "2026-12-29 08:10 UTC",
+  "generated": "2026-12-30 07:50 UTC",
   "green": 13,
   "total": 13
  },
@@ -60,21 +60,21 @@
  "budget": "$0",
  "experiments": {
   "five_min": {
-   "breakeven": 45,
+   "breakeven": 46,
    "ci95_per_trade": [
-    -2.51,
-    0.24
+    -2.4,
+    0.28
    ],
-   "expired_alerts": 845,
+   "expired_alerts": 857,
    "fee_judged": 0.095,
-   "max_drawdown": -390.43,
-   "pnl_after_fees": -329.49,
+   "max_drawdown": -393.37,
+   "pnl_after_fees": -319.3,
    "research_target": 300,
    "screening_target": 100,
-   "trades": 290,
+   "trades": 301,
    "verdict_rule": "nothing judged before 300 settled simulated trades; 100 is a screening look",
    "version_rule": "v18+ frozen (agent.py MODEL_FROZEN)",
-   "win_rate": 41
+   "win_rate": 42
   },
   "maker15": {
    "fills": 149,
@@ -99,12 +99,12 @@
   },
   "safe5": {
    "experiment": "safe5-v1",
-   "pnl_after_fees": 209.56,
+   "pnl_after_fees": 241.43,
    "prereg": "lab/safe/PREREG_DRAFT.md",
    "research_target": 300,
    "screening_target": 100,
    "state": "COLLECTING",
-   "trades": 156,
+   "trades": 164,
    "verdict": "NOT JUDGED (need 300 trades)"
   }
  },
@@ -117,16 +117,16 @@
   "observed_5m": [
    "0.11"
   ],
-  "snapshot_utc": "2026-12-29T08:10:18Z"
+  "snapshot_utc": "2026-12-30T07:50:17Z"
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 1.01,
+   "latest_age_h": 3.92,
    "limit_h": 8,
    "state": "OK"
   },
   "SAFE signals": {
-   "latest_age_h": 3.79,
+   "latest_age_h": 4.64,
    "limit_h": 8,
    "state": "OK"
   }
@@ -136,7 +136,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2026-12-29T08:10:18Z",
+ "generated_utc": "2026-12-30T07:50:17Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": null,
@@ -146,7 +146,7 @@
    "question": "Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?"
   }
  ],
- "repo_sha": "ca0a51aa19e9f7880a32a3f7577ffe9eacfb231b",
+ "repo_sha": "505db01ed26b55c57117d6f75de735d7b66d50ef",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",

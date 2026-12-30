@@ -2,14 +2,14 @@
 
 Reporting only. The judged result is line A and is unchanged. B-D are separate what-ifs, never merged.
 
-Trades: 290 · wins 120 (41%)
+Trades: 301 · wins 126 (42%)
 
 | | Assumption | Total ($10 each) | Per trade | 95% range per trade | Break-even win rate |
 |---|---|---|---|---|---|
-| A | judged coefficient 0.095 (official) | -329.49 | -1.14 | -2.51 to +0.24 | 45.5% |
-| B | observed live coefficient 0.11 (sensitivity) | -354.21 | -1.22 | -2.59 to +0.15 | 45.8% |
-| C | zero fee (sensitivity) | -173.21 | -0.60 | -1.97 to +0.77 | 43.3% |
-| D | observed 0.11 + 1c worse entry (stress) | -415.92 | -1.43 | -2.77 to -0.10 | 46.8% |
+| A | judged coefficient 0.095 (official) | -319.30 | -1.06 | -2.40 to +0.28 | 45.7% |
+| B | observed live coefficient 0.11 (sensitivity) | -344.84 | -1.15 | -2.49 to +0.20 | 46.0% |
+| C | zero fee (sensitivity) | -157.73 | -0.52 | -1.87 to +0.82 | 43.5% |
+| D | observed 0.11 + 1c worse entry (stress) | -409.13 | -1.36 | -2.67 to -0.05 | 47.0% |
 
-Check: line A reproduces the logged pnl10 total (-329.49): YES.
+Check: line A reproduces the logged pnl10 total (-319.30): YES.
 Caveat: the live 0.11 was first read on 2026-11-28; the coefficient in force on earlier trade dates is not known.
