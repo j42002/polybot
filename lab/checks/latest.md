@@ -1,23 +1,23 @@
-# Team checks · 2027-01-01 08:04 UTC
+# Team checks · 2027-01-02 07:40 UTC
 
 Deterministic Python checks, $0, read-only.
 
 ## 🔴 Data Auditor
 
-- ✅ 5m rounds observed in the last 24h: 256/288 (89%)
+- ✅ 5m rounds observed in the last 24h: 268/288 (93%)
 - ✅ duplicate checkpoint rows (v18+): 0
-- ❌ checks with no market quote (24h): 332/1246
+- ❌ checks with no market quote (24h): 343/1305
 - ✅ rows with unreadable timestamps: 0
-- ✅ close samples with gaps (>6s hole or <20 samples): 201/10218
-- ⚠️ alerts that failed delivery (v18+): 37/1264
-- ⚠️ loop stalls >5s (last runs): 3 · longest BTC price gap 11.0s
+- ✅ close samples with gaps (>6s hole or <20 samples): 205/10493
+- ⚠️ alerts that failed delivery (v18+): 38/1287
+- ⚠️ loop stalls >5s (last runs): 1 · longest BTC price gap 10.7s
 - ✅ 15m backtest settlement mismatches: 0/6456
 - ✅ 15m markets without a usable candle: 0/6456
 
 ## 🟢 Quant Analyst
 
-- 5m experiment: 324 simulated trades, win rate 42% (95% range 36%–47%) vs break-even 46% → can't tell yet: break-even is inside the range
-- 5m paper P&L after fees: -364.87 at $10/trade · progress 324/300 separate rounds
+- 5m experiment: 331 simulated trades, win rate 42% (95% range 37%–48%) vs break-even 46% → can't tell yet: break-even is inside the range
+- 5m paper P&L after fees: -318.93 at $10/trade · progress 331/300 separate rounds
 - 15m Phase 1 primary row (exploratory): | 2022 | 78.1% | 80.9% | -632.13 | -0.313 (-0.713 to +0.088) | -3.85 | -768.38 | 4 |
 - Reminder: historical results are exploratory; only the forward test can confirm. Secondary rules carry multiple-testing risk.
 
@@ -32,4 +32,4 @@ Deterministic Python checks, $0, read-only.
 - ✅ DISCORD_WEBHOOK → #polybot-moves (tickets only) (verified with Discord)
 - ✅ DISCORD_TEAM_WEBHOOK → #ai-team-chat (verified with Discord)
 - ✅ DISCORD_RESEARCH_WEBHOOK → #research-reports (verified with Discord)
-- ✅ workflow runs in 24h: 45, failed: 0
+- ✅ workflow runs in 24h: 48, failed: 0

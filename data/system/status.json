@@ -15,7 +15,7 @@
    "Titan": "\ud83d\udfe2",
    "Velocity": "\ud83d\udfe2"
   },
-  "generated": "2027-01-01 08:04 UTC",
+  "generated": "2027-01-02 07:40 UTC",
   "green": 13,
   "total": 13
  },
@@ -62,16 +62,16 @@
   "five_min": {
    "breakeven": 46,
    "ci95_per_trade": [
-    -2.41,
-    0.16
+    -2.24,
+    0.31
    ],
-   "expired_alerts": 903,
+   "expired_alerts": 918,
    "fee_judged": 0.095,
    "max_drawdown": -447.03,
-   "pnl_after_fees": -364.87,
+   "pnl_after_fees": -318.93,
    "research_target": 300,
    "screening_target": 100,
-   "trades": 324,
+   "trades": 331,
    "verdict_rule": "nothing judged before 300 settled simulated trades; 100 is a screening look",
    "version_rule": "v18+ frozen (agent.py MODEL_FROZEN)",
    "win_rate": 42
@@ -99,12 +99,12 @@
   },
   "safe5": {
    "experiment": "safe5-v1",
-   "pnl_after_fees": 258.2,
+   "pnl_after_fees": 260.24,
    "prereg": "lab/safe/PREREG_DRAFT.md",
    "research_target": 300,
    "screening_target": 100,
    "state": "COLLECTING",
-   "trades": 181,
+   "trades": 186,
    "verdict": "NOT JUDGED (need 300 trades)"
   }
  },
@@ -117,16 +117,16 @@
   "observed_5m": [
    "0.11"
   ],
-  "snapshot_utc": "2027-01-01T08:05:09Z"
+  "snapshot_utc": "2027-01-02T07:40:49Z"
  },
  "freshness": {
   "5m tickets": {
-   "latest_age_h": 0.5,
+   "latest_age_h": 1.26,
    "limit_h": 8,
    "state": "OK"
   },
   "SAFE signals": {
-   "latest_age_h": 1.29,
+   "latest_age_h": 2.46,
    "limit_h": 8,
    "state": "OK"
   }
@@ -136,7 +136,7 @@
   "opinions": 0,
   "state": "NO_KEY"
  },
- "generated_utc": "2027-01-01T08:05:09Z",
+ "generated_utc": "2027-01-02T07:40:49Z",
  "live_execution": "DISABLED",
  "mode": "PAPER_ONLY",
  "next_task": null,
@@ -146,7 +146,7 @@
    "question": "Approve logging the top-3 order book at alert time and each delay in the 5m bot (no scoring change)?"
   }
  ],
- "repo_sha": "9ce47e5b3edd005debb56d3fab92ae7b2eb9909c",
+ "repo_sha": "323acd5e7b175fd1efbc16e4fa7f1b7e0e0c7cf8",
  "strategy1": {
   "collecting": false,
   "id": "S1-BTC15M-12MIN",
